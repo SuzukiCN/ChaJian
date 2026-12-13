@@ -1,0 +1,70 @@
+# ==========================================
+# OKX DIRECT (cleaned) - Quantumult X
+# Converted from OKX_Cloudflare_Shadowrocket.list
+# No host-suffix, cloudflare.com, direct rule, so
+# challenges.cloudflare.com is not forced direct.
+# ==========================================
+
+# OKX 主站
+host-suffix, okx.com, direct
+host-suffix, okex.com, direct
+host-suffix, okex.org, direct
+host-suffix, okcoin.com, direct
+
+# OKX 静态资源
+host-suffix, okxstatic.com, direct
+host-suffix, okxcdn.com, direct
+
+# OKX DNS
+host-suffix, okx-dns.com, direct
+host-suffix, okx-dns1.com, direct
+host-suffix, okx-dns2.com, direct
+
+# OKX Cloudflare CDN
+host-suffix, okx.com.cdn.cloudflare.net, direct
+# static.okx.com / video.okx.com 的 CDN CNAME 目标（可选补漏）
+host, dfccd2aelcoyz.cloudfront.net, direct
+host, video.okx.com.byteplusvdn.com, direct
+host, www.okx.com.cdn.cloudflare.net, direct
+host, web3.okx.com.cdn.cloudflare.net, direct
+host, wspri.okx.com.cdn.cloudflare.net, direct
+host, wsdexpri.okx.com.cdn.cloudflare.net, direct
+host, wsspri.okx.com.cdn.cloudflare.net, direct
+
+# OKX API / WebSocket
+host, openapi.okx.com, direct
+host, ws.okx.com, direct
+host, wspap.okx.com, direct
+host, wsus.okx.com, direct
+host, wsuspap.okx.com, direct
+host, wseea.okx.com, direct
+host, wseeapap.okx.com, direct
+
+# OKX 生态
+host-suffix, oklink.com, direct
+host-suffix, okx.ac, direct
+host-suffix, okx.cab, direct
+host-suffix, xlayer.tech, direct
+
+# Cloudflare DNS (kept; does not affect challenges)
+host, cloudflare-dns.com, direct
+host, one.one.one.one, direct
+
+# 其他（原列表后半段保留，疑似 OKX 风控/设备验证相关）
+host, d1w1p0smpsoh5j.cloudfront.net, direct
+host, d1nil3qbkxfj92.cloudfront.net, direct
+host, d3f0nrrzpmxcu1.cloudfront.net, direct
+host, d2p7qknqur0nu9.cloudfront.net, direct
+host, d2tbe9c16nz8ju.cloudfront.net, direct
+host, vod-license-m.bytepluscdn.com, direct
+host, toblog.tobsnssdk.com, direct
+host, videocloud-i18n.byteplusvod.com, direct
+host, contendvc.cnouyi.pizza, direct
+host, cloudauth-device.cn-hongkong.aliyuncs.com, direct
+host, h64.online-metrix.net, direct
+host, aa.online-metrix.net, direct
+host, wspri.gihiji.com.eo.dnse4.com, direct
+host, wsdexpri.gihiji.com.eo.dnse4.com, direct
+host, register.appattest.apple.com, direct
+ip-cidr, 8.210.73.205/32, direct
+ip-cidr, 47.242.92.56/32, direct
