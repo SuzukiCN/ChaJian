@@ -1,0 +1,13 @@
+$httpClient.get('http://ip-api.com/json', function(error, response, data) {
+  if (error) {
+    $done({ title: 'IP 信息', content: '获取失败', icon: 'network' })
+    return
+  }
+  let d = JSON.parse(data)
+  $done({
+    title: '节点信息',
+    content: `${d.query}\n${d.isp}\n${d.country} - ${d.city}`,
+    icon: 'globe.asia.australia.fill',
+    backgroundColor: '#0C9DFA'
+  })
+})
