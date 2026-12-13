@@ -4,12 +4,14 @@
 # Shadowrocket Remote Rule Set
 # ==========================================
 
-# OKX 主站及子域名
+
+# OKX 主站
 DOMAIN-SUFFIX,okx.com
 DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,okex.org
 DOMAIN-SUFFIX,okcoin.com
 
-# OKX 静态资源及 CDN
+# OKX 静态资源
 DOMAIN-SUFFIX,okxstatic.com
 DOMAIN-SUFFIX,okxcdn.com
 
@@ -20,13 +22,16 @@ DOMAIN-SUFFIX,okx-dns2.com
 
 # OKX Cloudflare CDN
 DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net
+# static.okx.com / video.okx.com 的 CDN CNAME 目标（可选补漏）
+DOMAIN,dfccd2aelcoyz.cloudfront.net
+DOMAIN,video.okx.com.byteplusvdn.com
 DOMAIN,www.okx.com.cdn.cloudflare.net
 DOMAIN,web3.okx.com.cdn.cloudflare.net
 DOMAIN,wspri.okx.com.cdn.cloudflare.net
 DOMAIN,wsdexpri.okx.com.cdn.cloudflare.net
 DOMAIN,wsspri.okx.com.cdn.cloudflare.net
 
-# OKX 官方 API / WebSocket
+# OKX API / WebSocket
 DOMAIN,openapi.okx.com
 DOMAIN,ws.okx.com
 DOMAIN,wspap.okx.com
@@ -41,11 +46,11 @@ DOMAIN-SUFFIX,okx.ac
 DOMAIN-SUFFIX,okx.cab
 DOMAIN-SUFFIX,xlayer.tech
 
-# Cloudflare 自身服务
-DOMAIN-SUFFIX,cloudflare.com
+# Cloudflare DNS (kept; does not affect challenges)
 DOMAIN,cloudflare-dns.com
 DOMAIN,one.one.one.one
 
+# 其他（原列表后半段保留，疑似 OKX 风控/设备验证相关）
 DOMAIN,d1w1p0smpsoh5j.cloudfront.net
 DOMAIN,d1nil3qbkxfj92.cloudfront.net
 DOMAIN,d3f0nrrzpmxcu1.cloudfront.net
