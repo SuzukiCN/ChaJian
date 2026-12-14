@@ -25,11 +25,15 @@ ChaJian/
 ├── stash/                         Stash 版番茄小说去广告
 │   ├── FanQieNovel_Stash_clean.stoverride
 │   └── Tip.yaml                        节点信息提示脚本（可选用）
-└── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
-    ├── OKX_Cloudflare_Loon.list
-    ├── OKX_Cloudflare_Shadowrocket.list
-    ├── OKX_QuantumultX.list
-    └── OKX_Stash_v2.yaml
+├── Mesl/                          Mesl 客户端自定义规则备份
+│   ├── custom_rules.json               Steam 直连 + 番茄拦截 + OKX 直连
+│   └── README.md                       恢复方法
+├── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
+│   ├── OKX_Cloudflare_Loon.list
+│   ├── OKX_Cloudflare_Shadowrocket.list
+│   ├── OKX_QuantumultX.list
+│   └── OKX_Stash_v2.yaml
+└── LICENSE                        使用许可
 ```
 
 ---
@@ -142,10 +146,11 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 
 ## 三、各客户端对照速查
 
-| 内容 | Shadowrocket | Loon | QuantumultX | Stash |
-|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` |
-| OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` |
+| 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
+|---|---|---|---|---|---|---|
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-14 | 规则含域名/IP + URL 重写；重写部分需开启 MITM |
+| OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-14 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
+| Steam 下载直连 | — | — | — | — | 2026-12-14 | 仅 Mesl 自定义规则备份（`Mesl/custom_rules.json`） |
 
 ---
 
@@ -160,6 +165,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 - **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
 - **OKX + Cloudflare 直连规则**：参考社区公开的 OKX / Cloudflare 直连清单，整理成各客户端可用格式；
 - 感谢以上原作者和分享者。如果你认为某条规则或脚本侵犯了你的权益，可以在 Issues 里说明，我会处理。
+- 使用与转载规则见仓库根目录的 [LICENSE](https://github.com/yy1589303118o/ChaJian/blob/main/LICENSE)。
 
 ## 六、使用前须知
 
