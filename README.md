@@ -33,7 +33,7 @@ ChaJian/
 └── LICENSE                        使用许可
 ```
 
-> Mesl 客户端的自定义规则备份（Steam 下载直连 / 番茄拦截 / OKX 直连）已移到 [`mesl-backup`](https://github.com/yy1589303118o/ChaJian/tree/mesl-backup) 分支，主分支不再放这个备份。
+> Mesl 客户端的自定义规则备份（Steam 下载直连 / 番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/yy1589303118o/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支，主分支不再放这个备份。
 
 ---
 
