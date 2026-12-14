@@ -7,7 +7,7 @@
 1. **番茄小说去广告（清理版）**：拦截番茄小说 App 内的广告域名、广告接口；
 2. **OKX + Cloudflare 直连规则**：让 OKX 主站、API、WebSocket 及相关 Cloudflare 域名走直连。
 
-> 规则均为自用整理，按需更新；平台接口变化后可能失效。
+> **说明**：仓库里的规则和脚本都不是我原创，均借鉴自他人的公开分享，再按自己的使用习惯做了清理与优化；仅供自用与学习交流。
 
 ---
 
@@ -154,6 +154,47 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 - `stash/Tip.yaml`：一个可选的小脚本，调用 `ip-api.com` 显示当前出口 IP、运营商和地区，可配合 Stash 的通知/小组件使用，不属于拦截规则。
 
 ---
+
+## 五、致谢与来源
+
+- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
+- **OKX + Cloudflare 直连规则**：参考社区公开的 OKX / Cloudflare 直连清单，整理成各客户端可用格式；
+- 感谢以上原作者和分享者。如果你认为某条规则或脚本侵犯了你的权益，可以在 Issues 里说明，我会处理。
+
+## 六、使用前须知
+
+- **先备份**：导入前把原有配置/规则导出备份，方便出问题时恢复；
+- **看清客户端版本**：Loon、Stash、Shadowrocket、QuantumultX 对规则的写法有差异，用对应目录的文件，不要混用；
+- **MITM 只信任自己的证书**：开启 HTTPS 解密只在对应客户端里信任它自己的证书，不要把证书装到系统里到处信任，也不要在公共 Wi-Fi 下随便开 MITM；
+- **只拦截广告相关域名**：本仓库规则针对的是广告/广告统计域名，不会动正常内容接口；如果发现误伤（例如听书音频被拦截），请到 Issues 反馈并附上域名；
+- **规则会失效**：App 或平台更新后接口可能变化，失效时要么等更新，要么自行在客户端里禁用对应规则。
+
+## 七、常见问题（FAQ）
+
+**Q：导入番茄小说规则后，广告还在？**
+A：域名拦截部分不需要 MITM 就会生效；URL 重写部分必须开启 MITM 并信任客户端证书。如果两部分都开了广告还在，通常是 App 更新换了广告接口，需要更新规则。
+
+**Q：怎么更新规则？**
+A：在客户端里用的是远程链接的话，直接在该客户端的“规则/模块/重写”页面点更新或刷新；如果是手动导入的文件，重新下载仓库里的最新文件再导入。
+
+**Q：开启 MITM 会不会泄露隐私？**
+A：MITM 只对规则中列出的域名做 HTTPS 解密，其他网站不会被解密；但仍建议只信任对应客户端自己的证书，并且不要在不信任的网络环境下开启。
+
+**Q：番茄小说听书没声音或音频被拦截了？**
+A：本仓库的清理版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
+
+**Q：OKX 规则会让其他网站也直连吗？**
+A：不会。OKX 规则只匹配 OKX 主站/API/CDN 以及列表里的 Cloudflare、CloudFront 等域名和 IP，不匹配其他网站。
+
+## 八、更新记录
+
+- **2026-12-14**：首次整理 README；仓库设置（描述、主题标签、Discussions）完成；
+- 番茄小说/OKX 规则：以仓库内文件最新提交为准。
+
+## 九、反馈
+
+- 发现问题或有建议：到仓库的 [Issues](https://github.com/yy1589303118o/ChaJian/issues) 或 [Discussions](https://github.com/yy1589303118o/ChaJian/discussions) 留言；
+- 觉得有用可以点个 Star，方便之后找到更新。
 
 ## 免责声明
 
