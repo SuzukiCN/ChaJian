@@ -1,5 +1,6 @@
 # 番茄小说去广告重写（听书兼容版）
 # 基于 zqzess 原版，移除 novelapp.fqnovelvod.com 的 /video/ 拦截，避免误伤听书音频
+# 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-15）
 
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ url reject
 ^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 url reject
@@ -14,6 +15,7 @@
 ^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ url reject
 ^http:\/\/.+\.byteimg\.com\/ad-app-package url reject
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image url reject
+^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ url reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ url reject
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ url reject
 

@@ -2,7 +2,7 @@
 
 自用代理规则与插件合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。
 
-主要包含两块内容：
+主要包含两块规则，外加一个可选的 Stash 磁贴脚本：
 
 1. **番茄小说去广告（清理版）**：拦截番茄小说 App 内的广告域名、广告接口；
 2. **OKX + Cloudflare 直连规则**：让 OKX 主站、API、WebSocket 及相关 Cloudflare 域名走直连。
@@ -24,7 +24,7 @@ ChaJian/
 │   └── FanQieNovel_Shadowrocket_clean.module
 ├── stash/                         Stash 版番茄小说去广告
 │   ├── FanQieNovel_Stash_clean.stoverride
-│   └── Tip.yaml                        节点信息提示脚本（可选用）
+│   └── Tip.js                          出口 IP 信息磁贴脚本（可选用）
 ├── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
 │   ├── OKX_Cloudflare_Loon.list
 │   ├── OKX_Cloudflare_Shadowrocket.list
@@ -57,7 +57,7 @@ ChaJian/
 - 移除 `fqnovelvod` 视频重写；
 - 移除 ttplayer UA 规则。
 
-这样做是为了避免误伤听书音频；其余广告规则与原版一致。
+这样做是为了避免误伤听书音频；其余广告规则与原版一致。四边均为 22 条规则 + 16 条重写。仍保留 `bytegoofy.com`、`byteorge.com` 整后缀拦截，如懂车帝等其他字节系 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -85,18 +85,18 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/FanQieNovel_Lo
 
 #### QuantumultX
 
-需要同时引用两部分：
+需要同时引用两部分，分别加到不同的引用资源页，不要混加：
 
-- 域名拦截（snippet）：
-  ```text
-  https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.snippet
-  ```
-- URL 重写（rewrite）：
-  ```text
-  https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.qxrewrite
-  ```
-
-并在 QuantumultX 中开启证书信任，重写规则才能生效。
+1. 域名拦截（snippet）加到「引用资源 - 分流」：
+   ```text
+   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.snippet
+   ```
+2. URL 重写（rewrite）加到「引用资源 - 重写」：
+   ```text
+   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.qxrewrite
+   ```
+3. 两项的「资源解析器」都保持关闭（文件本身已是 QuantumultX 格式），建议打开「插入资源」；
+4. 在 QuantumultX 中打开「重写」和「MitM」开关，并信任证书，重写规则才能生效。
 
 #### Stash
 
@@ -114,6 +114,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 - **不是完全去广告**：本规则优先保证听书等正常功能不被误伤，部分与正文共用接口的阅读内嵌广告（如章中、章末的推荐或弹窗）无法彻底拦截，可能偶尔跳出，属正常现象。另外，番茄小说更新后可能更换广告域名或接口，导致去广告部分或全部失效；如更新后广告明显变多，可先清理 App 缓存并更新本规则，仍无效则需等待规则适配新版；
 - 域名/IP 拦截规则**不需要** MITM，开箱即用；
 - URL 重写类规则**必须开启 MITM 并信任证书**，否则这部分不会生效；
+- 规则中含少量 IP 拦截，IP 可能随时间被重新分配，如出现误拦或失效可先停用对照；
 - 不同客户端语法略有差异，请用对应目录下的文件，不要混用。
 
 ---
@@ -129,11 +130,15 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 - OKX 使用的 Cloudflare / CloudFront CDN 目标域名；
 - 部分验证相关域名与 IP。
 
-这样做可以避免代理节点绕路，也能减少 OKX 登录/交易时的风控触发。
+这样做可以避免代理节点绕路。注意：本规则故意不含 `cloudflare.com` 整后缀，避免 `challenges.cloudflare.com` 等验证域名被强制直连、与主站出口不一致导致验证转圈。
 
 ### 使用方式
 
-按客户端选择对应文件，添加到“远程规则”或直接导入：
+按客户端选择对应文件，添加到“远程规则”或直接导入。注意策略与位置：
+
+- **Loon / Shadowrocket**：导入远程规则集后，策略选 **DIRECT**，并把该规则集放在代理与兜底规则之前；
+- **QuantumultX**：文件内已写明 `direct`，加到「引用资源 - 分流」，不要加到「重写」页；「资源解析器」保持关闭；
+- **Stash**：以 classical 规则集方式引用（`behavior: classical`、`format: text`），再用 `RULE-SET,<规则集名>,DIRECT` 放在靠前位置。
 
 | 客户端 | 文件 |
 |---|---|
@@ -148,7 +153,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-14 | 规则含域名/IP + URL 重写；重写部分需开启 MITM |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-15 | 规则含域名/IP + URL 重写；重写部分需开启 MITM |
 | OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-14 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
 
 
@@ -156,7 +161,21 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 
 ## 四、其他
 
-- `stash/Tip.yaml`：一个可选的小脚本，调用 `ip-api.com` 显示当前出口 IP、运营商和地区，可配合 Stash 的通知/小组件使用，不属于拦截规则。
+- `stash/Tip.js`：一个可选的 Stash 磁贴脚本，调用 `ip-api.com` 显示当前出口 IP、运营商和地区，不属于拦截规则。注意它通过 `http://ip-api.com` 明文查询（免费接口不支持 HTTPS），出口 IP 会发送给该服务。
+  在 Stash 配置或覆写中这样引用（`tiles` 与 `script-providers` 的名称需一致）：
+
+  ```yaml
+  tiles:
+    - name: ip-info
+      interval: 600
+      title: '节点信息'
+      icon: 'globe.asia.australia.fill'
+      backgroundColor: '#0C9DFA'
+  script-providers:
+    ip-info:
+      url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/Tip.js
+      interval: 86400
+  ```
 
 ---
 
@@ -172,7 +191,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 - **先备份**：导入前把原有配置/规则导出备份，方便出问题时恢复；
 - **看清客户端版本**：Loon、Stash、Shadowrocket、QuantumultX 对规则的写法有差异，用对应目录的文件，不要混用；
 - **MITM 只信任自己的证书**：开启 HTTPS 解密只在对应客户端里信任它自己的证书，不要把证书装到系统里到处信任，也不要在公共 Wi-Fi 下随便开 MITM；
-- **只拦截广告相关域名**：本仓库规则针对的是广告/广告统计域名，不会动正常内容接口；如果发现误伤（例如听书音频被拦截），请到 Issues 反馈并附上域名；
+- **以广告相关域名为主**：本仓库规则针对广告/广告统计域名，但仍保留 `bytegoofy.com`、`byteorge.com` 整后缀与少量 IP 规则，不能保证对其他字节系 App 或正常接口零误伤；如果发现误伤（例如听书音频被拦截），请到 Issues 反馈并附上域名；
 - **规则会失效**：App 或平台更新后接口可能变化，失效时要么等更新，要么自行在客户端里禁用对应规则。
 
 ## 七、常见问题（FAQ）
@@ -190,10 +209,11 @@ A：MITM 只对规则中列出的域名做 HTTPS 解密，其他网站不会被�
 A：本仓库的清理版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
 
 **Q：OKX 规则会让其他网站也直连吗？**
-A：不会。OKX 规则只匹配 OKX 主站/API/CDN 以及列表里的 Cloudflare、CloudFront 等域名和 IP，不匹配其他网站。
+A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Apple 验证域名等少数通用域名，其他 App 访问这些域名时同样会走直连；其余均为 OKX 主站/API/CDN 相关域名与 IP。
 
 ## 八、更新记录
 
+- **2026-12-15**：番茄四边文件描述补上“非完全去广告、更新后可能失效”备注；QuantumultX 重写补齐至 16 条，与其他三边一致；`stash/Tip.yaml` 改名为 `stash/Tip.js` 并补用法说明；README 补 QuantumultX / OKX 的添加位置与策略说明；
 - **2026-12-14**：首次整理 README；仓库设置（描述、主题标签、Discussions）完成；
 - 番茄小说/OKX 规则：以仓库内文件最新提交为准。
 
