@@ -25,9 +25,6 @@ ChaJian/
 ├── stash/                         Stash 版番茄小说去广告
 │   ├── FanQieNovel_Stash_clean.stoverride
 │   └── Tip.yaml                        节点信息提示脚本（可选用）
-├── Mesl/                          Mesl 客户端自定义规则备份
-│   ├── custom_rules.json               Steam 直连 + 番茄拦截 + OKX 直连
-│   └── README.md                       恢复方法
 ├── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
 │   ├── OKX_Cloudflare_Loon.list
 │   ├── OKX_Cloudflare_Shadowrocket.list
@@ -35,6 +32,8 @@ ChaJian/
 │   └── OKX_Stash_v2.yaml
 └── LICENSE                        使用许可
 ```
+
+> Mesl 客户端的自定义规则备份（Steam 下载直连 / 番茄拦截 / OKX 直连）已移到 [`mesl-backup`](https://github.com/yy1589303118o/ChaJian/tree/mesl-backup) 分支，主分支不再放这个备份。
 
 ---
 
@@ -150,7 +149,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 |---|---|---|---|---|---|---|
 | 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-14 | 规则含域名/IP + URL 重写；重写部分需开启 MITM |
 | OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-14 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
-| Steam 下载直连 | — | — | — | — | 2026-12-14 | 仅 Mesl 自定义规则备份（`Mesl/custom_rules.json`） |
+
 
 ---
 
