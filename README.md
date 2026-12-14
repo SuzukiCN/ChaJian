@@ -2,7 +2,7 @@
 
 自用代理规则与插件合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。
 
-主要包含两块规则，外加一个可选的 Stash 磁贴脚本：
+主要包含两块规则，外加一个可选的 Stash 脚本面板：
 
 1. **番茄小说去广告（清理版）**：拦截番茄小说 App 内的广告域名、广告接口；
 2. **OKX + Cloudflare 直连规则**：让 OKX 主站、API、WebSocket 及相关 Cloudflare 域名走直连。
@@ -22,9 +22,9 @@ ChaJian/
 │   └── FanQieNovel_clean.qxrewrite    URL 重写规则
 ├── Shadowrocket/                  Shadowrocket 版番茄小说去广告模块
 │   └── FanQieNovel_Shadowrocket_clean.module
-├── stash/                         Stash 版番茄小说去广告
+├── Stash/                         Stash 版番茄小说去广告
 │   ├── FanQieNovel_Stash_clean.stoverride
-│   └── Tip.js                          出口 IP 信息磁贴脚本（可选用）
+│   └── Tip.js                          出口 IP 信息脚本面板（可选用）
 ├── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
 │   ├── OKX_Cloudflare_Loon.list
 │   ├── OKX_Cloudflare_Shadowrocket.list
@@ -33,7 +33,7 @@ ChaJian/
 └── LICENSE                        使用许可
 ```
 
-> Mesl 客户端的自定义规则备份（Steam 下载直连 / 番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/yy1589303118o/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支，主分支不再放这个备份。
+> Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/yy1589303118o/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支，主分支不再放这个备份。
 
 ---
 
@@ -106,7 +106,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/FanQieNovel_Lo
 文件地址：
 
 ```text
-https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_Stash_clean.stoverride
+https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_Stash_clean.stoverride
 ```
 
 ### 重要提示
@@ -161,7 +161,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
 
 ## 四、其他
 
-- `stash/Tip.js`：一个可选的 Stash 磁贴脚本，调用 `ip-api.com` 显示当前出口 IP、运营商和地区，不属于拦截规则。注意它通过 `http://ip-api.com` 明文查询（免费接口不支持 HTTPS），出口 IP 会发送给该服务。
+- `Stash/Tip.js`：一个可选的 Stash 脚本面板（磁贴），调用 `ip-api.com` 显示当前出口 IP、运营商和地区，不属于拦截规则。注意它通过 `http://ip-api.com` 明文查询（免费接口不支持 HTTPS），出口 IP 会发送给该服务。
   在 Stash 配置或覆写中这样引用（`tiles` 与 `script-providers` 的名称需一致）：
 
   ```yaml
@@ -173,7 +173,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/FanQieNovel_S
       backgroundColor: '#0C9DFA'
   script-providers:
     ip-info:
-      url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/stash/Tip.js
+      url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/Tip.js
       interval: 86400
   ```
 
@@ -213,7 +213,8 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
-- **2026-12-15**：番茄四边文件描述补上“非完全去广告、更新后可能失效”备注；QuantumultX 重写补齐至 16 条，与其他三边一致；`stash/Tip.yaml` 改名为 `stash/Tip.js` 并补用法说明；README 补 QuantumultX / OKX 的添加位置与策略说明；
+- **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；
+- **2026-12-15**：番茄四边文件描述补上“非完全去广告、更新后可能失效”备注；QuantumultX 重写补齐至 16 条，与其他三边一致；`Tip.yaml` 改名为 `Tip.js` 并补用法说明；README 补 QuantumultX / OKX 的添加位置与策略说明；
 - **2026-12-14**：首次整理 README；仓库设置（描述、主题标签、Discussions）完成；
 - 番茄小说/OKX 规则：以仓库内文件最新提交为准。
 
