@@ -138,7 +138,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 - **Loon / Shadowrocket**：导入远程规则集后，策略选 **DIRECT**，并把该规则集放在代理与兜底规则之前；
 - **QuantumultX**：文件内已写明 `direct`，加到「引用资源 - 分流」，不要加到「重写」页；「资源解析器」保持关闭；
-- **Stash**：引用 Shadowrocket 版 `.list` 文件，以 classical 规则集方式引用（`behavior: classical`、`format: text`），再用 `RULE-SET,<规则集名>,DIRECT` 放在靠前位置。
+- **Stash**：用 Stash 专用的 `OKX_Stash_v2.yaml`，以 classical 规则集方式引用（`behavior: classical`、`format: yaml`），再用 `RULE-SET,<规则集名>,DIRECT` 放在靠前位置。
 
 | 客户端 | 文件 |
 |---|---|
