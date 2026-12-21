@@ -80,6 +80,8 @@ DOMAIN,lf-fe2.fqnovelstatic.com,REJECT
 DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
 DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT
 DOMAIN-SUFFIX,sjxydc.com,REJECT
+# 2026-12-22 00:26 lf26-stark-cdn.bdgp.cc 走 DIRECT 后全屏广告跳出，bdgp.cc 后缀拦截
+DOMAIN-SUFFIX,bdgp.cc,REJECT
 IP-CIDR,49.71.37.101/32,REJECT,no-resolve
 IP-CIDR,117.71.105.23/32,REJECT,no-resolve
 IP-CIDR,218.94.207.205/32,REJECT,no-resolve
