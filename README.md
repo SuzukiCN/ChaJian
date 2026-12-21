@@ -40,7 +40,7 @@ ChaJian/
 └── LICENSE                        使用许可
 ```
 
-> Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/SuzukiCN/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支的 `Mesl/` 目录，主分支不再放这个备份。注意：备份分支里除 `Mesl/` 外还留有旧版仓库文件，已过期，不要从备份分支导入规则，请以主分支为准。
+> Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）存放在私密仓库 `SuzukiCN/BeiFen` 的 `Mesl/` 目录，本仓库不再放备份分支。
 
 ---
 
@@ -225,7 +225,7 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
-- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Tip/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；随后插件作者统一改为 Suzuki（来源在各文件说明与致谢中备注），新增 applog/misc 埋点族、toutiaocloud 监控主机与底部浮层广告落地页 yingt.fun/ndcpp.com 共 13 条（四边 59 条规则 + 14 条重写，Mesl 同步为 106 条），惊喜券弹窗 H5 族 lf-fe* 随后生效启用（四边 59 条），短剧/直播源与章间视频 CDN 等可选规则以注释形式附在各文件内、默认不生效，删行首注释号即可启用；OKX 新增四种插件格式（Loon/Shadowrocket/QX/Stash，DIRECT 已写明、导入即生效），旧规则集版随后删除，只保留插件版；仓库目录重组为 FanQieNovel / OKX / Tip 三个文件夹，文件名去掉下划线与 clean / Cloudflare 字样，旧 raw 地址失效请改用新地址；QX 两件套改名为 FanQieNovelFL.snippet（分流）与 FanQieNovelCX.qxrewrite（重写）以便区分；OKX 旧规则集版（.list / yaml）删除，只保留四种插件格式；GitHub 用户名改为 SuzukiCN，仓库与全部 raw 地址同步更新；
+- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Tip/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；随后插件作者统一改为 Suzuki（来源在各文件说明与致谢中备注），新增 applog/misc 埋点族、toutiaocloud 监控主机与底部浮层广告落地页 yingt.fun/ndcpp.com 共 13 条（四边 59 条规则 + 14 条重写，Mesl 同步为 106 条），惊喜券弹窗 H5 族 lf-fe* 随后生效启用（四边 59 条），短剧/直播源与章间视频 CDN 等可选规则以注释形式附在各文件内、默认不生效，删行首注释号即可启用；OKX 新增四种插件格式（Loon/Shadowrocket/QX/Stash，DIRECT 已写明、导入即生效），旧规则集版随后删除，只保留插件版；仓库目录重组为 FanQieNovel / OKX / Tip 三个文件夹，文件名去掉下划线与 clean / Cloudflare 字样，旧 raw 地址失效请改用新地址；QX 两件套改名为 FanQieNovelFL.snippet（分流）与 FanQieNovelCX.qxrewrite（重写）以便区分；OKX 旧规则集版（.list / yaml）删除，只保留四种插件格式；GitHub 用户名改为 SuzukiCN，仓库与全部 raw 地址同步更新；Mesl 备份转移至私密仓库 SuzukiCN/BeiFen，备份分支删除；
 - **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
 - **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKXStashv2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
 - **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；
