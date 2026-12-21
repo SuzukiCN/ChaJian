@@ -1,5 +1,5 @@
 #!name=OKX 直连（清理版）
-#!desc=OKX + Cloudflare 直连（清理版 47 条）：策略已写明 DIRECT，导入即生效，无需手动添加直连规则；故意不含 cloudflare.com 整后缀，避免验证域名被强制直连（2026-12-21）
+#!desc=OKX + Cloudflare 直连（清理版 45 条）：策略已写明 DIRECT，导入即生效，无需手动添加直连规则；故意不含 cloudflare.com 整后缀，避免验证域名被强制直连（2026-12-22）
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -49,5 +49,3 @@ DOMAIN,aa.online-metrix.net,DIRECT
 DOMAIN,wspri.gihiji.com.eo.dnse4.com,DIRECT
 DOMAIN,wsdexpri.gihiji.com.eo.dnse4.com,DIRECT
 DOMAIN,register.appattest.apple.com,DIRECT
-IP-CIDR,8.210.73.205/32,DIRECT,no-resolve
-IP-CIDR,47.242.92.56/32,DIRECT,no-resolve

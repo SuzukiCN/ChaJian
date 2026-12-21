@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""ChaJian 规则自动校验：重复、四边一致、条数、红线域名、IP 规则。
+每次推送由 GitHub Actions 运行；本地也可直接 python3 scripts/validate_rules.py
+"""
+import pathlib, re, sys
+from collections import Counter
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+errors = []
+
+def rules(path):
+    out = []
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        s = line.strip().strip("'- ")
+        m = re.match(r"(DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN|IP-CIDR|host-suffix|host-keyword|host|ip-cidr)\s*,\s*([^,]+?)\s*,\s*([A-Za-z]+)", s)
+        if m:
+            typ = m.group(1).upper().replace("HOST", "DOMAIN")
+            out.append((typ, m.group(2).lower(), m.group(3).upper()))
+    return out
+
+def rewrites(path):
+    out = []
+    for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+        s = line.strip().strip("'- ")
+        if s.startswith("^http"):
+            out.append(re.split(r"\s+(?:url\s+reject|_ reject|- reject)", s)[0])
+    return out
+
+FAN = {
+    "QX": "FanQieNovel/FanQieNovelFL.snippet",
+    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
+}
+OKX = {
+    "QX": "OKX/OKXQuantumultX.snippet",
+    "Loon": "OKX/OKXLoon.plugin",
+    "Shadowrocket": "OKX/OKXShadowrocket.module",
+    "Stash": "OKX/OKXStash.stoverride",
+}
+RW = {
+    "QX": "FanQieNovel/FanQieNovelCX.qxrewrite",
+    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
+}
+REDLINE = {"bytedance.com", "zijieapi.com", "i.snssdk.com", "is.snssdk.com",
+           "fqnovelvod.com", "p3-reading-sign.fqnovelpic.com"}
+
+def check_group(name, files):
+    parsed = {k: rules(p) for k, p in files.items()}
+    for k, v in parsed.items():
+        dups = [x for x, c in Counter(v).items() if c > 1]
+        if dups:
+            errors.append(f"{name} {k} 有重复规则: {dups}")
+        ips = [x for x in v if x[0] == "IP-CIDR"]
+        if ips:
+            errors.append(f"{name} {k} 含 IP 规则（2026-12-22 已决定删除）: {ips}")
+    base = parsed["QX"]
+    for k, v in parsed.items():
+        if v != base:
+            errors.append(f"{name} {k} 与 QX 不一致: 多 {sorted(set(v)-set(base))} 少 {sorted(set(base)-set(v))}")
+    return base
+
+fan = check_group("番茄", FAN)
+okx = check_group("OKX", OKX)
+
+bad = [x for x in fan if x[1] in REDLINE]
+if bad:
+    errors.append(f"番茄规则混入红线域名: {bad}")
+
+rw = {k: rewrites(p) for k, p in RW.items()}
+for k, v in rw.items():
+    dups = [x for x, c in Counter(v).items() if c > 1]
+    if dups:
+        errors.append(f"重写 {k} 有重复: {dups}")
+    if set(v) != set(rw["QX"]):
+        errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
+
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
+if not m or (int(m.group(1)), int(m.group(2))) != (len(fan), len(rw["QX"])):
+    errors.append(f"README 番茄条数与实际不符: 实际 {len(fan)}+{len(rw['QX'])}")
+m = re.search(r"OKX 规则为 (\d+) 条", readme)
+if not m or int(m.group(1)) != len(okx):
+    errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
+
+if errors:
+    print("校验失败:")
+    for e in errors:
+        print(" -", e)
+    sys.exit(1)
+print(f"校验通过: 番茄 {len(fan)} 条规则 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")

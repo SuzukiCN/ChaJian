@@ -105,12 +105,6 @@ DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
 DOMAIN,p8-webcast-sign.douyinpic.com,REJECT
 DOMAIN,p9-webcast-sign.douyinpic.com,REJECT
 DOMAIN-SUFFIX,douyinliving.com,REJECT
-IP-CIDR,49.71.37.101/32,REJECT,no-resolve
-IP-CIDR,117.71.105.23/32,REJECT,no-resolve
-IP-CIDR,218.94.207.205/32,REJECT,no-resolve
-IP-CIDR,117.92.229.188/32,REJECT,no-resolve
-IP-CIDR,101.36.166.16/32,REJECT,no-resolve
-IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject
