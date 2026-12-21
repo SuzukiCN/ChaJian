@@ -197,7 +197,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 
 ## 五、致谢与来源
 
-- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，2026-12-21 新增部分借鉴许舟的番茄去广告模块（https://son.zhiaon.top/m/fanqie.sgmodule ），2026-12-22 直播/小游戏广告域名借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 等公开规则，Loon 脚本版借鉴 [taiji951906413/loon-resource](https://github.com/taiji951906413/loon-resource) 的番茄系去广告并按实测副作用修复（客服/商城/短剧）；本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
+- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，2026-12-21 新增部分借鉴许舟的番茄去广告模块（https://son.zhiaon.top/m/fanqie.sgmodule ），2026-12-22 直播/小游戏广告域名借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 等公开规则，Loon 脚本版借鉴 [taiji951906413/loon-resource](https://github.com/taiji951906413/loon-resource) 的番茄系去广告并按实测副作用修复（客服/商城/短剧），校验/审计/护栏脚本借鉴 [E-R-Butch/ACL4SSR-Redux](https://github.com/E-R-Butch/ACL4SSR-Redux) 的维护思路；本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
 - **OKX + Cloudflare 直连规则**：参考社区公开的 OKX / Cloudflare 直连清单，整理成各客户端可用格式；
 - 感谢以上原作者和分享者。如果你认为某条规则或脚本侵犯了你的权益，可以在 Issues 里说明，我会处理。
 - 使用与转载规则见仓库根目录的 [LICENSE](https://github.com/SuzukiCN/ChaJian/blob/main/LICENSE)。

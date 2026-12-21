@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ChaJian 规则自动校验：重复、四边一致、条数、红线域名、IP 规则。
+"""ChaJian 规则自动校验：重复、四边一致、条数、红线域名、IP 规则，
+并串联可达性审计、仓库范围扫描与单元测试（借鉴 ACL4SSR-Redux）。
 每次推送由 GitHub Actions 运行；本地也可直接 python3 scripts/validate_rules.py
 """
 import pathlib, re, sys
@@ -84,6 +85,17 @@ if not m or (int(m.group(1)), int(m.group(2))) != (len(fan), len(rw["QX"])):
 m = re.search(r"OKX 规则为 (\d+) 条", readme)
 if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
+
+# 串联审计/扫描/测试（已有 Actions 工作流只跑本脚本，一并覆盖）
+import subprocess
+for cmd in ([sys.executable, str(ROOT / "scripts/audit_rules.py")],
+            [sys.executable, str(ROOT / "scripts/check_repo_scope.py")],
+            [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"]):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    tail = (r.stdout + r.stderr).strip().splitlines()
+    print(tail[-1] if tail else cmd[-1])
+    if r.returncode != 0:
+        errors.append(f"{cmd[-1]} 失败:\n" + "\n".join(tail[-15:]))
 
 if errors:
     print("校验失败:")

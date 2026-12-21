@@ -1,0 +1,506 @@
+[
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
+  },
+  {
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,www.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,web3.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsdexpri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,openapi.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,ws.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsus.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsuspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseea.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXQuantumultX.snippet",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseeapap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,www.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,web3.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsdexpri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,openapi.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,ws.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsus.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsuspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseea.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXLoon.plugin",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseeapap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,www.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,web3.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsdexpri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,openapi.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,ws.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsus.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsuspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseea.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXShadowrocket.module",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseeapap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,www.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,web3.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsdexpri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsspri.okx.com.cdn.cloudflare.net,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,openapi.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,ws.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsus.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wsuspap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseea.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  },
+  {
+    "file": "OKX/OKXStash.stoverride",
+    "kind": "shadowed",
+    "rule": "DOMAIN,wseeapap.okx.com,DIRECT",
+    "covered_by": "DOMAIN-SUFFIX,okx.com,DIRECT"
+  }
+]
