@@ -48,7 +48,6 @@ DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT
 # 2026-12-21 22:25 全屏广告日志定位：广告域名全 REJECT 后仍跳，剩余可疑 DIRECT 主机，精确拦截（reading-sign 可能影响章节图片）
-DOMAIN,p3-reading-sign.fqnovelpic.com,REJECT
 DOMAIN,p3-ecom-qualification-sign.ecombdimg.com,REJECT
 DOMAIN,lf3-ad.searchpstatp.com,REJECT
 # 2026-12-21 新增（借鉴许舟 v1.27.2）：applog/misc 埋点族 + toutiaocloud 监控主机 + 底部浮层广告落地页
