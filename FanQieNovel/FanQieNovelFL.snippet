@@ -1,4 +1,4 @@
-; 番茄小说去广告（清理版，听书兼容）72 条规则（2026-12-21）
+; 番茄小说去广告（清理版，听书兼容）90 条规则（2026-12-21）
 ; 作者：Suzuki；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2（https://son.zhiaon.top/m/fanqie.sgmodule）
 ; 清理版：听书兼容版：已移除 bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com 与 ixigua 媒体域名拦截规则，其余与原版 zqzess 一致
 ; 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-21）
@@ -80,6 +80,25 @@ host, lf26-cdn-tos.bytegecko.com, reject
 host-suffix, sjxydc.com, reject
 ; 2026-12-22 00:26 lf26-stark-cdn.bdgp.cc 走 DIRECT 后全屏广告跳出，bdgp.cc 后缀拦截
 host-suffix, bdgp.cc, reject
+; 2026-12-22 借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 补直播/小游戏广告域名
+host, webcast-open.douyin.com, reject
+host, webcast5-open-lf.douyin.com, reject
+host, webcast5-open-hl.douyin.com, reject
+host, p3-webcast-sign.douyinpic.com, reject
+host, p11-webcast-sign.douyinpic.com, reject
+host, minigame3-normal-lf.zijieapi.com, reject
+host, minigame3-normal-hl.zijieapi.com, reject
+host, minigame3-normal-lq.zijieapi.com, reject
+host, minigame5-normal-lf.zijieapi.com, reject
+host, minigame5-normal-hl.zijieapi.com, reject
+host, minigame5-normal-lq.zijieapi.com, reject
+host, lf-ad-ies.bytecdn.cn, reject
+host, mon11-misc-lf.fqnovel.com, reject
+host, mon11-misc-hl.fqnovel.com, reject
+host, mon11-misc-lq.fqnovel.com, reject
+host, mon3-misc-lf.fqnovel.com, reject
+host, ads3-normal-lq.zijieapi.com, reject
+host, ads5-normal-lq.zijieapi.com, reject
 ip-cidr, 49.71.37.101/32, reject
 ip-cidr, 117.71.105.23/32, reject
 ip-cidr, 218.94.207.205/32, reject
