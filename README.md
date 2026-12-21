@@ -27,7 +27,8 @@ ChaJian/
 │   │   ├── FanQieNovelQXScriptFL.snippet
 │   │   ├── FanQieNovelQXScriptCX.qxrewrite
 │   │   ├── FanQieNovelStashScript.stoverride
-│   │   └── fanqie_ad_filter.js        四边共用过滤脚本
+│   │   ├── fanqie_ad_filter.js        四边共用过滤脚本
+│   │   └── README.md                  脚本版说明（与规则版区别/装法）
 │   ├── FanQieNovelShadowrocket.module
 │   ├── FanQieNovelFL.snippet            QuantumultX 分流
 │   ├── FanQieNovelCX.qxrewrite          QuantumultX 重写
