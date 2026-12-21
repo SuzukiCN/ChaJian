@@ -1,0 +1,72 @@
+#!name=番茄小说去广告·脚本版（听书兼容）
+#!desc=重点去广告、尽量不误伤：穿山甲广告 SDK 拦截 + 脚本剔除信息流广告条目。已按实测副作用修复：不解密即时通讯接口（客服聊天正常）、不拦阿里系域名（商城商品图正常）、短剧/书卡白名单保留、不碰图片与听书音频域名。激励广告与开屏走同一广告接口，拦后同样看不了。非完全去广告。
+#!author=Suzuki
+#!system=ios
+#!date=2026-12-22
+#!homepage=https://github.com/SuzukiCN/ChaJian
+
+# ============================================================
+# 借鉴 taiji951906413/loon-resource 的番茄系去广告（分档规则 + 信息流脚本），
+# 按作者实测副作用修复后自托管。原版问题与修复：
+#   无法与客服聊天 → 脚本正则去掉 imapi-oth.zijieapi.com，MitM 不再覆盖 *.zijieapi.com
+#   商城/商品图片受影响 → 阿里系 Tanx/阿里妈妈域名改可选档，默认不启用
+#   看不了短剧 → 脚本加内容白名单，带书籍/剧集/章节标识的条目不删
+#   听书/图片 → 不拦 fqnovelvod、ttplayer 及任何图片 CDN 域名，脚本只改接口 JSON
+# 与 87 条规则版二选一，不要同时开两个番茄插件。
+# ============================================================
+
+[Rule]
+
+# ---------- 档位 A：穿山甲 / 巨量引擎广告 SDK（去广告主力，建议常开） ----------
+# 开屏、信息流、激励视频走这里。拦掉后广告位空白；激励广告同样看不了。
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+
+# ---------- 档位 B：埋点与监控（只是少上报，不影响功能） ----------
+DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
+DOMAIN-SUFFIX,apm.snssdk.com,REJECT
+DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
+DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+
+# ---------- 档位 C：有风险，默认不启用 ----------
+# log.snssdk.com 是 AppLog 主通道，部分版本登录/风控也复用；
+# gurd.snssdk.com 是设备注册，拦了可能触发“环境异常”。
+# DOMAIN-SUFFIX,log.snssdk.com,REJECT
+# DOMAIN-SUFFIX,gurd.snssdk.com,REJECT
+
+# ---------- 档位 D：阿里系广告联盟（可选，默认不启用） ----------
+# 番茄开屏偶有天猫广告走阿里妈妈；但抖音商城商品图也走这批域名，
+# 实测会误伤商城与商品图片。开屏天猫广告烦人时再删行首 # 启用。
+# DOMAIN-SUFFIX,tanx.com,REJECT
+# DOMAIN-SUFFIX,alimama.com,REJECT
+# DOMAIN-SUFFIX,mmstat.com,REJECT
+# DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
+# DOMAIN-SUFFIX,atanx2.alicdn.com,REJECT
+# DOMAIN-SUFFIX,simba.taobao.com,REJECT
+# DOMAIN-SUFFIX,adash.m.taobao.com,REJECT
+
+# 穿山甲国际版 SDK 域名（国内版用不到，保守起见也拦）
+DOMAIN-SUFFIX,pangle.io,REJECT
+
+# 注意：绝对不要 REJECT 下面这些，否则听书/阅读/图片直接坏掉
+#   fqnovelvod.com / ttplayer        （听书音频）
+#   api*-normal-*.fqnovel.com        （主 API）
+#   reading.snssdk.com               （H5 页面/接口）
+#   *.fqnovelpic.com / *.byteimg.com / *.douyinpic.com / *.ecombdimg.com（封面/商品图）
+#   imapi-oth.zijieapi.com           （客服/即时通讯）
+
+[Script]
+
+# 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
+# 脚本自托管于本仓库，带内容白名单与删空护栏。
+http-response ^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/ script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js, requires-body=true, max-size=0, timeout=30
+
+[MITM]
+
+# 只解密番茄接口域名，不覆盖 *.snssdk.com / *.zijieapi.com 全域
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com

@@ -21,12 +21,13 @@
 ChaJian/
 ├── FanQieNovel/                   番茄小说去广告（听书兼容版）
 │   ├── FanQieNovelLoon.plugin
-│   ├── FanQieNovelLoonScript.plugin   Loon 脚本版（与规则版二选一）
-│   ├── FanQieNovelShadowrocketScript.module  Shadowrocket 脚本版
-│   ├── FanQieNovelQXScriptFL.snippet  QuantumultX 脚本版分流
-│   ├── FanQieNovelQXScriptCX.qxrewrite  QuantumultX 脚本版重写
-│   ├── FanQieNovelStashScript.stoverride  Stash 脚本版
-│   ├── fanqie_ad_filter.js            脚本版信息流过滤脚本
+│   ├── Script/                        脚本版（四边，与规则版二选一）
+│   │   ├── FanQieNovelLoonScript.plugin
+│   │   ├── FanQieNovelShadowrocketScript.module
+│   │   ├── FanQieNovelQXScriptFL.snippet
+│   │   ├── FanQieNovelQXScriptCX.qxrewrite
+│   │   ├── FanQieNovelStashScript.stoverride
+│   │   └── fanqie_ad_filter.js        四边共用过滤脚本
 │   ├── FanQieNovelShadowrocket.module
 │   ├── FanQieNovelFL.snippet            QuantumultX 分流
 │   ├── FanQieNovelCX.qxrewrite          QuantumultX 重写
