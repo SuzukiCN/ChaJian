@@ -1,12 +1,12 @@
-# ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
+# ChaJian｜番茄去广告（规则版+脚本版）+ OKX直连
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告有两套、四边齐全、二选一：规则版 88 条规则 + 14 条重写，脚本版在 `FanQieNovel/Script/`（脚本过滤信息流广告）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告有两套、四边齐全、二选一：规则版在 `FanQieNovel/Rule/`（88 条规则 + 14 条重写），脚本版在 `FanQieNovel/Script/`（脚本过滤信息流广告）；OKX直连为 45 条规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
 主要包含两块规则，外加一个可选的 Stash 脚本面板：
 
-1. **番茄小说去广告（清理版）**：拦截番茄小说 App 内的广告域名、广告接口；
+1. **番茄去广告**：规则版（`FanQieNovel/Rule/`）拦截广告域名与接口，脚本版（`FanQieNovel/Script/`）脚本过滤信息流广告，二选一；
 2. **OKX + Cloudflare 直连规则**：让 OKX 主站、API、WebSocket 及相关 Cloudflare 域名走直连。
 
 > **说明**：仓库里的规则和脚本都不是我原创，均借鉴自他人的公开分享，再按自己的使用习惯做了清理与优化；仅供自用与学习交流。
@@ -58,7 +58,7 @@ ChaJian/
 
 ---
 
-## 一、番茄小说去广告（清理版）
+## 一、番茄去广告（规则版 + 脚本版）
 
 ### 作用
 
@@ -67,7 +67,7 @@ ChaJian/
 - 广告签名、统计、上报类域名；
 - 广告 SDK 接口（URL 重写 `reject`）；
 
-### 清理版改了什么
+### 规则版改了什么
 
 基于 [zqzess](https://github.com/zqzess/rule_for_quantumultX) 的规则整理，针对**听书场景做了兼容清理**：
 
@@ -79,7 +79,7 @@ ChaJian/
 
 2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
 
-这样做是为了避免误伤听书音频。四边均为 88 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
+这样做是为了避免误伤听书音频。规则版四边均为 88 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -245,7 +245,7 @@ A：在客户端里用的是远程链接的话，直接在该客户端的“规�
 A：MITM 只对规则中列出的域名（含少量通配）做 HTTPS 解密，其他网站不会被解密；但仍建议只信任对应客户端自己的证书，并且不要在不信任的网络环境下开启。
 
 **Q：番茄小说听书没声音或音频被拦截了？**
-A：本仓库的清理版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
+A：本仓库的规则版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
 
 **Q：OKX 规则会让其他网站也直连吗？**
 A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Apple 验证域名等少数通用域名，其他 App 访问这些域名时同样会走直连；其余均为 OKX 主站/API/CDN 相关域名。

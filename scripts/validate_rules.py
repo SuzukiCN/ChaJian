@@ -82,7 +82,7 @@ readme = (ROOT / "README.md").read_text(encoding="utf-8")
 m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
 if not m or (int(m.group(1)), int(m.group(2))) != (len(fan), len(rw["QX"])):
     errors.append(f"README 番茄条数与实际不符: 实际 {len(fan)}+{len(rw['QX'])}")
-m = re.search(r"OKX 规则为 (\d+) 条", readme)
+m = re.search(r"OKX直连为 (\d+) 条", readme)
 if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
