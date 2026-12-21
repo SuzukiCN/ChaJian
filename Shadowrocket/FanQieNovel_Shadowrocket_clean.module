@@ -61,10 +61,10 @@ DOMAIN-SUFFIX,ndcpp.com,REJECT
 # DOMAIN-KEYWORD,dy-sourcecdn,REJECT
 # DOMAIN-KEYWORD,webcastcdn-tos,REJECT
 # DOMAIN-KEYWORD,webcast-cdn-tos,REJECT
-# 【可选·默认不生效】惊喜券弹窗 H5 族（lf-fe*）+ 章间视频广告 CDN（lf26/sjxydc）：可能误伤福利活动页。生效方法同上，删掉行首 # 号
-# DOMAIN,lf-fe.fqnovelstatic.com,REJECT
-# DOMAIN,lf-fe2.fqnovelstatic.com,REJECT
-# DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
+# 【可选·默认不生效】章间视频广告 CDN（lf26/sjxydc）：可能误伤福利活动页。（惊喜券弹窗 H5 族 lf-fe* 已于 2026-12-21 生效启用，见上方三条 DOMAIN）生效方法同上，删掉行首 # 号
+DOMAIN,lf-fe.fqnovelstatic.com,REJECT
+DOMAIN,lf-fe2.fqnovelstatic.com,REJECT
+DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
 # DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT
 # DOMAIN-SUFFIX,sjxydc.com,REJECT
 IP-CIDR,49.71.37.101/32,REJECT,no-resolve
