@@ -86,6 +86,15 @@ m = re.search(r"OKX 规则为 (\d+) 条", readme)
 if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
+# 说明同步检查：README 里的 raw 链接必须对应仓库内真实文件，条数口径不许过期
+for doc in ("README.md", "FanQieNovel/README.md", "FanQieNovel/Script/README.md"):
+    text = (ROOT / doc).read_text(encoding="utf-8")
+    for link in re.findall(r"raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/([^)\s`]+)", text):
+        if not (ROOT / link).exists():
+            errors.append(f"{doc} 链接指向不存在的文件: {link}")
+    if "87 条规则版" in text:
+        errors.append(f"{doc} 条数口径过期（应为 88 条规则版）")
+
 # 串联审计/扫描/测试（已有 Actions 工作流只跑本脚本，一并覆盖）
 import os, subprocess
 for cmd in ([sys.executable, str(ROOT / "scripts/audit_rules.py")],
