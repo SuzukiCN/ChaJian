@@ -53,12 +53,12 @@ host, mon.toutiaocloud.com, reject
 host, mon.toutiaocloud.net, reject
 host-suffix, yingt.fun, reject
 host-suffix, ndcpp.com, reject
-; 【可选·默认不生效】短剧/直播源拦截：去掉短剧卡片，但番茄/抖音短剧与直播也播不了。生效方法：删掉下面每行开头的 ; 号后刷新插件（本地副本改，远程更新会覆盖；想长期生效喊作者改仓库）
-; host-keyword, webcast-gr-sourcecdn, reject
-; host-keyword, gr-sourcecdn, reject
-; host-keyword, dy-sourcecdn, reject
-; host-keyword, webcastcdn-tos, reject
-; host-keyword, webcast-cdn-tos, reject
+; 【已生效】短剧/直播源拦截（2026-12-21 QX 听书实测：bytegecko sourcecdn 为章间全屏广告素材源，启用拦截；代价是番茄/抖音短剧与直播可能播不了）
+host-keyword, webcast-gr-sourcecdn, reject
+host-keyword, gr-sourcecdn, reject
+host-keyword, dy-sourcecdn, reject
+host-keyword, webcastcdn-tos, reject
+host-keyword, webcast-cdn-tos, reject
 ; 【可选·默认不生效】章间视频广告 CDN（lf26/sjxydc）：可能误伤福利活动页。（惊喜券弹窗 H5 族 lf-fe* 已生效启用）生效方法同上，删掉行首 ; 号
 host, lf-fe.fqnovelstatic.com, reject
 host, lf-fe2.fqnovelstatic.com, reject
