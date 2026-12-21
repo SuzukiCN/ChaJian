@@ -4,7 +4,7 @@
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
 # 借鉴 taiji951906413/loon-resource 的番茄系去广告，按作者实测副作用修复后自托管。
-# 与 88 条规则版二选一，不要同时开两个番茄插件。
+# 与 92 条规则版二选一，不要同时开两个番茄插件。
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT

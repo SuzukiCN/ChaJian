@@ -1,5 +1,5 @@
 #!name=番茄去广告
-#!desc=88 条规则 + 14 条重写，听书正常。需开 MitM。仍有很少全屏广告，非完全去广告。
+#!desc=92 条规则 + 14 条重写，听书正常。需开 MitM。仍有很少全屏广告，非完全去广告。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -108,6 +108,11 @@ DOMAIN-SUFFIX,douyinliving.com,REJECT
 
 # 2026-12-22 借鉴 fmz200/wool_scripts 祖先版补增长推送域名
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+# 2026-12-22 04:11 QX 脚本版日志定位：orange-sign 素材与 mgsdk-sign dailygn 镜像漏网，规则版同步补精确主机
+DOMAIN,p26-orange-sign.byteimg.com,REJECT
+DOMAIN,lf3-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,lf6-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,lf9-mgsdk-sign.dailygn.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject

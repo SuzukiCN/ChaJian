@@ -99,8 +99,8 @@ for doc in ("README.md", "FanQieNovel/README.md", "FanQieNovel/Script/README.md"
     for link in re.findall(r"raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/([^)\s`]+)", text):
         if not (ROOT / link).exists():
             errors.append(f"{doc} 链接指向不存在的文件: {link}")
-    if "与 87 条规则版" in text:
-        errors.append(f"{doc} 条数口径过期（应为 88 条规则版）")
+    if "与 88 条规则版" in text or "与 87 条规则版" in text:
+        errors.append(f"{doc} 条数口径过期（应为 92 条规则版）")
 
 # 串联审计/扫描/测试（已有 Actions 工作流只跑本脚本，一并覆盖）
 import os, subprocess
