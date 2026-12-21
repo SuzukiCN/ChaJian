@@ -9,9 +9,11 @@
 
 ## 文件
 
-| 客户端 | 插件版（推荐，导入即生效） | 规则集版（旧格式，需手动选 DIRECT） |
-|---|---|---|
-| Loon | `OKXLoon.plugin` | `OKXLoon.list` |
-| Shadowrocket | `OKXShadowrocket.module` | `OKXShadowrocket.list` |
-| QuantumultX | `OKXQuantumultX.snippet`（加「引用资源 - 分流」） | `OKXQuantumultX.list` |
-| Stash | `OKXStash.stoverride` | `OKXStashv2.yaml`（classical + yaml 引用） |
+四种客户端均为插件格式，导入开启即生效：
+
+| 客户端 | 文件 |
+|---|---|
+| Loon | `OKXLoon.plugin` |
+| Shadowrocket | `OKXShadowrocket.module` |
+| QuantumultX | `OKXQuantumultX.snippet`（加「引用资源 - 分流」） |
+| Stash | `OKXStash.stoverride` |
