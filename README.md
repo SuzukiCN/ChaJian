@@ -11,6 +11,8 @@
 
 > **说明**：仓库里的规则和脚本都不是我原创，均借鉴自他人的公开分享，再按自己的使用习惯做了清理与优化；仅供自用与学习交流。
 
+> **许可**：个人非商业使用，禁止商用；同时禁止 Anthropic 及其关联方、ClaudeBot 等爬虫/训练系统使用本仓库内容（NO CLAUDE），详见 [LICENSE](LICENSE)。
+
 ---
 
 ## 目录结构
@@ -215,6 +217,7 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
+- **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
 - **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKX_Stash_v2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
 - **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；
 - **2026-12-15**：番茄四边文件描述补上“非完全去广告、更新后可能失效”备注；QuantumultX 重写补齐至 16 条，与其他三边一致；`Tip.yaml` 改名为 `Tip.js` 并补用法说明；README 补 QuantumultX / OKX 的添加位置与策略说明；
