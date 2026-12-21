@@ -4,18 +4,18 @@
 // 查询接口 https://ipwho.is（HTTPS 加密传输，免费 1000 次/天/出口IP）；出口 IP 仍会发送给该服务
 $httpClient.get('https://ipwho.is/?lang=zh-CN', function(error, response, data) {
   if (error) {
-    $done({ title: 'IP 信息', content: '获取失败', icon: 'network' })
+    $done({ title: '出口IP', content: '获取失败', icon: 'network' })
     return
   }
   let d
   try {
     d = JSON.parse(data)
   } catch (e) {
-    $done({ title: 'IP 信息', content: '获取失败', icon: 'network' })
+    $done({ title: '出口IP', content: '获取失败', icon: 'network' })
     return
   }
   if (!d || d.success !== true) {
-    $done({ title: 'IP 信息', content: '获取失败', icon: 'network' })
+    $done({ title: '出口IP', content: '获取失败', icon: 'network' })
     return
   }
   const flag = (d.flag && d.flag.emoji) ? d.flag.emoji + ' ' : ''

@@ -1,6 +1,6 @@
 # ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 88 条规则 + 14 条重写（另有可选规则注释待启用）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告有两套、四边齐全、二选一：规则版 88 条规则 + 14 条重写，脚本版在 `FanQieNovel/Script/`（脚本过滤信息流广告）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
@@ -44,12 +44,13 @@ ChaJian/
 │   ├── Tip.js
 │   ├── Tip.stoverride
 │   └── README.md
-├── scripts/validate_rules.py      规则自动校验（每次推送自动运行）
+├── scripts/                       校验/审计/护栏脚本（每次推送自动运行）
+├── tests/test_scripts.py          校验脚本单元测试
 ├── README.md                      本说明
 └── LICENSE                        使用许可
 ```
 
-> **稳定版**：`stable` 分支是留作回滚的稳定版，把 raw 链接里的 `main` 换成 `stable` 即可用稳定版；日常更新在 `main`，每次推送会先过自动校验（重复/四边一致/条数/红线域名）。
+> **稳定版**：`stable` 分支是留作回滚的稳定版（87 条规则版，无脚本版），把规则版 raw 链接里的 `main` 换成 `stable` 即可用稳定版；脚本版只有 `main`；日常更新在 `main`，每次推送会先过自动校验（重复/四边一致/条数/红线域名）。
 >
 > Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）存放在私密仓库 `SuzukiCN/BeiFen` 的 `Mesl/` 目录，本仓库不再放备份分支。
 
