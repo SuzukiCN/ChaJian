@@ -1,6 +1,6 @@
 # ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 22 条规则 + 16 条重写；OKX 规则为 47 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 43 条规则 + 18 条重写；OKX 规则为 47 条清理版直连规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
@@ -28,16 +28,18 @@ ChaJian/
 │   └── FanQieNovel_Shadowrocket_clean.module
 ├── Stash/                         Stash 版番茄小说去广告
 │   ├── FanQieNovel_Stash_clean.stoverride
-│   └── Tip.js                          出口 IP 信息脚本面板（可选用）
+│   ├── Tip.js                          出口 IP 信息脚本面板（可选用）
+│   └── Tip.stoverride                  Tip 面板一键安装覆写（可选用）
 ├── OKX-Cloudflare-Rules/          OKX + Cloudflare 直连规则（各客户端格式）
 │   ├── OKX_Cloudflare_Loon.list
 │   ├── OKX_Cloudflare_Shadowrocket.list
 │   ├── OKX_QuantumultX.list
 │   └── OKX_Stash_v2.yaml
+├── README.md                      本说明
 └── LICENSE                        使用许可
 ```
 
-> Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/yy1589303118o/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支，主分支不再放这个备份。
+> Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）已移到 [`备份`](https://github.com/yy1589303118o/ChaJian/tree/%E5%A4%87%E4%BB%BD) 分支的 `Mesl/` 目录，主分支不再放这个备份。注意：备份分支里除 `Mesl/` 外还留有旧版仓库文件，已过期，不要从备份分支导入规则，请以主分支为准。
 
 ---
 
@@ -61,7 +63,9 @@ ChaJian/
 - 移除 `fqnovelvod` 视频重写；
 - 移除 ttplayer UA 规则。
 
-这样做是为了避免误伤听书音频；其余广告规则与原版一致。四边均为 22 条规则 + 16 条重写。仍保留 `bytegoofy.com`、`byteorge.com` 整后缀拦截，如懂车帝等其他字节系 App 出现异常，可先停用本规则对照排查。
+2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
+
+这样做是为了避免误伤听书音频。四边均为 43 条规则 + 18 条重写。仍保留 `bytegoofy.com`、`byteorge.com` 整后缀拦截，如懂车帝等其他字节系 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -157,15 +161,16 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-15 | 规则含域名/IP + URL 重写；重写部分需开启 MITM |
-| OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-15 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-21 | 43 条规则 + 18 条重写；重写部分需开启 MITM |
+| OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-21 核对 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
 
 
 ---
 
 ## 四、其他
 
-- `Stash/Tip.js`：一个可选的 Stash 脚本面板（磁贴），调用 `ip-api.com` 显示当前出口 IP、运营商和地区，不属于拦截规则。注意它通过 `http://ip-api.com` 明文查询（免费接口不支持 HTTPS），出口 IP 会发送给该服务。
+- `Stash/Tip.js`：一个可选的 Stash 脚本面板（磁贴），调用 `https://ipwho.is` 显示当前出口 IP、运营商和地区（带国旗），不属于拦截规则。查询走 HTTPS 加密传输（免费 1000 次/天/出口 IP），但出口 IP 仍会发送给该服务。
+  一键安装：直接导入覆写 `https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/Tip.stoverride` 即可；手动引用方式如下。
   在 Stash 配置或覆写中这样引用（`tiles` 与 `script-providers` 的名称需一致）：
 
   ```yaml
@@ -185,7 +190,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 ## 五、致谢与来源
 
-- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
+- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，2026-12-21 新增部分借鉴许舟的番茄去广告模块（https://son.zhiaon.top/m/fanqie.sgmodule ）；本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
 - **OKX + Cloudflare 直连规则**：参考社区公开的 OKX / Cloudflare 直连清单，整理成各客户端可用格式；
 - 感谢以上原作者和分享者。如果你认为某条规则或脚本侵犯了你的权益，可以在 Issues 里说明，我会处理。
 - 使用与转载规则见仓库根目录的 [LICENSE](https://github.com/yy1589303118o/ChaJian/blob/main/LICENSE)。
@@ -207,7 +212,7 @@ A：域名拦截部分不需要 MITM 就会生效；URL 重写部分必须开启
 A：在客户端里用的是远程链接的话，直接在该客户端的“规则/模块/重写”页面点更新或刷新；如果是手动导入的文件，重新下载仓库里的最新文件再导入。
 
 **Q：开启 MITM 会不会泄露隐私？**
-A：MITM 只对规则中列出的域名做 HTTPS 解密，其他网站不会被解密；但仍建议只信任对应客户端自己的证书，并且不要在不信任的网络环境下开启。
+A：MITM 只对规则中列出的域名（含少量通配）做 HTTPS 解密，其他网站不会被解密；但仍建议只信任对应客户端自己的证书，并且不要在不信任的网络环境下开启。
 
 **Q：番茄小说听书没声音或音频被拦截了？**
 A：本仓库的清理版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
@@ -217,6 +222,7 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
+- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Stash/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；
 - **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
 - **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKX_Stash_v2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
 - **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；

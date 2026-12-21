@@ -4,7 +4,7 @@
 # Shadowrocket Remote Rule Set
 # 策略需选 DIRECT，并放在代理/兜底规则之前
 # 不含 cloudflare.com 整后缀，避免验证域名被强制直连
-# 共 47 条规则：OKX 主站/API/WebSocket/CDN 直连
+# 共 47 条规则：OKX 主站/API/WebSocket/CDN 直连（2026-12-21 核对，主流规则集无新增域名可补）
 # ==========================================
 
 

@@ -1,8 +1,7 @@
 # ==========================================
-# OKX DIRECT (cleaned) - Quantumult X
-# Converted from OKX_Cloudflare_Shadowrocket.list
-# No host-suffix, cloudflare.com, direct rule, so
-# challenges.cloudflare.com is not forced direct.
+# OKX 直连规则（清理版）- Quantumult X，共 47 条（2026-12-21 核对）
+# 策略已写明 direct，加到「引用资源 - 分流」，资源解析器保持关闭
+# 不含 cloudflare.com 整后缀，避免验证域名被强制直连
 # ==========================================
 
 # OKX 主站
