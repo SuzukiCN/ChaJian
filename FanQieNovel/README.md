@@ -12,13 +12,13 @@
 
 | 客户端 | 文件 |
 |---|---|
-| Loon（规则版） | `FanQieNovelLoon.plugin`（88 条规则 + 14 条重写） |
+| Loon（规则版） | `Rule/FanQieNovelLoon.plugin`（88 条规则 + 14 条重写） |
 | Loon（脚本版） | `Script/FanQieNovelLoonScript.plugin` + `Script/fanqie_ad_filter.js`（分档规则 + 信息流脚本，二选一，不要与规则版同开） |
-| Shadowrocket（规则版） | `FanQieNovelShadowrocket.module` |
+| Shadowrocket（规则版） | `Rule/FanQieNovelShadowrocket.module` |
 | Shadowrocket（脚本版） | `Script/FanQieNovelShadowrocketScript.module`（二选一，不要与规则版同开） |
-| QuantumultX（规则版） | `FanQieNovelFL.snippet`（分流）+ `FanQieNovelCX.qxrewrite`（重写） |
+| QuantumultX（规则版） | `Rule/FanQieNovelFL.snippet`（分流）+ `Rule/FanQieNovelCX.qxrewrite`（重写） |
 | QuantumultX（脚本版） | `Script/FanQieNovelQXScriptFL.snippet`（分流）+ `Script/FanQieNovelQXScriptCX.qxrewrite`（脚本重写，二选一，不要与规则版同开） |
-| Stash（规则版） | `FanQieNovelStash.stoverride` |
+| Stash（规则版） | `Rule/FanQieNovelStash.stoverride` |
 | Stash（脚本版） | `Script/FanQieNovelStashScript.stoverride`（二选一，不要与规则版同开） |
 
 ## 脚本版说明（2026-12-22 新增）
@@ -27,11 +27,11 @@
 
 ## 注意事项
 
-- 规则版（88 条 + 14 条重写）与脚本版（`Script/` 文件夹）二选一，不要同时开；切换时先关旧版再开新版。
+- 规则版（`Rule/` 文件夹，88 条 + 14 条重写）与脚本版（`Script/` 文件夹）二选一，不要同时开；切换时先关旧版再开新版。
 - 两版都需要开启 MitM 并信任证书（规则版的重写部分、脚本版的过滤脚本靠它生效）。
 - 不是完全去广告：规则版仍有很少的全屏广告偶尔跳出；脚本版激励广告看不了，番茄改接口后可能失效。
 - 规则全局生效、不分 App，抖音直播/商城、短剧、客服聊天等如有异常，先停用对照排查。
-- 脚本版详细装法与注意事项见 `Script/README.md`。
+- 规则版详细装法与注意事项见 `Rule/README.md`，脚本版见 `Script/README.md`。
 
 ## 免责声明
 

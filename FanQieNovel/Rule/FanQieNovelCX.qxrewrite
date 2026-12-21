@@ -1,0 +1,21 @@
+# 番茄去广告重写 14 条（2026-12-22 核对）
+# 作者：Suzuki；来源：基于 zqzess 原版，借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则，移除 novelapp.fqnovelvod.com 的 /video/ 拦截，避免误伤听书音频
+# 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-22）
+
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ url reject
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 url reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ url reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ url reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer url reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package url reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad url reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ url reject
+^http:\/\/.+\.byteimg\.com\/ad-app-package url reject
+^http:\/\/.+\.byteimg\.com\/web\.business\.image url reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ url reject
+^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ url reject
+
+^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad url reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-site-adstyle-public\/ url reject
+
+hostname = *.pangolin-sdk-toutiao.com,*.pangolin-sdk-toutiao,*.pangolin-sdk-toutiao.*,*.pstatp.com,*.pstatp.com.*,*.pglstatp-toutiao.com.*,*.pglstatp-toutiao.com,gurd.snssdk.com,gurd.snssdk.com.*,adim.pinduoduo.com,lf-cdn-tos.bytescm.com

@@ -28,10 +28,10 @@ def rewrites(path):
     return out
 
 FAN = {
-    "QX": "FanQieNovel/FanQieNovelFL.snippet",
-    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
-    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
-    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
+    "QX": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "Loon": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
 }
 OKX = {
     "QX": "OKX/OKXQuantumultX.snippet",
@@ -40,10 +40,10 @@ OKX = {
     "Stash": "OKX/OKXStash.stoverride",
 }
 RW = {
-    "QX": "FanQieNovel/FanQieNovelCX.qxrewrite",
-    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
-    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
-    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
+    "QX": "FanQieNovel/Rule/FanQieNovelCX.qxrewrite",
+    "Loon": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
 }
 REDLINE = {"bytedance.com", "zijieapi.com", "i.snssdk.com", "is.snssdk.com",
            "fqnovelvod.com", "p3-reading-sign.fqnovelpic.com"}
@@ -87,7 +87,7 @@ if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
 # 说明同步检查：README 里的 raw 链接必须对应仓库内真实文件，条数口径不许过期
-for doc in ("README.md", "FanQieNovel/README.md", "FanQieNovel/Script/README.md"):
+for doc in ("README.md", "FanQieNovel/README.md", "FanQieNovel/Script/README.md", "FanQieNovel/Rule/README.md"):
     text = (ROOT / doc).read_text(encoding="utf-8")
     for link in re.findall(r"raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/([^)\s`]+)", text):
         if not (ROOT / link).exists():

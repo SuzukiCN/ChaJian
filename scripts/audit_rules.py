@@ -11,10 +11,10 @@ import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = [
-    "FanQieNovel/FanQieNovelFL.snippet",
-    "FanQieNovel/FanQieNovelLoon.plugin",
-    "FanQieNovel/FanQieNovelShadowrocket.module",
-    "FanQieNovel/FanQieNovelStash.stoverride",
+    "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "FanQieNovel/Rule/FanQieNovelStash.stoverride",
     "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
     "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
     "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
