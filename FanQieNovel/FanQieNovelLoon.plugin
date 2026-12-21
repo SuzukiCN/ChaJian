@@ -55,12 +55,12 @@ DOMAIN,mon.toutiaocloud.com,REJECT
 DOMAIN,mon.toutiaocloud.net,REJECT
 DOMAIN-SUFFIX,yingt.fun,REJECT
 DOMAIN-SUFFIX,ndcpp.com,REJECT
-# 【已生效】短剧/直播源拦截（2026-12-21 QX 听书实测：bytegecko sourcecdn 为章间全屏广告素材源，启用拦截；代价是番茄/抖音短剧与直播可能播不了）
-DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT
-DOMAIN-KEYWORD,gr-sourcecdn,REJECT
-DOMAIN-KEYWORD,dy-sourcecdn,REJECT
-DOMAIN-KEYWORD,webcastcdn-tos,REJECT
-DOMAIN-KEYWORD,webcast-cdn-tos,REJECT
+# 【可选·默认不生效】短剧/直播源拦截：去掉短剧卡片，但番茄/抖音短剧与直播也播不了。2026-12-21 实测章间广告源为下方 3 条精确主机，已单独生效；本组关键词默认不启用。生效方法：删掉下面每行开头的 # 号
+# DOMAIN-KEYWORD,webcast-gr-sourcecdn,REJECT
+# DOMAIN-KEYWORD,gr-sourcecdn,REJECT
+# DOMAIN-KEYWORD,dy-sourcecdn,REJECT
+# DOMAIN-KEYWORD,webcastcdn-tos,REJECT
+# DOMAIN-KEYWORD,webcast-cdn-tos,REJECT
 # QX 实测 host-keyword 抢不过 Direct 集的 host-suffix, bytegecko.com，补精确主机拦截
 DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
