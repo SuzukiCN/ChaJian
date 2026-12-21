@@ -1,6 +1,6 @@
 # ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 43 条规则 + 18 条重写；OKX 规则为 47 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 43 条规则 + 14 条重写；OKX 规则为 47 条清理版直连规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
@@ -65,7 +65,7 @@ ChaJian/
 
 2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
 
-这样做是为了避免误伤听书音频。四边均为 43 条规则 + 18 条重写。仍保留 `bytegoofy.com`、`byteorge.com` 整后缀拦截，如懂车帝等其他字节系 App 出现异常，可先停用本规则对照排查。
+这样做是为了避免误伤听书音频。四边均为 43 条规则 + 14 条重写。仍保留 `bytegoofy.com`、`byteorge.com` 整后缀拦截，如懂车帝等其他字节系 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -161,7 +161,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-21 | 43 条规则 + 18 条重写；重写部分需开启 MITM |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-21 | 43 条规则 + 14 条重写；重写部分需开启 MITM |
 | OKX 直连 | `.list` | `.list` | `.list` | `_v2.yaml` | 2026-12-21 核对 | 仅匹配 OKX/Cloudflare/CloudFront 列出的域名与 IP |
 
 
@@ -222,7 +222,7 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
-- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Stash/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；
+- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Stash/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；
 - **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
 - **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKX_Stash_v2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
 - **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；

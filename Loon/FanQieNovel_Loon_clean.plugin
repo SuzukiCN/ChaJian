@@ -57,14 +57,10 @@ IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package _ reject
 ^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad _ reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-site-adstyle-public\/ _ reject
-^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg _ reject
 ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad _ reject
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
-^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 _ reject
-^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ _ reject
 ^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
-^https?:\/\/.+?\.snssdk\.com\/motor\/operation\/activity\/display\/config\/V2\/ _ reject
 ^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(ad-app-package|ad)\/.+ _ reject
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
 
