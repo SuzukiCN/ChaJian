@@ -129,4 +129,4 @@ IP-CIDR,180.96.2.114/32,REJECT,no-resolve
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
 
 [MITM]
-hostname = *.pangolin-sdk-toutiao,*.pangolin-sdk-toutiao.*,*.pstatp.com,*.pstatp.com.*,*.pglstatp-toutiao.com.*,*.pglstatp-toutiao.com,gurd.snssdk.com,gurd.snssdk.com.*,adim.pinduoduo.com,lf-cdn-tos.bytescm.com
+hostname = *.pangolin-sdk-toutiao.com,*.pangolin-sdk-toutiao,*.pangolin-sdk-toutiao.*,*.pstatp.com,*.pstatp.com.*,*.pglstatp-toutiao.com.*,*.pglstatp-toutiao.com,gurd.snssdk.com,gurd.snssdk.com.*,adim.pinduoduo.com,lf-cdn-tos.bytescm.com

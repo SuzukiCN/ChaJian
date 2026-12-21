@@ -116,6 +116,7 @@ rules:
 
 http:
   mitm:
+    - '*.pangolin-sdk-toutiao.com'
     - '*.pangolin-sdk-toutiao'
     - '*.pangolin-sdk-toutiao.*'
     - '*.pstatp.com'

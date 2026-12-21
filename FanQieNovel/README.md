@@ -6,6 +6,7 @@
 - 需开启 MitM / HTTPS 解密并信任对应客户端证书，重写部分靠它生效
 - 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配
 - 不要恢复 bytedance.com / zijieapi.com 整后缀与 fqnovelvod / ttplayer 拦截，会误伤听书
+- 规则全局生效、不分 App：含 douyinliving.com 直播拉流等整后缀，抖音/番茄直播与小游戏可能受影响
 
 ## 文件
 
