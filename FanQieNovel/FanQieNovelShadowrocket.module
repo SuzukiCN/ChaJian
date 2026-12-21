@@ -1,5 +1,5 @@
-#!name=番茄小说去广告（清理版）
-#!desc=作者 Suzuki 整理维护；来源：zqzess 清理版转换，借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则：听书兼容版：移除 bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写与 ttplayer UA 规则；需开启 HTTPS 解密并信任 Shadowrocket 证书；作者自测：不影响抖音直播，听书正常，仍会有很少的全屏广告偶尔跳出，非完全去广告；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-22）
+#!name=番茄去广告
+#!desc=88 条规则 + 14 条重写，听书正常。需开 HTTPS 解密。仍有很少全屏广告，非完全去广告。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
