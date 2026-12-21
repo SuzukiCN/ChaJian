@@ -1,6 +1,6 @@
 # ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 87 条规则 + 14 条重写（另有可选规则注释待启用）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 88 条规则 + 14 条重写（另有可选规则注释待启用）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
@@ -74,7 +74,7 @@ ChaJian/
 
 2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
 
-这样做是为了避免误伤听书音频。四边均为 87 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
+这样做是为了避免误伤听书音频。四边均为 88 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -172,7 +172,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 87 条规则 + 14 条重写；重写部分需开启 MITM |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 88 条规则 + 14 条重写；重写部分需开启 MITM |
 | OKX 直连 | 模块 `.module` | 插件 `.plugin` | `snippet` | `.stoverride` | 2026-12-22 核对 | 45 条，仅匹配 OKX/Cloudflare/CloudFront 列出的域名 |
 
 

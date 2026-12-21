@@ -1,6 +1,6 @@
 # 番茄小说去广告（听书兼容版）
 
-**用处：番茄小说去广告，同时保听书正常播放。** 四边均为 87 条规则 + 14 条重写，另有可选规则以注释形式附在文件末尾、默认不生效。
+**用处：番茄小说去广告，同时保听书正常播放。** 四边均为 88 条规则 + 14 条重写，另有可选规则以注释形式附在文件末尾、默认不生效。
 
 - 作者：Suzuki（整理维护）；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则；脚本版借鉴 taiji951906413/loon-resource 并按实测副作用修复
 - 需开启 MitM / HTTPS 解密并信任对应客户端证书，重写部分靠它生效
@@ -12,7 +12,7 @@
 
 | 客户端 | 文件 |
 |---|---|
-| Loon（规则版） | `FanQieNovelLoon.plugin`（87 条规则 + 14 条重写） |
+| Loon（规则版） | `FanQieNovelLoon.plugin`（88 条规则 + 14 条重写） |
 | Loon（脚本版） | `FanQieNovelLoonScript.plugin` + `fanqie_ad_filter.js`（分档规则 + 信息流脚本，二选一，不要与规则版同开） |
 | Shadowrocket（规则版） | `FanQieNovelShadowrocket.module` |
 | Shadowrocket（脚本版） | `FanQieNovelShadowrocketScript.module`（二选一，不要与规则版同开） |
