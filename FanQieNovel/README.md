@@ -14,10 +14,13 @@
 |---|---|
 | Loon（规则版） | `FanQieNovelLoon.plugin`（87 条规则 + 14 条重写） |
 | Loon（脚本版） | `FanQieNovelLoonScript.plugin` + `fanqie_ad_filter.js`（分档规则 + 信息流脚本，二选一，不要与规则版同开） |
-| Shadowrocket | `FanQieNovelShadowrocket.module` |
-| QuantumultX | `FanQieNovelFL.snippet`（分流）+ `FanQieNovelCX.qxrewrite`（重写） |
-| Stash | `FanQieNovelStash.stoverride` |
+| Shadowrocket（规则版） | `FanQieNovelShadowrocket.module` |
+| Shadowrocket（脚本版） | `FanQieNovelShadowrocketScript.module`（二选一，不要与规则版同开） |
+| QuantumultX（规则版） | `FanQieNovelFL.snippet`（分流）+ `FanQieNovelCX.qxrewrite`（重写） |
+| QuantumultX（脚本版） | `FanQieNovelQXScriptFL.snippet`（分流）+ `FanQieNovelQXScriptCX.qxrewrite`（脚本重写，二选一，不要与规则版同开） |
+| Stash（规则版） | `FanQieNovelStash.stoverride` |
+| Stash（脚本版） | `FanQieNovelStashScript.stoverride`（二选一，不要与规则版同开） |
 
 ## 脚本版说明（2026-12-22 新增）
 
-重点去广告、尽量不误伤：穿山甲广告 SDK 拦截 + 脚本按广告标记剔除信息流广告条目。已按实测副作用修复：脚本不匹配即时通讯接口（客服聊天正常）、阿里系域名默认不启用（商城商品图正常）、带书籍/剧集/章节标识的条目不删（短剧/书卡保留）、不拦任何图片 CDN 与听书音频域名。激励广告与开屏走同一广告接口，拦后同样看不了。脚本自托管于本仓库。
+重点去广告、尽量不误伤：穿山甲广告 SDK 拦截 + 脚本按广告标记剔除信息流广告条目。已按实测副作用修复：脚本不匹配即时通讯接口（客服聊天正常）、阿里系域名默认不启用（商城商品图正常）、带书籍/剧集/章节标识的条目不删（短剧/书卡保留）、不拦任何图片 CDN 与听书音频域名。激励广告与开屏走同一广告接口，拦后同样看不了。脚本自托管于本仓库，四边共用同一个 `fanqie_ad_filter.js`，各客户端只是挂载方式不同。

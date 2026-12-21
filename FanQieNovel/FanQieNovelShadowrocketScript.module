@@ -1,0 +1,27 @@
+#!name=番茄小说去广告·脚本版（听书兼容）
+#!desc=重点去广告、尽量不误伤：穿山甲广告 SDK 拦截 + 脚本剔除信息流广告条目。已按实测副作用修复：不解密即时通讯接口（客服聊天正常）、不拦阿里系域名（商城商品图正常）、短剧/书卡白名单保留、不碰图片与听书音频域名。激励广告与开屏走同一广告接口，拦后同样看不了。非完全去广告。与 87 条规则版二选一，不要同时开。
+#!author=Suzuki
+#!homepage=https://github.com/SuzukiCN/ChaJian
+
+# 借鉴 taiji951906413/loon-resource 的番茄系去广告，按作者实测副作用修复后自托管。
+# 与 87 条规则版二选一，不要同时开两个番茄插件。
+
+[Rule]
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
+DOMAIN-SUFFIX,apm.snssdk.com,REJECT
+DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
+DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+
+[Script]
+番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_ad_filter.js
+
+[MITM]
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com
