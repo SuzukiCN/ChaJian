@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 19 条（2026-12-22）
+; 番茄去广告（脚本版）分流 30 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 88 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -21,3 +21,15 @@ host, lf3-ad.searchpstatp.com, reject
 host, lf-dy-sourcecdn-tos.bytegecko.com, reject
 host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
 host, lf-normal-gr-sourcecdn.bytegecko.com, reject
+; 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；不拦 ads5 接口与 api.iegadp，保留激励视频
+host, p26-orange-sign.byteimg.com, reject
+host, p3-mgsdk-sign.byteimg.com, reject
+host, p6-mgsdk-sign.byteimg.com, reject
+host, p9-mgsdk-sign.byteimg.com, reject
+host, p1-luckycat.byteimg.com, reject
+host, p3-luckycat.byteimg.com, reject
+host, lf3-mgsdk-sign.dailygn.com, reject
+host, lf6-mgsdk-sign.dailygn.com, reject
+host, lf9-mgsdk-sign.dailygn.com, reject
+host, lf26-stark-cdn.bdgp.cc, reject
+host, lf-fe.fqnovelstatic.com, reject
