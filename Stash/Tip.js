@@ -1,3 +1,4 @@
+// 作者：Suzuki
 // Stash 脚本面板（磁贴）：显示当前出口 IP、运营商与地区（2026-12-21）
 // 用法见仓库 README「四、其他」；也可直接导入同目录 Tip.stoverride 一键安装
 // 查询接口 https://ipwho.is（HTTPS 加密传输，免费 1000 次/天/出口IP）；出口 IP 仍会发送给该服务
