@@ -66,7 +66,7 @@ ChaJian/
 
 2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
 
-这样做是为了避免误伤听书音频。四边均为 93 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名，开启后抖音/番茄直播可能播不了；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
+这样做是为了避免误伤听书音频。四边均为 93 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名，2026-12-22 实测抖音直播仍可打开，番茄小说文章中推送的直播广告已被拦掉；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -203,7 +203,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 - **先备份**：导入前把原有配置/规则导出备份，方便出问题时恢复；
 - **看清客户端版本**：Loon、Stash、Shadowrocket、QuantumultX 对规则的写法有差异，用对应目录的文件，不要混用；
 - **MITM 只信任自己的证书**：开启 HTTPS 解密只在对应客户端里信任它自己的证书，不要把证书装到系统里到处信任，也不要在公共 Wi-Fi 下随便开 MITM；
-- **以广告相关域名为主**：本仓库规则针对广告/广告统计域名，但插件全局生效、不分 App，仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀与少量 IP 规则，抖音直播、小游戏等功能可能受影响，不能保证对其他字节系 App 或正常接口零误伤；如果发现误伤（例如听书音频被拦截），请到 Issues 反馈并附上域名；
+- **以广告相关域名为主**：本仓库规则针对广告/广告统计域名，但插件全局生效、不分 App，仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀与少量 IP 规则，小游戏等功能可能受影响（抖音直播 2026-12-22 实测可打开），不能保证对其他字节系 App 或正常接口零误伤；如果发现误伤（例如听书音频被拦截），请到 Issues 反馈并附上域名；
 - **规则会失效**：App 或平台更新后接口可能变化，失效时要么等更新，要么自行在客户端里禁用对应规则。
 
 ## 七、常见问题（FAQ）
