@@ -20,6 +20,45 @@
 
 QuantumultX 需要分流 + 重写两个文件都加；其余三边各装一个文件即可。所有客户端都需开启 MitM 并信任证书。
 
+## 怎么使用
+
+前提：**先关掉对应客户端的规则版**（上一级目录的 88 条版），脚本版与规则版不要同时开；MitM 保持开启并已信任证书。装好后刷新引用、清番茄小说缓存、杀掉重开。
+
+### QuantumultX（分流 + 重写，两个都要加）
+
+1. 关掉原来规则版的分流与重写引用。
+2. 「引用资源 - 分流」添加：
+   `https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelQXScriptFL.snippet`
+3. 「引用资源 - 重写」添加：
+   `https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelQXScriptCX.qxrewrite`
+4. 确认 MitM 开启，刷新引用后重开番茄小说。
+
+### Loon
+
+关掉规则版插件后，添加插件：
+`https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelLoonScript.plugin`
+
+### Shadowrocket
+
+关掉规则版模块后，添加模块：
+`https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelShadowrocketScript.module`
+
+### Stash
+
+关掉规则版覆写后，添加覆写：
+`https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelStashScript.stoverride`
+
+过滤脚本 `fanqie_ad_filter.js` 由各插件自动引用，不需要单独安装。
+
+### 装好后检查四样
+
+1. 听书还跳不跳全屏广告；
+2. 短剧能不能正常看；
+3. 抖音商城商品图片、与客服聊天正不正常；
+4. 听书播放正不正常。
+
+哪样不对，先停用脚本版切回规则版对照，再看请求日志定位，不要两个版本同开排查。
+
 ## 已按实测副作用修复
 
 借鉴 taiji951906413/loon-resource 的番茄系去广告，原版实测副作用与本版修复：
