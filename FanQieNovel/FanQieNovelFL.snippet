@@ -59,6 +59,10 @@ host-keyword, gr-sourcecdn, reject
 host-keyword, dy-sourcecdn, reject
 host-keyword, webcastcdn-tos, reject
 host-keyword, webcast-cdn-tos, reject
+; QX 实测 host-keyword 抢不过 Direct 集的 host-suffix, bytegecko.com，补精确主机拦截
+host, lf-dy-sourcecdn-tos.bytegecko.com, reject
+host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
+host, lf-normal-gr-sourcecdn.bytegecko.com, reject
 ; 【可选·默认不生效】章间视频广告 CDN（lf26/sjxydc）：可能误伤福利活动页。（惊喜券弹窗 H5 族 lf-fe* 已生效启用）生效方法同上，删掉行首 ; 号
 host, lf-fe.fqnovelstatic.com, reject
 host, lf-fe2.fqnovelstatic.com, reject
