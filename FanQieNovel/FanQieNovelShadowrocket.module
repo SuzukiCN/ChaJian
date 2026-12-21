@@ -41,6 +41,12 @@ DOMAIN-SUFFIX,ad.toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
 DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT
 DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT
+# 精确主机（QX 里 host-keyword 抢不过 Direct 集后缀直连，2026-12-21 实测 mgsdk/luckycat 素材漏网后补）
+DOMAIN,p1-luckycat.byteimg.com,REJECT
+DOMAIN,p3-luckycat.byteimg.com,REJECT
+DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
+DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
+DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT
 # 2026-12-21 新增（借鉴许舟 v1.27.2）：applog/misc 埋点族 + toutiaocloud 监控主机 + 底部浮层广告落地页
 DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT
 DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT
