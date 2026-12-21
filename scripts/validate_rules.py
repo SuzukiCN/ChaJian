@@ -87,11 +87,12 @@ if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
 # 串联审计/扫描/测试（已有 Actions 工作流只跑本脚本，一并覆盖）
-import subprocess
+import os, subprocess
 for cmd in ([sys.executable, str(ROOT / "scripts/audit_rules.py")],
             [sys.executable, str(ROOT / "scripts/check_repo_scope.py")],
             [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"]):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     tail = (r.stdout + r.stderr).strip().splitlines()
     print(tail[-1] if tail else cmd[-1])
     if r.returncode != 0:
