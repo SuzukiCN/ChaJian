@@ -1,12 +1,12 @@
-# ChaJian｜番茄小说去广告（听书兼容版）+ OKX 直连规则
+# ChaJian｜番茄去广告（规则版+脚本版）+ OKX直连
 
-番茄小说去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄小说规则为听书兼容清理版，四边均为 87 条规则 + 14 条重写（另有可选规则注释待启用）；OKX 规则为 45 条清理版直连规则，不含 `cloudflare.com` 整后缀。
+番茄去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告有两套、四边齐全、二选一：规则版在 `FanQieNovel/Rule/`（88 条规则 + 14 条重写），脚本版在 `FanQieNovel/Script/`（脚本过滤信息流广告）；OKX直连为 45 条规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
 主要包含两块规则，外加一个可选的 Stash 脚本面板：
 
-1. **番茄小说去广告（清理版）**：拦截番茄小说 App 内的广告域名、广告接口；
+1. **番茄去广告**：规则版（`FanQieNovel/Rule/`）拦截广告域名与接口，脚本版（`FanQieNovel/Script/`）脚本过滤信息流广告，二选一；
 2. **OKX + Cloudflare 直连规则**：让 OKX 主站、API、WebSocket 及相关 Cloudflare 域名走直连。
 
 > **说明**：仓库里的规则和脚本都不是我原创，均借鉴自他人的公开分享，再按自己的使用习惯做了清理与优化；仅供自用与学习交流。
@@ -19,12 +19,22 @@
 
 ```
 ChaJian/
-├── FanQieNovel/                   番茄小说去广告（听书兼容版）
-│   ├── FanQieNovelLoon.plugin
-│   ├── FanQieNovelShadowrocket.module
-│   ├── FanQieNovelFL.snippet            QuantumultX 分流
-│   ├── FanQieNovelCX.qxrewrite          QuantumultX 重写
-│   ├── FanQieNovelStash.stoverride
+├── FanQieNovel/                   番茄去广告（规则版/脚本版二选一）
+│   ├── Rule/                          规则版（四边，88 条 + 14 条重写）
+│   │   ├── FanQieNovelLoon.plugin
+│   │   ├── FanQieNovelShadowrocket.module
+│   │   ├── FanQieNovelFL.snippet
+│   │   ├── FanQieNovelCX.qxrewrite
+│   │   ├── FanQieNovelStash.stoverride
+│   │   └── README.md                  规则版说明（区别/装法/注意事项）
+│   ├── Script/                        脚本版（四边，与规则版二选一）
+│   │   ├── FanQieNovelLoonScript.plugin
+│   │   ├── FanQieNovelShadowrocketScript.module
+│   │   ├── FanQieNovelQXScriptFL.snippet
+│   │   ├── FanQieNovelQXScriptCX.qxrewrite
+│   │   ├── FanQieNovelStashScript.stoverride
+│   │   ├── fanqie_ad_filter.js        四边共用过滤脚本
+│   │   └── README.md                  脚本版说明（区别/装法/注意事项）
 │   └── README.md
 ├── OKX/                           OKX（欧易）国内直连用
 │   ├── OKXLoon.plugin
@@ -36,18 +46,19 @@ ChaJian/
 │   ├── Tip.js
 │   ├── Tip.stoverride
 │   └── README.md
-├── scripts/validate_rules.py      规则自动校验（每次推送自动运行）
+├── scripts/                       校验/审计/护栏脚本（每次推送自动运行）
+├── tests/test_scripts.py          校验脚本单元测试
 ├── README.md                      本说明
 └── LICENSE                        使用许可
 ```
 
-> **稳定版**：`stable` 分支是留作回滚的稳定版，把 raw 链接里的 `main` 换成 `stable` 即可用稳定版；日常更新在 `main`，每次推送会先过自动校验（重复/四边一致/条数/红线域名）。
+> **稳定版**：`stable` 分支是留作回滚的稳定版（87 条规则版，无脚本版），把规则版 raw 链接里的 `main` 换成 `stable` 即可用稳定版；脚本版只有 `main`；日常更新在 `main`，每次推送会先过自动校验（重复/四边一致/条数/红线域名）。
 >
 > Mesl 客户端的自定义规则备份（番茄拦截 / OKX 直连）存放在私密仓库 `SuzukiCN/BeiFen` 的 `Mesl/` 目录，本仓库不再放备份分支。
 
 ---
 
-## 一、番茄小说去广告（清理版）
+## 一、番茄去广告（规则版 + 脚本版）
 
 ### 作用
 
@@ -56,7 +67,7 @@ ChaJian/
 - 广告签名、统计、上报类域名；
 - 广告 SDK 接口（URL 重写 `reject`）；
 
-### 清理版改了什么
+### 规则版改了什么
 
 基于 [zqzess](https://github.com/zqzess/rule_for_quantumultX) 的规则整理，针对**听书场景做了兼容清理**：
 
@@ -68,7 +79,7 @@ ChaJian/
 
 2026-12-21 借鉴许舟持续实测维护的番茄去广告模块（v1.27.2），新增 21 条精确域名/窄后缀广告规则（如穿山甲 `pangolin-sdk-toutiao.com`、zijieapi 的 ads 精确广告主机、`frontier-aweme.snssdk.com` 等）与 2 条窄路径重写；未借鉴其 `fqnovelvod.com` 整后缀与 ttplayer UA 拦截（会误伤听书）。
 
-这样做是为了避免误伤听书音频。四边均为 87 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
+这样做是为了避免误伤听书音频。规则版四边均为 88 条规则 + 14 条重写。注意插件规则是全局生效、不分 App：仍保留 `bytegoofy.com`、`byteorge.com`、`bdgp.cc`、`sjxydc.com`、`douyinliving.com` 等整后缀拦截，其中 `douyinliving.com` 是抖音直播拉流域名；作者自测（2026-12-22）：不影响抖音直播，听书正常，番茄小说文章中推送的直播广告已拦掉，仍会有很少的全屏广告偶尔跳出；直播入口、小游戏、applog 埋点等域名在其他字节系 App 里同样会被拦，如遇异常可对照排查。如懂车帝、抖音等其他 App 出现异常，可先停用本规则对照排查。
 
 ### 使用方式
 
@@ -80,7 +91,7 @@ ChaJian/
 模块地址：
 
 ```text
-https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelShadowrocket.module
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Rule/FanQieNovelShadowrocket.module
 ```
 
 #### Loon
@@ -91,7 +102,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 插件地址：
 
 ```text
-https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelLoon.plugin
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Rule/FanQieNovelLoon.plugin
 ```
 
 #### QuantumultX
@@ -100,11 +111,11 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelL
 
 1. 域名拦截（snippet）加到「引用资源 - 分流」：
    ```text
-   https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelFL.snippet
+   https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Rule/FanQieNovelFL.snippet
    ```
 2. URL 重写（rewrite）加到「引用资源 - 重写」：
    ```text
-   https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelCX.qxrewrite
+   https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Rule/FanQieNovelCX.qxrewrite
    ```
 3. 两项的「资源解析器」都保持关闭（文件本身已是 QuantumultX 格式），建议打开「插入资源」；
 4. 在 QuantumultX 中打开「重写」和「MitM」开关，并信任证书，重写规则才能生效。
@@ -117,8 +128,22 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelL
 文件地址：
 
 ```text
-https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelStash.stoverride
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Rule/FanQieNovelStash.stoverride
 ```
+
+#### 脚本版（四边，二选一）
+
+脚本版文件统一在 `FanQieNovel/Script/` 文件夹，详细说明见该文件夹的 `README.md`。与上面 88 条规则版**二选一，不要同时开**；装脚本版前先关掉对应客户端的规则版，MitM 保持开启。QuantumultX 需分流 + 重写两个都加，其余三边各装一个：
+
+```text
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelQXScriptFL.snippet
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelQXScriptCX.qxrewrite
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelLoonScript.plugin
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelShadowrocketScript.module
+https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelStashScript.stoverride
+```
+
+脚本版注意事项：只解密番茄接口（`*.fqnovel.com`、`reading.snssdk.com`），不要自行扩大 MitM 名单；激励广告与开屏同接口、拦后看不了；番茄改接口后脚本可能失效，可先切回规则版。装后检查听书广告、短剧、商城图片与客服聊天、听书播放四样。
 
 ### 重要提示
 
@@ -166,7 +191,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 87 条规则 + 14 条重写；重写部分需开启 MITM |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 88 条规则 + 14 条重写；重写部分需开启 MITM |
 | OKX 直连 | 模块 `.module` | 插件 `.plugin` | `snippet` | `.stoverride` | 2026-12-22 核对 | 45 条，仅匹配 OKX/Cloudflare/CloudFront 列出的域名 |
 
 
@@ -195,7 +220,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 
 ## 五、致谢与来源
 
-- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，2026-12-21 新增部分借鉴许舟的番茄去广告模块（https://son.zhiaon.top/m/fanqie.sgmodule ），2026-12-22 直播/小游戏广告域名借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 等公开规则；本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
+- **番茄小说去广告**：规则基础来自 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX)，2026-12-21 新增部分借鉴许舟的番茄去广告模块（https://son.zhiaon.top/m/fanqie.sgmodule ），2026-12-22 直播/小游戏广告域名借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 等公开规则，四边脚本版借鉴 [taiji951906413/loon-resource](https://github.com/taiji951906413/loon-resource) 的番茄系去广告并按实测副作用修复（客服/商城/短剧），校验/审计/护栏脚本借鉴 [E-R-Butch/ACL4SSR-Redux](https://github.com/E-R-Butch/ACL4SSR-Redux) 的维护思路；本仓库在此基础上做了“听书兼容”的清理，并转换为 Shadowrocket / Loon / QuantumultX / Stash 各客户端格式；
 - **OKX + Cloudflare 直连规则**：参考社区公开的 OKX / Cloudflare 直连清单，整理成各客户端可用格式；
 - 感谢以上原作者和分享者。如果你认为某条规则或脚本侵犯了你的权益，可以在 Issues 里说明，我会处理。
 - 使用与转载规则见仓库根目录的 [LICENSE](https://github.com/SuzukiCN/ChaJian/blob/main/LICENSE)。
@@ -220,14 +245,14 @@ A：在客户端里用的是远程链接的话，直接在该客户端的“规�
 A：MITM 只对规则中列出的域名（含少量通配）做 HTTPS 解密，其他网站不会被解密；但仍建议只信任对应客户端自己的证书，并且不要在不信任的网络环境下开启。
 
 **Q：番茄小说听书没声音或音频被拦截了？**
-A：本仓库的清理版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
+A：本仓库的规则版已经移除了会误伤听书的规则（bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com、ixigua 媒体域名、fqnovelvod 视频重写、ttplayer UA）。如果仍然遇到，请在 Issues 里反馈具体域名。
 
 **Q：OKX 规则会让其他网站也直连吗？**
 A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Apple 验证域名等少数通用域名，其他 App 访问这些域名时同样会走直连；其余均为 OKX 主站/API/CDN 相关域名。
 
 ## 八、更新记录
 
-- **2026-12-22**：00:30 全屏广告仍跳，日志发现 lf26-stark-cdn.bdgp.cc 走 DIRECT，补 bdgp.cc 后缀拦截；随后借鉴 your98k/abclq 补直播/小游戏广告域名 18 条、借鉴 linux.do Clash 帖与抓包 hosts 补直播拉流 3 条；同步核对四边与 Mesl 时删除 api.iegadp.qq.com、sf3-ttcdn-tos.pstatp.com 两条重复规则，四边实际为 93 条规则 + 14 条重写，Mesl 140 条，文件头日期与来源说明同步更新；同日删除全部 8 条 IP 规则（番茄 6 条 + OKX 2 条，Mesl 同步删除），四边现为 87 条规则 + 14 条重写，OKX 45 条，Mesl 132 条；新增 GitHub 自动校验（重复/四边一致/条数/红线域名），并留 stable 稳定版回滚点；
+- **2026-12-22**：00:30 全屏广告仍跳，日志发现 lf26-stark-cdn.bdgp.cc 走 DIRECT，补 bdgp.cc 后缀拦截；随后借鉴 your98k/abclq 补直播/小游戏广告域名 18 条、借鉴 linux.do Clash 帖与抓包 hosts 补直播拉流 3 条；同步核对四边与 Mesl 时删除 api.iegadp.qq.com、sf3-ttcdn-tos.pstatp.com 两条重复规则，四边实际为 93 条规则 + 14 条重写，Mesl 140 条，文件头日期与来源说明同步更新；同日删除全部 8 条 IP 规则（番茄 6 条 + OKX 2 条，Mesl 同步删除），四边现为 87 条规则 + 14 条重写，OKX 45 条，Mesl 132 条；新增 GitHub 自动校验（重复/四边一致/条数/红线域名），并留 stable 稳定版回滚点；同日新增四边脚本版（借鉴 taiji951906413 并按实测副作用修复，与规则版二选一），规则版与脚本版文件分别统一在 FanQieNovel/Rule/ 与 FanQieNovel/Script/，借鉴 fmz200 祖先版补 ug-sinfonlinea.bytedance.com，四边现为 88 条规则 + 14 条重写，Mesl 133 条；
 - **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Tip/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；随后插件作者统一改为 Suzuki（来源在各文件说明与致谢中备注），新增 applog/misc 埋点族、toutiaocloud 监控主机与底部浮层广告落地页 yingt.fun/ndcpp.com 共 13 条（四边 59 条规则 + 14 条重写，Mesl 同步为 106 条），惊喜券弹窗 H5 族 lf-fe* 随后生效启用（四边 59 条），短剧/直播源与章间视频 CDN 等可选规则以注释形式附在各文件内、默认不生效，删行首注释号即可启用；OKX 新增四种插件格式（Loon/Shadowrocket/QX/Stash，DIRECT 已写明、导入即生效），旧规则集版随后删除，只保留插件版；仓库目录重组为 FanQieNovel / OKX / Tip 三个文件夹，文件名去掉下划线与 clean / Cloudflare 字样，旧 raw 地址失效请改用新地址；QX 两件套改名为 FanQieNovelFL.snippet（分流）与 FanQieNovelCX.qxrewrite（重写）以便区分；OKX 旧规则集版（.list / yaml）删除，只保留四种插件格式；GitHub 用户名改为 SuzukiCN，仓库与全部 raw 地址同步更新；Mesl 备份转移至私密仓库 SuzukiCN/BeiFen，备份分支删除；同日晚 QX 听书实测章间全屏广告素材源为 bytegecko sourcecdn 三个主机（lf-dy-sourcecdn-tos / lf-webcast-gr-sourcecdn / lf-normal-gr-sourcecdn），先启用短剧/直播源关键词组后发现 QX 里 host-keyword 抢不过 Direct 集的 host-suffix, bytegecko.com 直连，改补 3 条精确主机拦截后广告消失，随后撤下关键词组只留精确主机（短剧/直播恢复正常），四边 62 条、Mesl 109 条；同日晚清缓存后全屏广告仍跳，日志定位为 mgsdk-sign/luckycat 广告素材因 QX 关键词抢不过后缀直连漏网，补 5 条精确主机拦截，四边 67 条、Mesl 114 条；同日晚更新清理后全屏广告仍跳，日志显示广告域名全 REJECT，补 ecom-qualification-sign/searchpstatp 2 条精确主机（reading-sign 实测是书封面图源，已撤下），四边 69 条、Mesl 116 条；23:27 全屏广告仍跳且日志无大流量漏网，启用章间视频 CDN lf26/sjxydc 2 条，四边 71 条、Mesl 118 条；
 - **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
 - **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKXStashv2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
@@ -243,6 +268,10 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 免责声明
 
-- 本仓库仅为个人自用规则备份，不对可用性、时效性作保证；
-- 使用前请先备份自己的配置；规则可能随 App 或平台更新失效，需要自行调整；
-- 请遵守所在地区法律法规及对应服务的使用条款。
+- 本仓库的规则、插件与脚本均整理自互联网公开分享，仅供个人学习与自用，不对可用性、时效性、准确性作任何保证；
+- 去广告规则可能随 App 或平台更新失效，也可能误伤正常功能（如听书、短剧、商城、客服聊天等）；使用前请先备份自己的配置，出现异常请先停用本仓库规则对照排查；
+- MitM 解密、脚本过滤等功能由使用者自行开启，开启即表示理解其工作原理与风险；本仓库不收集、不上传使用者的任何数据，脚本只在本机处理接口返回；
+- 使用本仓库内容可能违反对应 App 或服务的用户协议，由此产生的账号限制、功能异常或其他后果由使用者自行承担；
+- 请遵守所在地区法律法规及对应服务的使用条款；禁止将本仓库内容用于商业用途；
+- 如权利人对仓库内某项内容有异议，请通过 Issues 联系，核实后会删除或调整；
+- 下载、引用或继续使用本仓库内容，即视为已阅读并同意本免责声明与仓库根目录 LICENSE。

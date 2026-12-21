@@ -1,0 +1,107 @@
+; 番茄去广告 88 条规则（2026-12-22）
+; 作者：Suzuki；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则
+; 已移除 bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com 与 ixigua 媒体域名拦截规则，其余与原版 zqzess 一致
+; 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-22）
+host, p6-ad-sign.byteimg.com, reject
+host, p9-ad-sign.byteimg.com, reject
+host, i-lq.snssdk.com, reject
+host, dig.bdurl.net, reject
+host, activity-ag.awemeughun.com, reject
+host, mcs.snssdk.com, reject
+host, tnc3-alisc1.snssdk.com, reject
+host, security-lq.snssdk.com, reject
+host, tnc3-aliec2.snssdk.com, reject
+host, msync-im1-vip6-std.easemob.com, reject
+host, apd-pcdnwxlogin.teg.tencent-cloud.net, reject
+host, api.iegadp.qq.com, reject
+host, sf3-ttcdn-tos.pstatp.com, reject
+host-suffix, pglstatp-toutiao.com, reject
+host-suffix, byteorge.com, reject
+host-suffix, bytegoofy.com, reject
+host, p3-ad-sign.byteimg.com, reject
+host, zlink.ugsdk.cn, reject
+host, frontier-aweme.snssdk.com, reject
+host, frontier100-toutiao-lf.fqnovel.com, reject
+host, mon.snssdk.com, reject
+host, toblog.ctobsnssdk.com, reject
+host, mssdk.zijieapi.com, reject
+host, ads3-normal.zijieapi.com, reject
+host, ads5-normal.zijieapi.com, reject
+host, ads3-normal-lf.zijieapi.com, reject
+host, ads5-normal-lf.zijieapi.com, reject
+host, ads3-normal-hl.zijieapi.com, reject
+host, ads5-normal-hl.zijieapi.com, reject
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, ad.zijieapi.com, reject
+host-suffix, ads.zijieapi.com, reject
+host-suffix, mon.zijieapi.com, reject
+host-suffix, ad.toutiao.com, reject
+host-suffix, pangolin.snssdk.com, reject
+host-keyword, luckycat.byteimg.com, reject
+host-keyword, mgsdk-sign.byteimg.com, reject
+; 精确主机（QX 里 host-keyword 抢不过 Direct 集后缀直连，2026-12-21 实测 mgsdk/luckycat 素材漏网后补）
+host, p1-luckycat.byteimg.com, reject
+host, p3-luckycat.byteimg.com, reject
+host, p3-mgsdk-sign.byteimg.com, reject
+host, p6-mgsdk-sign.byteimg.com, reject
+host, p9-mgsdk-sign.byteimg.com, reject
+; 2026-12-21 22:25 全屏广告日志定位：广告域名全 REJECT 后仍跳，剩余可疑 DIRECT 主机，精确拦截（reading-sign 可能影响章节图片）
+host, p3-ecom-qualification-sign.ecombdimg.com, reject
+host, lf3-ad.searchpstatp.com, reject
+; 2026-12-21 新增（借鉴许舟 v1.27.2）：applog/misc 埋点族 + toutiaocloud 监控主机 + 底部浮层广告落地页
+host-keyword, applog-lf.fqnovel.com, reject
+host-keyword, applog-hl.fqnovel.com, reject
+host-keyword, applog-lq.fqnovel.com, reject
+host-keyword, misc-lf.fqnovel.com, reject
+host-keyword, misc-hl.fqnovel.com, reject
+host-keyword, misc-lq.fqnovel.com, reject
+host-keyword, applog.zijieapi.com, reject
+host-keyword, -misc-lf.amemv.com, reject
+host-keyword, applog-lf.amemv.com, reject
+host, mon.toutiaocloud.com, reject
+host, mon.toutiaocloud.net, reject
+host-suffix, yingt.fun, reject
+host-suffix, ndcpp.com, reject
+; 【可选·默认不生效】短剧/直播源拦截：去掉短剧卡片，但番茄/抖音短剧与直播也播不了。2026-12-21 实测章间广告源为下方 3 条精确主机，已单独生效；本组关键词在 QX 抢不过后缀直连，默认不启用。生效方法：删掉下面每行开头的 ; 号
+; host-keyword, webcast-gr-sourcecdn, reject
+; host-keyword, gr-sourcecdn, reject
+; host-keyword, dy-sourcecdn, reject
+; host-keyword, webcastcdn-tos, reject
+; host-keyword, webcast-cdn-tos, reject
+; QX 实测 host-keyword 抢不过 Direct 集的 host-suffix, bytegecko.com，补精确主机拦截
+host, lf-dy-sourcecdn-tos.bytegecko.com, reject
+host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
+host, lf-normal-gr-sourcecdn.bytegecko.com, reject
+; 章间视频广告 CDN（lf26/sjxydc）2026-12-21 已启用：可能误伤福利活动页。（惊喜券弹窗 H5 族 lf-fe* 已生效启用）生效方法同上，删掉行首 ; 号
+host, lf-fe.fqnovelstatic.com, reject
+host, lf-fe2.fqnovelstatic.com, reject
+host, lf-fe-lq.fqnovelstatic.com, reject
+host, lf26-cdn-tos.bytegecko.com, reject
+host-suffix, sjxydc.com, reject
+; 2026-12-22 00:26 lf26-stark-cdn.bdgp.cc 走 DIRECT 后全屏广告跳出，bdgp.cc 后缀拦截
+host-suffix, bdgp.cc, reject
+; 2026-12-22 借鉴 your98k Rule-Hub 与 abclq home-dns-adblock 补直播/小游戏广告域名
+host, webcast-open.douyin.com, reject
+host, webcast5-open-lf.douyin.com, reject
+host, webcast5-open-hl.douyin.com, reject
+host, p3-webcast-sign.douyinpic.com, reject
+host, p11-webcast-sign.douyinpic.com, reject
+host, minigame3-normal-lf.zijieapi.com, reject
+host, minigame3-normal-hl.zijieapi.com, reject
+host, minigame3-normal-lq.zijieapi.com, reject
+host, minigame5-normal-lf.zijieapi.com, reject
+host, minigame5-normal-hl.zijieapi.com, reject
+host, minigame5-normal-lq.zijieapi.com, reject
+host, lf-ad-ies.bytecdn.cn, reject
+host, mon11-misc-lf.fqnovel.com, reject
+host, mon11-misc-hl.fqnovel.com, reject
+host, mon11-misc-lq.fqnovel.com, reject
+host, mon3-misc-lf.fqnovel.com, reject
+host, ads3-normal-lq.zijieapi.com, reject
+host, ads5-normal-lq.zijieapi.com, reject
+; 2026-12-22 借鉴 linux.do Clash 帖与抓包 hosts 补直播拉流域名（腾讯广告 api.iegadp.qq.com、sf3-ttcdn-tos.pstatp.com 原已在规则内，不重复添加）
+host, p8-webcast-sign.douyinpic.com, reject
+host, p9-webcast-sign.douyinpic.com, reject
+host-suffix, douyinliving.com, reject
+; 2026-12-22 借鉴 fmz200/wool_scripts 祖先版补增长推送域名
+host, ug-sinfonlinea.bytedance.com, reject
