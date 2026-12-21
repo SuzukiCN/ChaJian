@@ -1,7 +1,7 @@
 name: 'OKX 直连（清理版）'
 desc: 'OKX + Cloudflare 直连（清理版 47 条）：策略已写明 DIRECT，导入即生效，无需手动添加直连规则；故意不含 cloudflare.com 整后缀，避免验证域名被强制直连（2026-12-21）'
 author: 'Suzuki'
-homepage: 'https://github.com/yy1589303118o/ChaJian'
+homepage: 'https://github.com/SuzukiCN/ChaJian'
 category: '直连'
 version: '2026-12-21'
 
