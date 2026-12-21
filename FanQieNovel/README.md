@@ -31,7 +31,7 @@
 - 不是完全去广告：规则版仍有很少全屏广告偶尔跳出；脚本版番茄改接口后可能失效，可先切回规则版。
 - 规则全局生效、不分 App，抖音直播/商城、短剧、客服聊天等如有异常，先停用对照排查。
 - 不要恢复 bytedance.com / zijieapi.com 整后缀与 fqnovelvod / ttplayer 拦截，会误伤听书。
-- 2026-12-22 起规则版在 `Rule/`、脚本版在 `Script/`，旧地址已失效；`stable` 稳定分支仍是旧路径的 87 条规则版。
+- 2026-12-22 起规则版在 `Rule/`、脚本版在 `Script/`，旧地址已失效；`stable` 稳定分支为现行 88 条规则版（无脚本版），回滚把链接里的 `main` 换成 `stable`。
 
 作者：Suzuki（整理维护）。来源：规则版基于 zqzess 原版清理，借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock、fmz200 等公开规则；脚本版借鉴 taiji951906413/loon-resource 并按实测副作用修复（客服聊天、商城图片、短剧）。致谢见仓库根目录 README。
 
