@@ -13,5 +13,5 @@
 |---|---|
 | Loon | `FanQieNovelLoon.plugin` |
 | Shadowrocket | `FanQieNovelShadowrocket.module` |
-| QuantumultX | `FanQieNovel.snippet`（分流）+ `FanQieNovel.qxrewrite`（重写） |
+| QuantumultX | `FanQieNovelFL.snippet`（分流）+ `FanQieNovelCX.qxrewrite`（重写） |
 | Stash | `FanQieNovelStash.stoverride` |
