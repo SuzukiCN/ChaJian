@@ -1,5 +1,5 @@
 #!name=番茄去广告（脚本版）
-#!desc=脚本过滤信息流广告，与规则版二选一。需开 MitM。激励广告看不了。
+#!desc=脚本过滤信息流广告，与规则版二选一。需开 MitM。仍可能有很少全屏广告。
 #!author=Suzuki
 #!system=ios
 #!date=2026-12-22
@@ -11,14 +11,14 @@
 #   无法与客服聊天 → 脚本正则去掉 imapi-oth.zijieapi.com，MitM 不再覆盖 *.zijieapi.com
 #   商城/商品图片受影响 → 阿里系 Tanx/阿里妈妈域名改可选档，默认不启用
 #   看不了短剧 → 脚本加内容白名单，带书籍/剧集/章节标识的条目不删
-#   听书/图片 → 不拦 fqnovelvod、ttplayer 及任何图片 CDN 域名，脚本只改接口 JSON
+#   听书/图片 → 不拦 fqnovelvod、ttplayer 及封面/商品图 CDN，仅精确拦 ad-sign 广告素材主机，脚本只改接口 JSON
 # 与 88 条规则版二选一，不要同时开两个番茄插件。
 # ============================================================
 
 [Rule]
 
 # ---------- 档位 A：穿山甲 / 巨量引擎广告 SDK（去广告主力，建议常开） ----------
-# 开屏、信息流、激励视频走这里。拦掉后广告位空白；激励广告同样看不了。
+# 开屏、信息流广告 SDK 走这里。作者 QX 实测看视频领听书时间正常，其余客户端未实测。
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
@@ -53,11 +53,22 @@ DOMAIN-SUFFIX,dig.bdurl.net,REJECT
 # 穿山甲国际版 SDK 域名（国内版用不到，保守起见也拦）
 DOMAIN-SUFFIX,pangle.io,REJECT
 
+# ---------- 档位 E：听书全屏广告素材精确主机（2026-12-22 QX 日志实测） ----------
+# 自动翻页跳全屏广告前，ad-sign/searchpstatp/sourcecdn 素材走 DIRECT 下载；
+# 只拦精确主机，不拦 byteimg/bytegecko 整后缀，不拦 api.iegadp.qq.com 以保留激励视频。
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+DOMAIN,lf3-ad.searchpstatp.com,REJECT
+DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
+
 # 注意：绝对不要 REJECT 下面这些，否则听书/阅读/图片直接坏掉
 #   fqnovelvod.com / ttplayer        （听书音频）
 #   api*-normal-*.fqnovel.com        （主 API）
 #   reading.snssdk.com               （H5 页面/接口）
-#   *.fqnovelpic.com / *.byteimg.com / *.douyinpic.com / *.ecombdimg.com（封面/商品图）
+#   *.fqnovelpic.com / *.douyinpic.com / *.ecombdimg.com 及 byteimg.com 整后缀（封面/商品图；ad-sign 精确主机除外）
 #   imapi-oth.zijieapi.com           （客服/即时通讯）
 
 [Script]

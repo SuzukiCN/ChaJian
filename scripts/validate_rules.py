@@ -65,8 +65,15 @@ def check_group(name, files):
 
 fan = check_group("番茄", FAN)
 okx = check_group("OKX", OKX)
+SCRIPT = {
+    "QX": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
+    "Loon": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
+    "Shadowrocket": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
+    "Stash": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
+}
+script = check_group("番茄脚本版", SCRIPT)
 
-bad = [x for x in fan if x[1] in REDLINE]
+bad = [x for x in fan + script if x[1] in REDLINE]
 if bad:
     errors.append(f"番茄规则混入红线域名: {bad}")
 
@@ -112,4 +119,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"校验通过: 番茄 {len(fan)} 条规则 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")
+print(f"校验通过: 番茄规则版 {len(fan)} 条 + {len(rw['QX'])} 条重写, 脚本版 {len(script)} 条, OKX {len(okx)} 条, 四边一致无重复")

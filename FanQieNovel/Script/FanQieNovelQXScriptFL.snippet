@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 12 条（2026-12-22）
+; 番茄去广告（脚本版）分流 19 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 88 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -13,3 +13,11 @@ host-suffix, apm.snssdk.com, reject
 host-suffix, toblog.snssdk.com, reject
 host-suffix, dig.bdurl.net, reject
 host-suffix, pangle.io, reject
+; 2026-12-22 作者 QX 实测日志：听书自动翻页全屏广告素材走下面精确主机（ad-sign/searchpstatp/sourcecdn），补精确拦截；不拦 api.iegadp.qq.com，保留看视频领听书时间
+host, p3-ad-sign.byteimg.com, reject
+host, p6-ad-sign.byteimg.com, reject
+host, p9-ad-sign.byteimg.com, reject
+host, lf3-ad.searchpstatp.com, reject
+host, lf-dy-sourcecdn-tos.bytegecko.com, reject
+host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
+host, lf-normal-gr-sourcecdn.bytegecko.com, reject

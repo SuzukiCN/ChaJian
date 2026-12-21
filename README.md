@@ -143,7 +143,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQi
 https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/FanQieNovelStashScript.stoverride
 ```
 
-脚本版注意事项：只解密番茄接口（`*.fqnovel.com`、`reading.snssdk.com`），不要自行扩大 MitM 名单；激励广告与开屏同接口、拦后看不了；番茄改接口后脚本可能失效，可先切回规则版。装后检查听书广告、短剧、商城图片与客服聊天、听书播放四样。
+脚本版注意事项：19 条规则 + 脚本过滤；只解密番茄接口（`*.fqnovel.com`、`reading.snssdk.com`），不要自行扩大 MitM 名单；作者 QX 实测商城/客服/短剧/看视频领听书时间/听书正常，自动翻页仍跳过一次全屏广告，已按日志补 ad-sign/searchpstatp/sourcecdn 精确主机待复测；番茄改接口后脚本可能失效，可先切回规则版。装后检查听书广告、短剧、商城图片与客服聊天、听书播放四样。
 
 ### 重要提示
 
