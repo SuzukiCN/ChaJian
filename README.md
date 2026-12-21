@@ -19,26 +19,27 @@
 
 ```
 ChaJian/
-├── Loon/                          Loon 插件
-│   ├── FanQieNovel_Loon_clean.plugin   番茄小说去广告
-│   └── OKX_Loon.plugin                 OKX 直连
-├── QuantumultX/                   QuantumultX 版番茄小说去广告
-│   ├── FanQieNovel_clean.snippet      番茄域名拦截规则
-│   ├── FanQieNovel_clean.qxrewrite    番茄 URL 重写规则
-│   └── OKX_clean.snippet               OKX 直连分流
-├── Shadowrocket/                  Shadowrocket 模块
-│   ├── FanQieNovel_Shadowrocket_clean.module  番茄小说去广告
-│   └── OKX_Shadowrocket.module                OKX 直连
-├── Stash/                         Stash 版番茄小说去广告
-│   ├── FanQieNovel_Stash_clean.stoverride  番茄小说去广告
-│   ├── OKX_Stash.stoverride                OKX 直连
-│   ├── Tip.js                          出口 IP 信息脚本面板（可选用）
-│   └── Tip.stoverride                  Tip 面板一键安装覆写（可选用）
-├── OKX-Cloudflare-Rules/          OKX 直连规则集版（旧格式，保留兼容；推荐用上方插件版）
-│   ├── OKX_Cloudflare_Loon.list
-│   ├── OKX_Cloudflare_Shadowrocket.list
-│   ├── OKX_QuantumultX.list
-│   └── OKX_Stash_v2.yaml
+├── FanQieNovel/                   番茄小说去广告（听书兼容版）
+│   ├── FanQieNovelLoon.plugin
+│   ├── FanQieNovelShadowrocket.module
+│   ├── FanQieNovel.snippet            QuantumultX 分流
+│   ├── FanQieNovel.qxrewrite          QuantumultX 重写
+│   ├── FanQieNovelStash.stoverride
+│   └── README.md
+├── OKX/                           OKX（欧易）国内直连用
+│   ├── OKXLoon.plugin
+│   ├── OKXShadowrocket.module
+│   ├── OKXQuantumultX.snippet
+│   ├── OKXStash.stoverride
+│   ├── OKXLoon.list                   规则集版（旧格式保留兼容）
+│   ├── OKXShadowrocket.list
+│   ├── OKXQuantumultX.list
+│   ├── OKXStashv2.yaml
+│   └── README.md
+├── Tip/                           出口 IP 信息面板（Stash，可选用）
+│   ├── Tip.js
+│   ├── Tip.stoverride
+│   └── README.md
 ├── README.md                      本说明
 └── LICENSE                        使用许可
 ```
@@ -81,7 +82,7 @@ ChaJian/
 模块地址：
 
 ```text
-https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Shadowrocket/FanQieNovel_Shadowrocket_clean.module
+https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/FanQieNovel/FanQieNovelShadowrocket.module
 ```
 
 #### Loon
@@ -92,7 +93,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Shadowrocket/FanQie
 插件地址：
 
 ```text
-https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/FanQieNovel_Loon_clean.plugin
+https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/FanQieNovel/FanQieNovelLoon.plugin
 ```
 
 #### QuantumultX
@@ -101,11 +102,11 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/FanQieNovel_Lo
 
 1. 域名拦截（snippet）加到「引用资源 - 分流」：
    ```text
-   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.snippet
+   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/FanQieNovel/FanQieNovel.snippet
    ```
 2. URL 重写（rewrite）加到「引用资源 - 重写」：
    ```text
-   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/FanQieNovel_clean.qxrewrite
+   https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/FanQieNovel/FanQieNovel.qxrewrite
    ```
 3. 两项的「资源解析器」都保持关闭（文件本身已是 QuantumultX 格式），建议打开「插入资源」；
 4. 在 QuantumultX 中打开「重写」和「MitM」开关，并信任证书，重写规则才能生效。
@@ -118,7 +119,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/FanQieNovel_Lo
 文件地址：
 
 ```text
-https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_Stash_clean.stoverride
+https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/FanQieNovel/FanQieNovelStash.stoverride
 ```
 
 ### 重要提示
@@ -148,19 +149,19 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 四种客户端均有插件格式，策略已写明 DIRECT，导入即生效，无需手动添加直连规则：
 
-- **Loon**：插件页添加 `OKX_Loon.plugin` 并开启；
-- **Shadowrocket**：模块页添加 `OKX_Shadowrocket.module` 并开启；
-- **QuantumultX**：`OKX_clean.snippet` 加到「引用资源 - 分流」，不要加到「重写」页；「资源解析器」保持关闭；
-- **Stash**：覆写页添加 `OKX_Stash.stoverride` 并开启。
+- **Loon**：插件页添加 `OKXLoon.plugin` 并开启；
+- **Shadowrocket**：模块页添加 `OKXShadowrocket.module` 并开启；
+- **QuantumultX**：`OKXQuantumultX.snippet` 加到「引用资源 - 分流」，不要加到「重写」页；「资源解析器」保持关闭；
+- **Stash**：覆写页添加 `OKXStash.stoverride` 并开启。
 
-旧的规则集版（`OKX-Cloudflare-Rules/` 下 .list / yaml）保留兼容，需要手动选 DIRECT 策略，新导入请用插件版。
+旧的规则集版（`OKX/` 下 .list / yaml）保留兼容，需要手动选 DIRECT 策略，新导入请用插件版。
 
 | 客户端 | 插件文件 |
 |---|---|
-| Loon | [`Loon/OKX_Loon.plugin`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Loon/OKX_Loon.plugin) |
-| Shadowrocket | [`Shadowrocket/OKX_Shadowrocket.module`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Shadowrocket/OKX_Shadowrocket.module) |
-| QuantumultX | [`QuantumultX/OKX_clean.snippet`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/QuantumultX/OKX_clean.snippet) |
-| Stash | [`Stash/OKX_Stash.stoverride`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/OKX_Stash.stoverride) |
+| Loon | [`OKX/OKXLoon.plugin`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/OKX/OKXLoon.plugin) |
+| Shadowrocket | [`OKX/OKXShadowrocket.module`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/OKX/OKXShadowrocket.module) |
+| QuantumultX | [`OKX/OKXQuantumultX.snippet`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/OKX/OKXQuantumultX.snippet) |
+| Stash | [`OKX/OKXStash.stoverride`](https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/OKX/OKXStash.stoverride) |
 
 ---
 
@@ -176,8 +177,8 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
 
 ## 四、其他
 
-- `Stash/Tip.js`：一个可选的 Stash 脚本面板（磁贴），调用 `https://ipwho.is` 显示当前出口 IP、运营商和地区（带国旗），不属于拦截规则。查询走 HTTPS 加密传输（免费 1000 次/天/出口 IP），但出口 IP 仍会发送给该服务。
-  一键安装：直接导入覆写 `https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/Tip.stoverride` 即可；手动引用方式如下。
+- `Tip/Tip.js`：一个可选的 Stash 脚本面板（磁贴），调用 `https://ipwho.is` 显示当前出口 IP、运营商和地区（带国旗），不属于拦截规则。查询走 HTTPS 加密传输（免费 1000 次/天/出口 IP），但出口 IP 仍会发送给该服务。
+  一键安装：直接导入覆写 `https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Tip/Tip.stoverride` 即可；手动引用方式如下。
   在 Stash 配置或覆写中这样引用（`tiles` 与 `script-providers` 的名称需一致）：
 
   ```yaml
@@ -189,7 +190,7 @@ https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/FanQieNovel_S
       backgroundColor: '#0C9DFA'
   script-providers:
     ip-info:
-      url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Stash/Tip.js
+      url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Tip/Tip.js
       interval: 86400
   ```
 
@@ -229,9 +230,9 @@ A：基本不会，但列表里有 `cloudflare-dns.com`、`one.one.one.one`、Ap
 
 ## 八、更新记录
 
-- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Stash/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；随后插件作者统一改为 Suzuki（来源在各文件说明与致谢中备注），新增 applog/misc 埋点族、toutiaocloud 监控主机与底部浮层广告落地页 yingt.fun/ndcpp.com 共 13 条（四边 59 条规则 + 14 条重写，Mesl 同步为 106 条），惊喜券弹窗 H5 族 lf-fe* 随后生效启用（四边 59 条），短剧/直播源与章间视频 CDN 等可选规则以注释形式附在各文件内、默认不生效，删行首注释号即可启用；OKX 新增四种插件格式（Loon/Shadowrocket/QX/Stash，DIRECT 已写明、导入即生效），旧规则集版保留兼容；
+- **2026-12-21**：番茄借鉴许舟 v1.27.2 新增 21 条广告规则 + 2 条重写（四边 43 条规则 + 18 条重写，Mesl 备份同步）；Tip.js 查询接口换 HTTPS 的 ipwho.is 并新增一键安装覆写 `Tip/Tip.stoverride`；OKX 与主流规则集核对无新增域名可补；文件头日期与说明统一；同日实测日志确认 4 条旧重写（snssdk 广告视频/api/ad/motor 活动配置、byteimg 广告图）域名不在 MitM 名单内从未生效且无广告专用主机可窄扩，已删除，四边现为 43 条规则 + 14 条重写；随后插件作者统一改为 Suzuki（来源在各文件说明与致谢中备注），新增 applog/misc 埋点族、toutiaocloud 监控主机与底部浮层广告落地页 yingt.fun/ndcpp.com 共 13 条（四边 59 条规则 + 14 条重写，Mesl 同步为 106 条），惊喜券弹窗 H5 族 lf-fe* 随后生效启用（四边 59 条），短剧/直播源与章间视频 CDN 等可选规则以注释形式附在各文件内、默认不生效，删行首注释号即可启用；OKX 新增四种插件格式（Loon/Shadowrocket/QX/Stash，DIRECT 已写明、导入即生效），旧规则集版保留兼容；仓库目录重组为 FanQieNovel / OKX / Tip 三个文件夹，文件名去掉下划线与 clean / Cloudflare 字样，旧 raw 地址失效请改用新地址；
 - **2026-12-21**：LICENSE 新增 NO CLAUDE 条款，禁止 Anthropic 及其关联方、爬虫/训练系统使用本仓库内容，原非商业条款不变；
-- **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKX_Stash_v2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
+- **2026-12-15**：README 标题与关键词优化（番茄小说去广告听书兼容版、OKX 直连）；Stash OKX 改用专用 `OKXStashv2.yaml` 并实测加载成功、OKX 与 claude.ai 正常；OKX Loon/Shadowrocket list 文件头补 47 条说明；
 - **2026-12-15**：`stash/` 目录改名为 `Stash/`，旧地址失效，请改用新地址；备份分支 Mesl 备份删除 Steam 直连规则；
 - **2026-12-15**：番茄四边文件描述补上“非完全去广告、更新后可能失效”备注；QuantumultX 重写补齐至 16 条，与其他三边一致；`Tip.yaml` 改名为 `Tip.js` 并补用法说明；README 补 QuantumultX / OKX 的添加位置与策略说明；
 - **2026-12-14**：首次整理 README；仓库设置（描述、主题标签、Discussions）完成；

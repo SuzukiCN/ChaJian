@@ -1,0 +1,18 @@
+name: '出口 IP 信息面板'
+desc: 'Stash 脚本面板（磁贴）：显示当前出口 IP、运营商与地区，查询接口 https://ipwho.is（HTTPS）。导入后在 Stash 首页磁贴区查看。'
+author: 'Suzuki'
+homepage: 'https://github.com/yy1589303118o/ChaJian'
+category: '工具'
+version: '2026-12-21'
+
+tiles:
+  - name: ip-info
+    interval: 600
+    title: '节点信息'
+    icon: 'globe.asia.australia.fill'
+    backgroundColor: '#0C9DFA'
+
+script-providers:
+  ip-info:
+    url: https://raw.githubusercontent.com/yy1589303118o/ChaJian/main/Tip/Tip.js
+    interval: 86400

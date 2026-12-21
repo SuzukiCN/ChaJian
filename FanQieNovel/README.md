@@ -1,0 +1,17 @@
+# 番茄小说去广告（听书兼容版）
+
+**用处：番茄小说去广告，同时保听书正常播放。** 四边均为 59 条规则 + 14 条重写，另有可选规则以注释形式附在文件末尾、默认不生效。
+
+- 作者：Suzuki（整理维护）；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2
+- 需开启 MitM / HTTPS 解密并信任对应客户端证书，重写部分靠它生效
+- 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配
+- 不要恢复 bytedance.com / zijieapi.com 整后缀与 fqnovelvod / ttplayer 拦截，会误伤听书
+
+## 文件
+
+| 客户端 | 文件 |
+|---|---|
+| Loon | `FanQieNovelLoon.plugin` |
+| Shadowrocket | `FanQieNovelShadowrocket.module` |
+| QuantumultX | `FanQieNovel.snippet`（分流）+ `FanQieNovel.qxrewrite`（重写） |
+| Stash | `FanQieNovelStash.stoverride` |
