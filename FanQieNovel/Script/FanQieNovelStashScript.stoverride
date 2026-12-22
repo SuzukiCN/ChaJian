@@ -72,6 +72,13 @@ rules:
   - 'DOMAIN,ads5-normal-lf.zijieapi.com,REJECT'
   - 'DOMAIN,ads5-normal-hl.zijieapi.com,REJECT'
   - 'DOMAIN,ads5-normal-lq.zijieapi.com,REJECT'
+  # 2026-12-22 14:10–14:13 Shadowrocket 日志定位：清缓存后 14:11、14:13 各跳一个全屏，vc-brain.ndcpp.com 于 14:13:29 广告同一秒直连、vc-mirror-v6.ndcpp.com 重开预取时直连，补 ndcpp 整后缀；frontier/webcast5/mon/applog 规则版已有、脚本版漏带，同批直连一并补齐，praisewindow 为好评弹窗 SDK。frontier/webcast5 可能影响客服/直播短剧，待复测（作者拍板一次加齐）
+  - 'DOMAIN-SUFFIX,ndcpp.com,REJECT'
+  - 'DOMAIN,frontier-aweme.snssdk.com,REJECT'
+  - 'DOMAIN,webcast5-open-lf.douyin.com,REJECT'
+  - 'DOMAIN,mon.toutiaocloud.com,REJECT'
+  - 'DOMAIN,applog.zijieapi.com,REJECT'
+  - 'DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT'
 
 script-providers:
   fanqie-ad-filter:

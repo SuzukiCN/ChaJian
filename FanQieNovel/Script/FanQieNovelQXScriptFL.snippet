@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 57 条（2026-12-22）
+; 番茄去广告（脚本版）分流 63 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -67,3 +67,10 @@ host, ads5-normal.zijieapi.com, reject
 host, ads5-normal-lf.zijieapi.com, reject
 host, ads5-normal-hl.zijieapi.com, reject
 host, ads5-normal-lq.zijieapi.com, reject
+; 2026-12-22 14:10–14:13 Shadowrocket 日志定位：清缓存后 14:11、14:13 各跳一个全屏，vc-brain.ndcpp.com 于 14:13:29 广告同一秒直连、vc-mirror-v6.ndcpp.com 重开预取时直连，补 ndcpp 整后缀；frontier/webcast5/mon/applog 规则版已有、脚本版漏带，同批直连一并补齐，praisewindow 为好评弹窗 SDK。frontier/webcast5 可能影响客服/直播短剧，待复测（作者拍板一次加齐）
+host-suffix, ndcpp.com, reject
+host, frontier-aweme.snssdk.com, reject
+host, webcast5-open-lf.douyin.com, reject
+host, mon.toutiaocloud.com, reject
+host, applog.zijieapi.com, reject
+host, praisewindow-sinfonlinec.ugsdk.cn, reject
