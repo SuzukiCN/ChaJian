@@ -86,8 +86,14 @@ DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT
 DOMAIN,webcast3-open-lf.douyin.com,REJECT
 DOMAIN,mon.toutiaocloud.net,REJECT
 DOMAIN,pitaya.bytedance.com,REJECT
-DOMAIN,pull-tsl-e3.douyincdn.com,REJECT
-DOMAIN,pull-x3-h5.douyincdn.com,REJECT
+# 2026-12-22 14:55:36–14:56:45 Shadowrocket 日志（857 条）：70 条版 webcast3 命中 REJECT 2 条、mon.toutiaocloud.net 24 条、pitaya 22 条，14:56 全屏仍跳、短剧正常；pull-tsl-e3/pull-x3-h5.douyincdn.com 本轮无请求、非元凶，作者拍板撤下避免误伤直播拉流。14:55:48 启动直连剩余嫌疑 gecko5-jj/lf、polaris5-normal-lf、abtest3-misc-lf、webcast.amemv.com、ma/bsync3 补 7 条精确主机至 75 条（gecko/polaris 为资源/配置下发，可能影响福利/活动页），待复测，未解决
+DOMAIN,gecko5-jj.zijieapi.com,REJECT
+DOMAIN,gecko5-lf.zijieapi.com,REJECT
+DOMAIN,polaris5-normal-lf.zijieapi.com,REJECT
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
+DOMAIN,webcast.amemv.com,REJECT
+DOMAIN,ma.zijieapi.com,REJECT
+DOMAIN,bsync3-normal-lf.zijieapi.com,REJECT
 
 [Script]
 番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js

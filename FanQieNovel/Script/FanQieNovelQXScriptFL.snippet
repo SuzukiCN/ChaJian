@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 70 条（2026-12-22）
+; 番茄去广告（脚本版）分流 75 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -80,5 +80,11 @@ host, praisewindow-sinfonlinec.ugsdk.cn, reject
 host, webcast3-open-lf.douyin.com, reject
 host, mon.toutiaocloud.net, reject
 host, pitaya.bytedance.com, reject
-host, pull-tsl-e3.douyincdn.com, reject
-host, pull-x3-h5.douyincdn.com, reject
+; 2026-12-22 14:55:36–14:56:45 Shadowrocket 日志（857 条）：70 条版 webcast3 命中 REJECT 2 条、mon.toutiaocloud.net 24 条、pitaya 22 条，14:56 全屏仍跳、短剧正常；pull-tsl-e3/pull-x3-h5.douyincdn.com 本轮无请求、非元凶，作者拍板撤下避免误伤直播拉流。14:55:48 启动直连剩余嫌疑 gecko5-jj/lf、polaris5-normal-lf、abtest3-misc-lf、webcast.amemv.com、ma/bsync3 补 7 条精确主机至 75 条（gecko/polaris 为资源/配置下发，可能影响福利/活动页），待复测，未解决
+host, gecko5-jj.zijieapi.com, reject
+host, gecko5-lf.zijieapi.com, reject
+host, polaris5-normal-lf.zijieapi.com, reject
+host, abtest3-misc-lf.zijieapi.com, reject
+host, webcast.amemv.com, reject
+host, ma.zijieapi.com, reject
+host, bsync3-normal-lf.zijieapi.com, reject
