@@ -215,8 +215,10 @@ function safeFilter(root) {
           if (v === true || v === 1 || v === "1") { node[k] = false; removed++; }
           continue;
         }
-        // 单对象广告字段（开屏/横幅位等）置空；带内容标识的 looksLikeAd 已放行
-        if (v && typeof v === "object" && !Array.isArray(v) && looksLikeAd(v)) {
+        // 单对象广告字段置空：仅字段名本身是广告位时（2026-12-22 实测误伤修正：
+        // 章节/详情数据对象常带 ad_info 等字段但本体是内容，整块置空会加载失败）
+        if (v && typeof v === "object" && !Array.isArray(v) && looksLikeAd(v) &&
+            /(^|[_-])(ad|ads|advert|promotion|splash|banner)([_-]|$)|^(ad|ads|advert|promotion|splash|banner)/i.test(k)) {
           node[k] = null;
           removed++;
           continue;
