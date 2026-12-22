@@ -10,7 +10,7 @@
  *      （单对象置空/广告开关 2026-12-22 实测导致章节异常，已停用）
  *
  * 模式由 $argument 决定，缺省 = "filter"（过滤 + 新结构日志去重）
- *   all = 过滤 + 全量结构日志同时开，检出 ADKEY 广告嫌疑字段另弹系统通知
+ *   all = 过滤 + 全量结构日志同时开，心跳/新接口/ADKEY 嫌疑字段弹系统通知
  *         （小火箭 console 不进 VPN 日志，靠通知送出路径，同路径去重）；
  *   log = 只打结构日志不改内容；off = 完全放行。filter/log/off 不弹通知
  * 作者：Suzuki（借鉴 taiji951906413，见仓库 README 致谢）
@@ -22,6 +22,9 @@ const MAX_SIGS = 40;
 const STORE_KEY = "fanqie_ad_schema_sigs_chajian_v1";
 const NOTIFY_STORE_KEY = "fanqie_adkey_notified_chajian_v1";
 const MAX_NOTIFIED = 40;
+const ALIVE_STORE_KEY = "fanqie_alive_notified_chajian_v2";
+const API_STORE_KEY = "fanqie_api_notified_chajian_v1";
+const MAX_API_NOTIFIED = 40;
 
 const AD_FLAG_KEYS = [
   "is_ad", "isAd", "is_advert", "isAdvert", "is_advertisement", "isAdvertisement",
@@ -130,7 +133,7 @@ function saveSigs(arr) {
 }
 
 // 广告嫌疑键名（单对象配置用）：ad 须成词，避免 read/download 误报
-const AD_KEY_RE = /(^|_)(ad|ads|adv)(_|$)|Ad(?=[A-Z]|$)|advert|banner|splash|promotion|commercial|sponsor|popup|interstitial|reward/i;
+const AD_KEY_RE = /(^|_)(ad|ads|adv)(_|$)|Ad(?=[A-Z]|$)|advert|banner|splash|promotion|commercial|sponsor|popup|interstitial|reward|slot|creative|material|campaign|position_id|feed|insert|pangle|pangolin/i;
 
 function describeValue(v) {
   if (v === null) return "null";
@@ -202,6 +205,55 @@ function collectSchema(root, url) {
 
   visit(root, "$", 0);
   return { text: lines.join("\n"), sig: hash32(sigs.join(";")), adkeys: adkeys };
+}
+
+function canNotify() {
+  return typeof $notification !== "undefined" && $notification &&
+    typeof $notification.post === "function";
+}
+function loadSeen(key) {
+  try {
+    const raw = storeRead(key);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveSeen(key, arr, max) {
+  try { storeWrite(JSON.stringify(arr.slice(-max)), key); } catch (e) {}
+}
+
+// all 模式心跳：首次执行弹一次，证明脚本真在跑（新键名带版本号，这次必弹）
+function notifyAlive(mode, url) {
+  try {
+    if (!canNotify()) return;
+    const seen = loadSeen(ALIVE_STORE_KEY);
+    if (seen.indexOf("v2") >= 0) return;
+    saveSeen(ALIVE_STORE_KEY, ["v2"], 1);
+    let host = url;
+    const m = /^[a-z]+:\/\/([^\/?#]+)/i.exec(url || "");
+    if (m) host = m[1];
+    $notification.post("fanqie alive", "mode=" + mode, host || "(no url)");
+  } catch (e) {}
+}
+
+// all 模式新接口通知：每个未见过的 URL 路径签名弹一次，带顶层键名，防刷屏去重
+function notifyNewApi(obj, url) {
+  try {
+    if (!canNotify()) return;
+    const path = (url || "").split(/[?#]/)[0];
+    if (!path) return;
+    const sig = hash32(path);
+    const seen = loadSeen(API_STORE_KEY);
+    if (seen.indexOf(sig) >= 0) return;
+    seen.push(sig);
+    saveSeen(API_STORE_KEY, seen, MAX_API_NOTIFIED);
+    let top = "(array/root)";
+    if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+      top = Object.keys(obj).slice(0, 30).join(",");
+    }
+    if (top.length > 300) top = top.slice(0, 300) + "…";
+    $notification.post("fanqie API", path, top);
+  } catch (e) {}
 }
 
 // all 模式专用：Shadowrocket 的 console.log 不进 VPN 日志，改用系统通知把
@@ -281,6 +333,7 @@ function safeFilter(root) {
   const body = $response ? $response.body : null;
 
   if (mode === "off") { $done({}); return; }
+  if (mode === "all") notifyAlive(mode, url);
   if (!body) { $done({}); return; }
 
   let obj;
@@ -305,6 +358,7 @@ function safeFilter(root) {
   if (mode === "all") {
     // 全开：全量结构日志照打（不去重）+ ADKEY 弹通知，下面过滤照常执行
     console.log("\n[fanqie:log]\n" + schema.text);
+    notifyNewApi(obj, url);
     notifyAdkeys(schema.adkeys, url);
   } else if (isNew) {
     sigs.push(schema.sig);
