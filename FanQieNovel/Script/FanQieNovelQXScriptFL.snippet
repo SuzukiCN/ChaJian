@@ -1,6 +1,6 @@
-; 番茄去广告（脚本版）分流 40 条（2026-12-22）
+; 番茄去广告（脚本版）分流 42 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
-; 与 94 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
+; 与 96 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
 host-suffix, pangolin-sdk-toutiao-b.com, reject
 host-suffix, pglstatp-toutiao.com, reject
@@ -36,6 +36,9 @@ host, lf-fe.fqnovelstatic.com, reject
 ; 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀拦 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
 host-suffix, dailygn.com, reject
 host, lf26-mgsdk-sign.dailygn.com, reject
+; 2026-12-22 10:52 日志：dailygn/ads 接口已拦，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
+host, lf-sourcecdn-tos.bytegecko.com, reject
+host-suffix, ctydoh.cn, reject
 host, ads3-normal.zijieapi.com, reject
 host, ads3-normal-lf.zijieapi.com, reject
 host, ads3-normal-hl.zijieapi.com, reject
