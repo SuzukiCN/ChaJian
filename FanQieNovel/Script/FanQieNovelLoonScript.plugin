@@ -169,9 +169,9 @@ DOMAIN-KEYWORD,ads5,REJECT
 # 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
 # 脚本自托管于本仓库，带内容白名单与删空护栏。
 # Loon 3.5.1 (983) 起新脚本语法（作者 3.5.4 实测版本）；脚本本体与 QX/小火箭/Stash 共用同一份
-response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
+response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
 
 [MITM]
 
-# 只解密番茄接口域名，不覆盖 *.snssdk.com / *.zijieapi.com 全域
-hostname = %APPEND% *.fqnovel.com, reading.snssdk.com
+# 只解密番茄接口域名，不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 窄加 is/ichannel 两个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口），不整后缀扩 *.snssdk.com
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, is.snssdk.com, ichannel.snssdk.com
