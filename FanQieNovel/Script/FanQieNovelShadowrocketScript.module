@@ -124,8 +124,8 @@ DOMAIN-KEYWORD,ads5,REJECT
 
 [Script]
 # 脚本默认 filter 纯过滤（2026-12-22 刷新脚本 URL 后实测听 4 章无第三方全屏/底部广告）；声明按已在 Shadowrocket 2.2.93 真机跑通的 SiriLLM sgmodule 样式对齐（英文名/斜杠转义/requires-body=true/max-size 正数/engine 末尾）；script-update-interval=3600 防脚本缓存长期不刷新
-FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=3600
+FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com|i\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=3600
 
 [MITM]
-# 2026-12-22 窄加 is/ichannel 两个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口），不整后缀扩 *.snssdk.com
-hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, is.snssdk.com, ichannel.snssdk.com
+# 2026-12-22 窄加 is/ichannel/i 三个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口；is/ichannel 轮 19:33 仍出、QUIC 拦截致章节异常已撤，19:45 作者拍板再加 i 探针），不整后缀扩 *.snssdk.com
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, is.snssdk.com, ichannel.snssdk.com, i.snssdk.com

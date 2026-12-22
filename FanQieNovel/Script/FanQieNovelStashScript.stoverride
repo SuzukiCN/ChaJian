@@ -132,14 +132,16 @@ http:
     - 'reading.snssdk.com:443'
     - 'is.snssdk.com:443'
     - 'ichannel.snssdk.com:443'
-  # 2026-12-22 窄加 is/ichannel 两个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口），不整后缀扩 *.snssdk.com
+    - 'i.snssdk.com:443'
+  # 2026-12-22 窄加 is/ichannel/i 三个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口；is/ichannel 轮 19:33 仍出、QUIC 拦截致章节异常已撤，19:45 作者拍板再加 i 探针），不整后缀扩 *.snssdk.com
   mitm:
     - '*.fqnovel.com'
     - 'reading.snssdk.com'
     - 'is.snssdk.com'
     - 'ichannel.snssdk.com'
+    - 'i.snssdk.com'
   script:
-    - match: '^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com)/'
+    - match: '^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com|i\.snssdk\.com)/'
       name: fanqie-ad-filter
       type: response
       require-body: true

@@ -2,7 +2,7 @@
 # 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复：不匹配即时通讯接口、短剧/书卡白名单保留、只改接口 JSON
 # 与 110 条规则版二选一，不要同时开；分流规则在 FanQieNovelQXScriptFL.snippet
 
-^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d
+^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com|i\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d
 
-# 2026-12-22 窄加 is/ichannel 两个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口），不整后缀扩 *.snssdk.com
-hostname = *.fqnovel.com, reading.snssdk.com, is.snssdk.com, ichannel.snssdk.com
+# 2026-12-22 窄加 is/ichannel/i 三个核心主机进 MitM+脚本匹配（tnc 拦后全屏仍出、直连只剩核心接口；is/ichannel 轮 19:33 仍出、QUIC 拦截致章节异常已撤，19:45 作者拍板再加 i 探针），不整后缀扩 *.snssdk.com
+hostname = *.fqnovel.com, reading.snssdk.com, is.snssdk.com, ichannel.snssdk.com, i.snssdk.com
