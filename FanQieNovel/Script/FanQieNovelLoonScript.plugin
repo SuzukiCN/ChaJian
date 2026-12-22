@@ -170,7 +170,8 @@ DOMAIN-KEYWORD,ads5,REJECT
 # 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
 # 脚本自托管于本仓库，带内容白名单与删空护栏。
 # Loon 3.5.1 (983) 起新脚本语法（作者 3.5.4 实测版本）；脚本本体与 QX/小火箭/Stash 共用同一份
-response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com|i\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
+# 2026-12-22 临时 all 全开模式抓接口结构（过滤+结构日志+ADKEY+通知，核心三主机探针均未命中广告通道）；抓完撤回 filter：去掉 script 第二参数 "all" 与 debug=true
+response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com|is\.snssdk\.com|ichannel\.snssdk\.com|i\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222d", "all") with tag="番茄信息流广告过滤", timeout=30, requires_body=true, debug=true
 
 [MITM]
 
