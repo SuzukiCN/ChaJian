@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 75 条（2026-12-22）
+; 番茄去广告（脚本版）分流 79 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -88,3 +88,8 @@ host, abtest3-misc-lf.zijieapi.com, reject
 host, webcast.amemv.com, reject
 host, ma.zijieapi.com, reject
 host, bsync3-normal-lf.zijieapi.com, reject
+; 2026-12-22 15:10:22–15:11:47 Shadowrocket 日志（1427 条）：75 条版 gecko5-jj 命中 REJECT 9 条、polaris5-normal-lf 6 条、abtest3-misc-lf 15 条、webcast.amemv.com 12 条、ma 60 条、bsync3 47 条，gecko5-lf 无请求，活动页与领听书时长正常，15:11 全屏仍跳；剩余直连 gecko.zijieapi.com（不带 5，疑同通道轮换主机）、tnc0-aliec2、mssdk3-normal-lf、timon 补 4 条精确主机至 79 条（tnc 为配置下发、mssdk 为安全 SDK，可能影响登录验证，坏了再撤），待复测，未解决
+host, gecko.zijieapi.com, reject
+host, tnc0-aliec2.zijieapi.com, reject
+host, mssdk3-normal-lf.zijieapi.com, reject
+host, timon.zijieapi.com, reject

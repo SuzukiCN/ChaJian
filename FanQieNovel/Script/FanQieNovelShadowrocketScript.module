@@ -94,6 +94,11 @@ DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
 DOMAIN,webcast.amemv.com,REJECT
 DOMAIN,ma.zijieapi.com,REJECT
 DOMAIN,bsync3-normal-lf.zijieapi.com,REJECT
+# 2026-12-22 15:10:22–15:11:47 Shadowrocket 日志（1427 条）：75 条版 gecko5-jj 命中 REJECT 9 条、polaris5-normal-lf 6 条、abtest3-misc-lf 15 条、webcast.amemv.com 12 条、ma 60 条、bsync3 47 条，gecko5-lf 无请求，活动页与领听书时长正常，15:11 全屏仍跳；剩余直连 gecko.zijieapi.com（不带 5，疑同通道轮换主机）、tnc0-aliec2、mssdk3-normal-lf、timon 补 4 条精确主机至 79 条（tnc 为配置下发、mssdk 为安全 SDK，可能影响登录验证，坏了再撤），待复测，未解决
+DOMAIN,gecko.zijieapi.com,REJECT
+DOMAIN,tnc0-aliec2.zijieapi.com,REJECT
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT
+DOMAIN,timon.zijieapi.com,REJECT
 
 [Script]
 番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js

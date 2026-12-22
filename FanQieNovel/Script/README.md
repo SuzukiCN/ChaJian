@@ -5,7 +5,7 @@
 ## 和规则版的区别
 
 - **规则版（110 条）**：纯域名硬拦截 + 14 条重写。不管广告长什么样，只要请求去了广告域名就掐断；简单粗暴、不用解密内容，但拦得宽，直播入口、小游戏、埋点等域名在其他字节系 App 里也会被一起拦，误伤面大。优势是不依赖番茄接口格式，稳。
-- **脚本版（75 条）**：域名只拦穿山甲广告 SDK、ads3/ads5 广告接口族和听书全屏广告素材主机这些实锤的，主力靠脚本解密番茄自己的接口、按广告标记剔除信息流广告条目。去广告更彻底、误伤面更小，商城图片、客服、短剧都保得住；代价是需要开启 MitM 解密番茄接口，番茄改接口格式时脚本可能失效，失效后可按新接口更新脚本、刷新引用即可，若接口改为加密或二进制协议则只能切回规则版。
+- **脚本版（79 条）**：域名只拦穿山甲广告 SDK、ads3/ads5 广告接口族和听书全屏广告素材主机这些实锤的，主力靠脚本解密番茄自己的接口、按广告标记剔除信息流广告条目。去广告更彻底、误伤面更小，商城图片、客服、短剧都保得住；代价是需要开启 MitM 解密番茄接口，番茄改接口格式时脚本可能失效，失效后可按新接口更新脚本、刷新引用即可，若接口改为加密或二进制协议则只能切回规则版。
 
 打个比方：规则版是把广告公司的电话全拉黑，脚本版是接起电话听清是广告再挂、正常来电放行。听书全屏广告不走信息流接口、脚本剔不掉，只能靠域名拦，所以素材主机与广告接口族两版现在都拦。脚本只删信息流数组里的广告条目，带书籍/剧集标识的内容一律保留。（单对象广告字段置空、广告开关关闭曾于 2026-12-22 上线，实测导致章节加载异常，已停用。）
 
@@ -14,7 +14,7 @@
 | 文件 | 用途 |
 |---|---|
 | `FanQieNovelLoonScript.plugin` | Loon 脚本版插件 |
-| `FanQieNovelQXScriptFL.snippet` | QuantumultX 脚本版分流（75 条规则） |
+| `FanQieNovelQXScriptFL.snippet` | QuantumultX 脚本版分流（79 条规则） |
 | `FanQieNovelQXScriptCX.qxrewrite` | QuantumultX 脚本版重写（挂载过滤脚本） |
 | `FanQieNovelShadowrocketScript.module` | Shadowrocket 脚本版模块 |
 | `FanQieNovelStashScript.stoverride` | Stash 脚本版覆写 |
@@ -72,18 +72,18 @@ QuantumultX 需要分流 + 重写两个文件都加；其余三边各装一个�
 
 作者 2026-12-22 QX 实测：抖音图片/直播/主页/商城、客服聊天、短剧、听书均正常；听书全屏广告八轮日志定位素材轮换 ad-sign/orange-sign/mgsdk-sign dailygn 镜像（lf26 单次下载 69MB）、sourcecdn-tos 与天翼云 PCDN，已补入 57 条版（dailygn/ctydoh 整后缀 + ads3/ads5 接口族）。作者 2026-12-22 四边实测（57 条脚本版，四边共用同一脚本）：Loon 边听边看 4 章及之后好久无广告、底部横幅也没了，干净，推荐 Loon 用脚本版；Stash 听 20 多分钟无广告，干净；QuantumultX 清缓存更新引用后仍偶尔跳全屏；Shadowrocket 清缓存后 14:11、14:13 各跳一个全屏（日志核对：广告主机大量 REJECT、直连只有听书音频等内容通道，无新素材主机漏网）。同一套规则脚本，差别在客户端执行/脚本挂载，确切原因未实证。非完全去广告，番茄更新后也可能失效，需等待适配。
 
-同日 14:10–14:13 Shadowrocket 日志定位：清缓存后 14:11、14:13 各跳一个全屏，vc-brain.ndcpp.com 于 14:13:29 广告同一秒直连、vc-mirror-v6.ndcpp.com 重开预取时直连，其余 frontier-aweme.snssdk.com、webcast5-open-lf.douyin.com、mon.toutiaocloud.com、applog.zijieapi.com、praisewindow-sinfonlinec.ugsdk.cn 同批直连（前四者规则版已有、脚本版漏带，praisewindow 为好评弹窗 SDK），脚本版一次补齐 6 条至 63 条；同日 14:33 Shadowrocket 日志发现基础配置 DOMAIN-SUFFIX,ndcpp.com,DIRECT 后缀对后缀抢先（ndcpp 18 条全 DIRECT），且该轮 6 条新规则均未命中 REJECT、疑模块未刷到新版，ndcpp 改 vc-brain/vc-brain-v6/vc-mirror-v6 三条精确主机绕开，脚本版 63→65 条待复测，不写成已解决。frontier/webcast5 可能影响客服/直播短剧，复测时一并确认。同日 14:37:47–14:39:15 日志：65 条版 frontier/webcast5/mon/applog/praisewindow 已全部命中 REJECT、ndcpp 无请求，14:39 全屏仍跳，补 webcast3-open-lf、mon.toutiaocloud.net、pitaya 与 pull-tsl-e3/pull-x3-h5.douyincdn.com（直播拉流，作者拍板一起加，可能影响直播/短剧、主机名可能轮换；精确主机绕开基础配置 douyincdn 后缀直连）5 条精确主机至 70 条待复测。以上四边结论为 57 条版实测，75 条版不写成已干净，非完全去广告。同日 14:55:36–14:56:45 日志（857 条）：70 条版 webcast3 命中 REJECT 2 条、mon.toutiaocloud.net 24 条、pitaya 22 条，14:56 全屏仍跳、短剧正常；pull-tsl-e3/pull-x3-h5.douyincdn.com 本轮无请求、非元凶，作者拍板撤下避免误伤直播拉流；14:55:48 启动直连的 gecko5-jj/lf、polaris5-normal-lf、abtest3-misc-lf、webcast.amemv.com、ma/bsync3 补 7 条精确主机，脚本版 70−2+7=75 条待复测（gecko/polaris 为资源/配置下发，可能影响福利/活动页），未解决。
+同日 14:10–14:13 Shadowrocket 日志定位：清缓存后 14:11、14:13 各跳一个全屏，vc-brain.ndcpp.com 于 14:13:29 广告同一秒直连、vc-mirror-v6.ndcpp.com 重开预取时直连，其余 frontier-aweme.snssdk.com、webcast5-open-lf.douyin.com、mon.toutiaocloud.com、applog.zijieapi.com、praisewindow-sinfonlinec.ugsdk.cn 同批直连（前四者规则版已有、脚本版漏带，praisewindow 为好评弹窗 SDK），脚本版一次补齐 6 条至 63 条；同日 14:33 Shadowrocket 日志发现基础配置 DOMAIN-SUFFIX,ndcpp.com,DIRECT 后缀对后缀抢先（ndcpp 18 条全 DIRECT），且该轮 6 条新规则均未命中 REJECT、疑模块未刷到新版，ndcpp 改 vc-brain/vc-brain-v6/vc-mirror-v6 三条精确主机绕开，脚本版 63→65 条待复测，不写成已解决。frontier/webcast5 可能影响客服/直播短剧，复测时一并确认。同日 14:37:47–14:39:15 日志：65 条版 frontier/webcast5/mon/applog/praisewindow 已全部命中 REJECT、ndcpp 无请求，14:39 全屏仍跳，补 webcast3-open-lf、mon.toutiaocloud.net、pitaya 与 pull-tsl-e3/pull-x3-h5.douyincdn.com（直播拉流，作者拍板一起加，可能影响直播/短剧、主机名可能轮换；精确主机绕开基础配置 douyincdn 后缀直连）5 条精确主机至 70 条待复测。以上四边结论为 57 条版实测，79 条版不写成已干净，非完全去广告。同日 14:55:36–14:56:45 日志（857 条）：70 条版 webcast3 命中 REJECT 2 条、mon.toutiaocloud.net 24 条、pitaya 22 条，14:56 全屏仍跳、短剧正常；pull-tsl-e3/pull-x3-h5.douyincdn.com 本轮无请求、非元凶，作者拍板撤下避免误伤直播拉流；14:55:48 启动直连的 gecko5-jj/lf、polaris5-normal-lf、abtest3-misc-lf、webcast.amemv.com、ma/bsync3 补 7 条精确主机，脚本版 70−2+7=75 条待复测（gecko/polaris 为资源/配置下发，可能影响福利/活动页），未解决。同日 15:10:22–15:11:47 日志（1427 条）：75 条版 gecko5-jj/polaris5/abtest3/webcast.amemv/ma/bsync3 已命中 REJECT（9/6/15/12/60/47 条）、gecko5-lf 无请求，活动页与领听书时长正常，15:11 全屏仍跳；补 gecko.zijieapi.com（不带 5，疑同通道轮换）、tnc0-aliec2、mssdk3-normal-lf、timon 4 条精确主机至 79 条待复测（tnc 配置/mssdk 安全 SDK 可能影响登录验证，坏了再撤），未解决。
 
 作者：Suzuki（整理维护）；来源致谢见仓库根目录 README。
 
 ## 注意事项
 
 - **二选一，不要同开**：脚本版与规则版（110 条）同一时间只开一套；同开等于宽拦截叠满，脚本版避开误伤的修复失效，出了问题也分不清是哪套的锅。
-- **MitM 必须开**：脚本靠解密番茄接口过滤广告，关掉 MitM 或证书未信任，脚本不生效，只剩 75 条域名拦截。
+- **MitM 必须开**：脚本靠解密番茄接口过滤广告，关掉 MitM 或证书未信任，脚本不生效，只剩 79 条域名拦截。
 - **只解密番茄接口**：MitM 名单只有 `*.fqnovel.com` 与 `reading.snssdk.com`，不要自行扩大到 `*.snssdk.com`、`*.zijieapi.com` 全域，会影响客服聊天等功能。
 - **激励视频**：57 条版起拦 ads3/ads5 广告接口族与 api.iegadp.qq.com，作者 2026-12-22 实测领听书时长不受影响。若看不了先停用本插件对照。
 - **阿里系可选档默认关**：Loon 插件里 tanx/alimama 等域名是注释状态，启用可能误伤抖音商城与商品图片，开屏天猫广告烦人时再考虑。
-- **75 条版待复测**：frontier-aweme 与 webcast5-open-lf 可能影响客服/直播短剧；gecko/polaris 为资源/配置下发，可能影响福利/活动页，复测时重点确认；douyincdn 拉流两条已撤下。若受影响再单独收窄。
+- **79 条版待复测**：75 条版活动页与领听书时长已实测正常；frontier-aweme 与 webcast5-open-lf 可能影响客服/直播短剧；tnc 配置/mssdk 安全 SDK 可能影响登录验证，复测时重点确认，坏了再撤；douyincdn 拉流两条已撤下。若受影响再单独收窄。
 - **不是完全去广告**：番茄更新后可能改接口格式，脚本会失效或过滤不全；更新后广告明显变多，先清缓存、刷新引用，仍无效需等待适配，可先切回规则版。
 - **排查顺序**：哪样功能不对，先停用脚本版、切回规则版对照确认，再看请求日志定位；不要两套同开排查。
 - **地址已变更**：2026-12-22 起脚本版文件统一在 `FanQieNovel/Script/` 文件夹，旧地址已失效，请用本说明里的新地址。
