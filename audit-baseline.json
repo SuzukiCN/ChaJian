@@ -246,34 +246,10 @@
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-aliec2.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-alisc1.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
     "file": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
     "kind": "shadowed",
     "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-aliec2.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-alisc1.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
   },
   {
     "file": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
@@ -282,34 +258,10 @@
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-aliec2.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-alisc1.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
     "file": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-aliec2.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,tnc0-alisc1.zijieapi.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,tnc,REJECT"
   },
   {
     "file": "OKX/OKXQuantumultX.snippet",

@@ -41,7 +41,7 @@ class TestFanqieScript(unittest.TestCase):
 const fs=require('fs');const src=fs.readFileSync(process.argv[2],'utf8');
 let out;global.$request={url:'https://api5-normal-lf.fqnovel.com/x'};
 global.$response={body:fs.readFileSync(process.argv[3],'utf8')};
-global.$prefs={valueForKey:()=>null,setValueForKey:()=>{}};
+global.$notification={post:()=>{throw new Error('notification must not be used')}};
 global.$done=o=>out=o;eval(src);
 console.log(out.body||global.$response.body);
 """
@@ -70,3 +70,13 @@ console.log(out.body||global.$response.body);
         out = self.run_script({'data': {'list': [
             {'is_ad': 1}, {'book_id': '1', 'is_ad': 1}, {'book_id': '2'}]}})
         self.assertEqual(len(out['data']['list']), 2)
+
+    def test_empty_list_guard(self):
+        out = self.run_script({'data': {'list': [
+            {'is_ad': 1}, {'is_ad': 1}, {'type': 'ad'}]}})
+        self.assertEqual(len(out['data']['list']), 3)
+
+    def test_short_drama_kept(self):
+        out = self.run_script({'data': {'list': [
+            {'is_ad': 1}, {'series_id': '9', 'is_ad': 1}]}})
+        self.assertEqual(out['data']['list'], [{'series_id': '9', 'is_ad': 1}])

@@ -4,14 +4,13 @@
 
 | | 规则版 `Rule/` | 脚本版 `Script/` |
 |---|---|---|
-| 做法 | 110 条域名拦截 + 14 条重写，硬拦截 | 82 条规则 + 脚本解密番茄接口、按广告标记剔除信息流广告 |
-| 效果 | 作者自测：听书正常、不影响抖音直播，仍有很少全屏广告 | 作者 2026-12-22 四边自测（57 条版）：Loon、Stash 干净（推荐 Loon），QuantumultX、Shadowrocket 仍偶尔跳全屏；商城/客服/短剧/听书正常，激励视频实测不受影响，非完全去广告；82 条版待复测（79 条版真生效、15:29 仍跳全屏，补 tnc0-alisc1/aweme.snssdk.com 2 条精确主机后再加 tnc0 关键词兜底，aweme 可能影响直播/短剧，QX 关键词抢不过后缀直连已实证；16:46 底部+全屏仍出、tnc0 精确命中关键词未单独命中，现为关键词优先级临时实验版：删 tnc0 两条精确只留关键词测一轮小火箭优先级、同批补 zlink.ugsdk.cn/isaas5-normal-lf.ecombdapi.com 两条精确，条数仍 82 条，测完恢复精确或按结果批量关键词兜底） |
+| 做法 | 110 条域名拦截 + 14 条重写，硬拦截 | 58 条实证规则 + 脚本过滤可达信息流广告 |
 | 说明 | 见 `Rule/README.md` | 见 `Script/README.md` |
 
 ## 两版区别（拦法不同）
 
 - **规则版（110 条）**：纯域名硬拦截。不管广告长什么样，只要请求去了广告域名就掐断。简单粗暴、不用解密内容，但拦得宽——直播入口、小游戏、埋点这些域名在其他字节系 App 里也会被一起拦，误伤面大。优势是不依赖番茄接口格式，稳。
-- **脚本版（82 条）**：域名只拦穿山甲 SDK、广告接口和素材主机这些实锤的，主力靠脚本解密番茄自己的接口，把返回数据里带广告标记的条目直接剔掉再喂给 App。信息流广告是这么没的，所以不用宽拦截，商城图片、客服、短剧这些之前被误伤的都保住了。代价是必须开 MitM 解密番茄接口，番茄改接口格式时脚本可能失效——失效后可按新接口更新脚本匹配与过滤字段，刷新引用即可，不用重装；若接口改为加密或二进制协议则脚本读不懂，只能切回规则版。
+- **脚本版（58 条）**：域名只拦穿山甲 SDK、广告接口和素材主机这些实锤的，规则拦截广告 SDK/素材/接口是主力；脚本只过滤可达信息流接口里带广告标记的条目，主接口证书校验/QUIC 会绕过脚本。代价是必须开 MitM 解密番茄接口，番茄改接口格式时脚本可能失效——失效后可按新接口更新脚本匹配与过滤字段，刷新引用即可，不用重装；若接口改为加密或二进制协议则脚本读不懂，只能切回规则版。
 
 打个比方：规则版是把广告公司的电话全拉黑，脚本版是接起电话听清是广告再挂、正常来电放行。
 
@@ -31,7 +30,6 @@
 ## 怎么选
 
 - 想要稳、不解密番茄核心接口：用**规则版**。
-- 想要去广告最干净、误伤面小：用**脚本版**（57 条版作者实测 Loon、Stash 干净，QuantumultX、Shadowrocket 仍偶尔跳全屏；82 条版待复测），装后重点测听书广告、短剧、商城图片与客服聊天、听书播放四样。
 
 ## 注意事项
 
@@ -43,6 +41,10 @@
 - 2026-12-22 起规则版在 `Rule/`、脚本版在 `Script/`，旧地址已失效；`stable` 稳定分支为 88 条规则回滚版（无脚本版），回滚把链接里的 `main` 换成 `stable`。
 
 作者：Suzuki（整理维护）。来源：规则版基于 zqzess 原版清理，借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock、fmz200 等公开规则；脚本版借鉴 taiji951906413/loon-resource 并按实测副作用修复（客服聊天、商城图片、短剧）。致谢见仓库根目录 README。
+
+## 2026-12-22 清理收尾
+
+2026-12-22 清理收尾：脚本版由 95 条清理为 58 条，只保留日志实证的穿山甲/巨量引擎广告 SDK、ad-sign/orange-sign/mgsdk-sign/luckycat/dailygn/sourcecdn/smtcdns/ctydoh 等广告素材、ads3/ads5/saveu5/api.iegadp 广告接口、底部横幅图源及 orange-sign/mgsdk-sign/luckycat/ad-sign/ads3/ads5 轮换关键词；删除未证实广告的功能/配置/埋点/监控批次（frontier/webcast/mon/applog/praisewindow/pitaya/gecko/polaris/abtest/bsync/ma/timon/mssdk/tnc/aweme/zlink/isaas5/vc-*.ndcpp、mon/mcs/apm/toblog/dig 及对应关键词）。is/ichannel/i.snssdk.com MitM 探针 19:33/19:58 实测无效已撤；Loon 日志只见 is PCDN，主接口证书握手失败/直连，说明主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流。Loon 临时 all/debug 已撤回纯 filter，脚本删除 log/all/off、ADKEY、通知、结构日志与存储去重。拦 fqnovel.com UDP 443（QUIC）19:42 实测章节加载异常，不要再加。实测口径：Loon 干净、Shadowrocket 偶尔漏全屏、QuantumultX 待复测、Stash 曾干净；非完全去广告。更新模块/插件/引用不等于刷新脚本：Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_ad_filter.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠脚本 URL 版本参更新并刷新引用；Stash script-provider interval=3600，也可更新覆写。
 
 ## 免责声明
 
