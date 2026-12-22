@@ -101,7 +101,8 @@ DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
 
 # 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
 # 脚本自托管于本仓库，带内容白名单与删空护栏。
-http-response ^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/ script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js, requires-body=true, max-size=0, timeout=30
+# Loon 3.5.1 (983) 起新脚本语法（作者 3.5.4 实测版本）；脚本本体与 QX/小火箭/Stash 共用同一份
+response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
 
 [MITM]
 
