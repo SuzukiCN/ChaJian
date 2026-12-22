@@ -1,4 +1,4 @@
-; 番茄去广告分流 103 条（2026-12-22）
+; 番茄去广告分流 134 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 2026-12-22 起已合成为单一版本，旧链接停用迁移新链接，不要与旧版同时开；重写与脚本在 FanQieNovelCX.qxrewrite
 ; 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
@@ -9,7 +9,7 @@ host-suffix, oceanengine.com, reject
 host-suffix, ads.zijieapi.com, reject
 ; 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
 host-suffix, pangle.io, reject
-; 2026-12-22 作者 QX 实测日志：听书自动翻页全屏广告素材走下面精确主机（ad-sign/searchpstatp/sourcecdn），补精确拦截；不拦 api.iegadp.qq.com，保留看视频领听书时间
+; 2026-12-22 作者 QX 实测日志：听书自动翻页全屏广告素材走下面精确主机（ad-sign/searchpstatp/sourcecdn），补精确拦截；api.iegadp.qq.com 现已 REJECT（见下 12:11 补拦），领听书时长实测正常
 host, p3-ad-sign.byteimg.com, reject
 host, p6-ad-sign.byteimg.com, reject
 host, p9-ad-sign.byteimg.com, reject
@@ -17,7 +17,7 @@ host, lf3-ad.searchpstatp.com, reject
 host, lf-dy-sourcecdn-tos.bytegecko.com, reject
 host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
 host, lf-normal-gr-sourcecdn.bytegecko.com, reject
-; 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；不拦 ads5 接口与 api.iegadp，保留激励视频
+; 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；ads5 接口与 api.iegadp 现已 REJECT（见下补拦），领听书时长实测正常
 host, p26-orange-sign.byteimg.com, reject
 host, p3-mgsdk-sign.byteimg.com, reject
 host, p6-mgsdk-sign.byteimg.com, reject

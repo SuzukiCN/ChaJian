@@ -34,7 +34,7 @@ DOMAIN-SUFFIX,pangle.io,REJECT
 
 # ---------- 档位 E：听书全屏广告素材精确主机（2026-12-22 QX 日志实测） ----------
 # 自动翻页跳全屏广告前，ad-sign/searchpstatp/sourcecdn 素材走 DIRECT 下载；
-# 只拦精确主机，不拦 byteimg/bytegecko 整后缀，不拦 api.iegadp.qq.com 以保留激励视频。
+# 只拦精确主机，不拦 byteimg/bytegecko 整后缀，api.iegadp.qq.com 现已 REJECT，领听书时长实测正常。
 DOMAIN,p3-ad-sign.byteimg.com,REJECT
 DOMAIN,p6-ad-sign.byteimg.com,REJECT
 DOMAIN,p9-ad-sign.byteimg.com,REJECT
@@ -42,7 +42,7 @@ DOMAIN,lf3-ad.searchpstatp.com,REJECT
 DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
-# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；不拦 ads5 接口与 api.iegadp，保留激励视频
+# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；ads5 接口与 api.iegadp 现已 REJECT（见下补拦），领听书时长实测正常
 DOMAIN,p26-orange-sign.byteimg.com,REJECT
 DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
@@ -207,7 +207,7 @@ DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
 # 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
 # 脚本自托管于本仓库，带内容白名单与删空护栏。
 # Loon 3.5.1 (983) 起新脚本语法（作者 3.5.4 实测版本）；脚本本体与 QX/小火箭/Stash 共用同一份
-# 2026-12-22 Loon 临时 all/debug 抓结构已撤回，恢复纯 filter；脚本已精简为只过滤可达信息流。更新插件不等于刷新脚本，脚本 URL 版本参已更新
+# 2026-12-22 Loon 临时 all/debug 抓结构已撤回；现单脚本为信息流过滤 + 广告接口空列表（激励放行）。更新插件不等于刷新脚本，脚本 URL 版本参已更新
 response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
 # 广告接口空列表：http-request 阶段返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
 request if ${url} ~= /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/ then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g") with tag="番茄广告空列表", timeout=10

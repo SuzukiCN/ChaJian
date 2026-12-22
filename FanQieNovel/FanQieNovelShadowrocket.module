@@ -15,7 +15,7 @@ DOMAIN-SUFFIX,oceanengine.com,REJECT
 DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
 # 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
 DOMAIN-SUFFIX,pangle.io,REJECT
-# 2026-12-22 QX 日志实测的听书全屏广告素材精确主机；不拦 api.iegadp.qq.com，保留激励视频
+# 2026-12-22 QX 日志实测的听书全屏广告素材精确主机；api.iegadp.qq.com 现已 REJECT，领听书时长实测正常
 DOMAIN,p3-ad-sign.byteimg.com,REJECT
 DOMAIN,p6-ad-sign.byteimg.com,REJECT
 DOMAIN,p9-ad-sign.byteimg.com,REJECT
@@ -23,7 +23,7 @@ DOMAIN,lf3-ad.searchpstatp.com,REJECT
 DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
-# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；不拦 ads5 接口与 api.iegadp，保留激励视频
+# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；ads5 接口与 api.iegadp 现已 REJECT（见下补拦），领听书时长实测正常
 DOMAIN,p26-orange-sign.byteimg.com,REJECT
 DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
