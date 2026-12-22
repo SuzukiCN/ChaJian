@@ -82,6 +82,12 @@ DOMAIN,webcast5-open-lf.douyin.com,REJECT
 DOMAIN,mon.toutiaocloud.com,REJECT
 DOMAIN,applog.zijieapi.com,REJECT
 DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT
+# 2026-12-22 14:37:47–14:39:15 Shadowrocket 日志：65 条版 frontier/webcast5/mon/applog/praisewindow 已全部命中 REJECT、ndcpp 无请求，14:39 全屏仍跳；webcast3-open-lf 于 14:38:43、14:39:14 直连，mon.toutiaocloud.net/pitaya 于 14:38:10 直连，pull-tsl-e3/pull-x3-h5.douyincdn.com:9681 于 14:37:49 直连，补 5 条精确主机至 70 条（douyincdn 为直播拉流通道，作者拍板一起加，可能影响直播/短剧、主机名可能轮换；精确主机绕开基础配置 DOMAIN-SUFFIX,douyincdn.com,DIRECT 后缀抢先），待复测
+DOMAIN,webcast3-open-lf.douyin.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,pitaya.bytedance.com,REJECT
+DOMAIN,pull-tsl-e3.douyincdn.com,REJECT
+DOMAIN,pull-x3-h5.douyincdn.com,REJECT
 
 [Script]
 番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js
