@@ -10,7 +10,9 @@
  *      （单对象置空/广告开关 2026-12-22 实测导致章节异常，已停用）
  *
  * 模式由 $argument 决定，缺省 = "filter"（过滤 + 新结构日志去重）
- *   all = 过滤 + 全量结构日志同时开；log = 只打结构日志不改内容；off = 完全放行
+ *   all = 过滤 + 全量结构日志同时开，检出 ADKEY 广告嫌疑字段另弹系统通知
+ *         （小火箭 console 不进 VPN 日志，靠通知送出路径，同路径去重）；
+ *   log = 只打结构日志不改内容；off = 完全放行。filter/log/off 不弹通知
  * 作者：Suzuki（借鉴 taiji951906413，见仓库 README 致谢）
  */
 
@@ -18,6 +20,8 @@ const DEFAULT_MODE = "filter";
 const MAX_LOG_LINES = 30;
 const MAX_SIGS = 40;
 const STORE_KEY = "fanqie_ad_schema_sigs_chajian_v1";
+const NOTIFY_STORE_KEY = "fanqie_adkey_notified_chajian_v1";
+const MAX_NOTIFIED = 40;
 
 const AD_FLAG_KEYS = [
   "is_ad", "isAd", "is_advert", "isAdvert", "is_advertisement", "isAdvertisement",
@@ -139,6 +143,7 @@ function describeValue(v) {
 function collectSchema(root, url) {
   const lines = [];
   const sigs = [];
+  const adkeys = [];
   let found = 0;
 
   lines.push("URL " + url);
@@ -186,6 +191,7 @@ function collectSchema(root, url) {
         if (AD_KEY_RE.test(k) && found < MAX_LOG_LINES) {
           lines.push("ADKEY " + path + "." + k + " " + describeValue(node[k]));
           sigs.push(path + "." + k);
+          adkeys.push(path + "." + k + " " + describeValue(node[k]));
           found++;
         }
         visit(node[k], path + "." + k, depth + 1);
@@ -195,7 +201,36 @@ function collectSchema(root, url) {
   }
 
   visit(root, "$", 0);
-  return { text: lines.join("\n"), sig: hash32(sigs.join(";")) };
+  return { text: lines.join("\n"), sig: hash32(sigs.join(";")), adkeys: adkeys };
+}
+
+// all 模式专用：Shadowrocket 的 console.log 不进 VPN 日志，改用系统通知把
+// ADKEY 路径送出来。同一路径签名只弹一次（storage 去重，上限 40），防刷屏。
+function notifyAdkeys(adkeys, url) {
+  try {
+    if (!adkeys || adkeys.length === 0) return;
+    if (typeof $notification === "undefined" || !$notification ||
+        typeof $notification.post !== "function") return;
+    let seen = [];
+    try {
+      const raw = storeRead(NOTIFY_STORE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) seen = arr;
+    } catch (e) { seen = []; }
+    const fresh = [];
+    for (let i = 0; i < adkeys.length; i++) {
+      const sig = hash32(adkeys[i].split(" ")[0]);
+      if (seen.indexOf(sig) < 0 && fresh.indexOf(adkeys[i]) < 0) {
+        fresh.push(adkeys[i]);
+        seen.push(sig);
+      }
+    }
+    if (fresh.length === 0) return;
+    try { storeWrite(JSON.stringify(seen.slice(-MAX_NOTIFIED)), NOTIFY_STORE_KEY); } catch (e) {}
+    const body = fresh.slice(0, 10).join("\n") +
+      (fresh.length > 10 ? "\n…共 " + fresh.length + " 条" : "");
+    $notification.post("fanqie ADKEY", url, body);
+  } catch (e) { /* 无通知环境时静默 */ }
 }
 
 let removed = 0;
@@ -268,8 +303,9 @@ function safeFilter(root) {
   }
 
   if (mode === "all") {
-    // 全开：全量结构日志照打（不去重），下面过滤照常执行
+    // 全开：全量结构日志照打（不去重）+ ADKEY 弹通知，下面过滤照常执行
     console.log("\n[fanqie:log]\n" + schema.text);
+    notifyAdkeys(schema.adkeys, url);
   } else if (isNew) {
     sigs.push(schema.sig);
     saveSigs(sigs);
