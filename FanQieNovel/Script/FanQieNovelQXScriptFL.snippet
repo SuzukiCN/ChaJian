@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 79 条（2026-12-22）
+; 番茄去广告（脚本版）分流 81 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -93,3 +93,6 @@ host, gecko.zijieapi.com, reject
 host, tnc0-aliec2.zijieapi.com, reject
 host, mssdk3-normal-lf.zijieapi.com, reject
 host, timon.zijieapi.com, reject
+; 2026-12-22 15:26:34–15:29:53 Shadowrocket 日志（2282 条）：79 条版真生效（gecko 命中 REJECT 6 条、tnc0-aliec2 12 条、mssdk3-normal-lf 40 条、timon 48 条），15:29 全屏仍跳；新直连 tnc0-alisc1.zijieapi.com（tnc 轮换主机）、aweme.snssdk.com（15:29:41 广告前）补 2 条精确主机至 81 条（aweme 为抖音系核心域名，可能影响直播/短剧，坏了再撤），待复测，未解决
+host, tnc0-alisc1.zijieapi.com, reject
+host, aweme.snssdk.com, reject
