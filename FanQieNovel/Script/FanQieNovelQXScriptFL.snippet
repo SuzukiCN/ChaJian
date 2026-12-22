@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 58 条（2026-12-22）
+; 番茄去广告（脚本版）分流 67 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 ; 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
@@ -7,7 +7,6 @@ host-suffix, pangolin-sdk-toutiao-b.com, reject
 host-suffix, pglstatp-toutiao.com, reject
 host-suffix, oceanengine.com, reject
 host-suffix, ads.zijieapi.com, reject
-host-suffix, ad.zijieapi.com, reject
 ; 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
 host-suffix, pangle.io, reject
 ; 2026-12-22 作者 QX 实测日志：听书自动翻页全屏广告素材走下面精确主机（ad-sign/searchpstatp/sourcecdn），补精确拦截；不拦 api.iegadp.qq.com，保留看视频领听书时间
@@ -70,3 +69,14 @@ host-keyword, luckycat, reject
 host-keyword, ad-sign, reject
 host-keyword, ads3, reject
 host-keyword, ads5, reject
+; 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，empty_ad.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、埋点监控、tnc/frontier/webcast 已清理批次、minigame/webcast-sign/章间 CDN 第二批（待实测）。非完全去广告。
+host-keyword, -reading-ad.qznovelvod.com, reject
+host, lf-ad-ies.bytecdn.cn, reject
+host, sf3-ttcdn-tos.pstatp.com, reject
+host-suffix, ad.toutiao.com, reject
+host-suffix, pangolin.snssdk.com, reject
+host, lf-fe2.fqnovelstatic.com, reject
+host, lf-fe-lq.fqnovelstatic.com, reject
+host, activity-ag.awemeughun.com, reject
+host, zlink.ugsdk.cn, reject
+host-suffix, byteorge.com, reject

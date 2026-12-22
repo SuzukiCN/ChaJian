@@ -1,4 +1,4 @@
-import pathlib, sys, unittest
+import json, pathlib, sys, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import audit_rules, sync_guard
 
@@ -80,3 +80,56 @@ console.log(out.body||global.$response.body);
         out = self.run_script({'data': {'list': [
             {'is_ad': 1}, {'series_id': '9', 'is_ad': 1}]}})
         self.assertEqual(out['data']['list'], [{'series_id': '9', 'is_ad': 1}])
+
+
+class TestEmptyAdScript(unittest.TestCase):
+    """empty_ad.js：广告路径返回空 JSON，激励放行，普通路径不碰。"""
+
+    def run_empty(self, url, qx=False):
+        import json, subprocess
+        js = (pathlib.Path(__file__).resolve().parent.parent /
+              "FanQieNovel/Script/empty_ad.js").read_text(encoding="utf-8")
+        harness = (
+            "global.$request={url:%s};"
+            "global.$notification={post:()=>{throw new Error('no notify')}};"
+            % json.dumps(url)
+        )
+        if qx:
+            harness += "global.$task={};"
+        harness += "global.$done=(o)=>{console.log(JSON.stringify(o))};"
+        r = subprocess.run(
+            ["node", "-e", harness + js],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    def test_ad_paths_return_empty_json(self):
+        for url in (
+            "https://ad.zijieapi.com/api/ad/v1/banner?x=1",
+            "https://ad.zijieapi.com/api/ad/v1/recall_ads",
+            "https://ad.zijieapi.com/api/ad/splash/",
+            "https://ad.zijieapi.com/api/ad/union/sdk/get_ads",
+            "https://ib.snssdk.com/api/ad/v1/banner",
+        ):
+            out = self.run_empty(url)
+            self.assertEqual(out["response"]["status"], 200, url)
+            body = json.loads(out["response"]["body"])
+            self.assertEqual(body["data"]["ad_data"], [], url)
+
+    def test_qx_format(self):
+        out = self.run_empty("https://ad.zijieapi.com/api/ad/v1/patch", qx=True)
+        self.assertEqual(out["status"], "HTTP/1.1 200 OK")
+        self.assertEqual(json.loads(out["body"])["data"]["ad_data"], [])
+
+    def test_incentive_passes(self):
+        for url in (
+            "https://ad.zijieapi.com/api/ad/v1/inspire?x=1",
+            "https://ad.zijieapi.com/api/incentive/task",
+        ):
+            self.assertEqual(self.run_empty(url), {}, url)
+
+    def test_normal_path_untouched(self):
+        self.assertEqual(
+            self.run_empty("https://api5-normal-lf.fqnovel.com/reading/bookapi/read/"), {}
+        )

@@ -23,7 +23,7 @@ def rewrites(path):
     out = []
     for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
         s = line.strip().strip("'- ")
-        if s.startswith("^http"):
+        if s.startswith("^http") and re.search(r"(?:url\s+reject|_ reject|- reject)$", s):
             out.append(re.split(r"\s+(?:url\s+reject|_ reject|- reject)", s)[0])
     return out
 
@@ -85,6 +85,27 @@ for k, v in rw.items():
     if set(v) != set(rw["QX"]):
         errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
 
+# 脚本版重写四边一致（ad 其余路径 reject 兜底 + pstatp 路径重写）+ 双脚本引用
+RW_SCRIPT = {
+    "QX": "FanQieNovel/Script/FanQieNovelQXScriptCX.qxrewrite",
+    "Loon": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
+    "Shadowrocket": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
+    "Stash": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
+}
+rw_script = {k: rewrites(v) for k, v in RW_SCRIPT.items()}
+for k, v in rw_script.items():
+    dups = [x for x, c in Counter(v).items() if c > 1]
+    if dups:
+        errors.append(f"脚本版重写 {k} 有重复: {dups}")
+    if v != rw_script["QX"]:
+        errors.append(f"脚本版重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw_script['QX']))} 少 {sorted(set(rw_script['QX'])-set(v))}")
+    text = (ROOT / RW_SCRIPT[k]).read_text(encoding="utf-8")
+    for js in ("fanqie_ad_filter.js", "empty_ad.js"):
+        if js not in text:
+            errors.append(f"脚本版 {k} 未引用 {js}")
+if not (ROOT / "FanQieNovel/Script/empty_ad.js").exists():
+    errors.append("empty_ad.js 不存在")
+
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
 if not m or (int(m.group(1)), int(m.group(2))) != (len(fan), len(rw["QX"])):
@@ -119,4 +140,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"校验通过: 番茄规则版 {len(fan)} 条 + {len(rw['QX'])} 条重写, 脚本版 {len(script)} 条, OKX {len(okx)} 条, 四边一致无重复")
+print(f"校验通过: 番茄规则版 {len(fan)} 条 + {len(rw['QX'])} 条重写, 脚本版 {len(script)} 条 + {len(rw_script["QX"])} 条重写, OKX {len(okx)} 条, 四边一致无重复")

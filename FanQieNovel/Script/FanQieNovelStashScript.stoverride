@@ -12,7 +12,6 @@ rules:
   - 'DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT'
   - 'DOMAIN-SUFFIX,oceanengine.com,REJECT'
   - 'DOMAIN-SUFFIX,ads.zijieapi.com,REJECT'
-  - 'DOMAIN-SUFFIX,ad.zijieapi.com,REJECT'
   # 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
   - 'DOMAIN-SUFFIX,pangle.io,REJECT'
   # 2026-12-22 QX 日志实测的听书全屏广告素材精确主机；不拦 api.iegadp.qq.com，保留激励视频
@@ -75,22 +74,61 @@ rules:
   - 'DOMAIN-KEYWORD,ad-sign,REJECT'
   - 'DOMAIN-KEYWORD,ads3,REJECT'
   - 'DOMAIN-KEYWORD,ads5,REJECT'
+  # 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，empty_ad.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、埋点监控、tnc/frontier/webcast 已清理批次、minigame/webcast-sign/章间 CDN 第二批（待实测）。非完全去广告。
+  - 'DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT'
+  - 'DOMAIN,lf-ad-ies.bytecdn.cn,REJECT'
+  - 'DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT'
+  - 'DOMAIN-SUFFIX,ad.toutiao.com,REJECT'
+  - 'DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT'
+  - 'DOMAIN,lf-fe2.fqnovelstatic.com,REJECT'
+  - 'DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT'
+  - 'DOMAIN,activity-ag.awemeughun.com,REJECT'
+  - 'DOMAIN,zlink.ugsdk.cn,REJECT'
+  - 'DOMAIN-SUFFIX,byteorge.com,REJECT'
 
 script-providers:
   fanqie-ad-filter:
-    url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222e
+    url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222f
+    interval: 3600
+  fanqie-empty-ad:
+    url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/empty_ad.js?v=20261222f
     interval: 3600
 
 http:
   force-http-engine:
     - '*.fqnovel.com:443'
     - 'reading.snssdk.com:443'
-  # 2026-12-22 is/ichannel/i 探针实测无效已撤（19:33/19:58 仍出全屏，Loon 日志只见 is PCDN、主接口证书握手失败/直连绕过脚本）；只解密番茄接口，不整后缀扩 *.snssdk.com
+    - 'ad.zijieapi.com:443'
+    - 'ib.snssdk.com:443'
+    - '*.pstatp.com:443'
+    - '*.pglstatp-toutiao.com:443'
+    - 'gurd.snssdk.com:443'
+  # 只解密番茄接口与窄加的广告接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、*.pglstatp-toutiao.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 探针实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_ad_filter.js 与 empty_ad.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
   mitm:
     - '*.fqnovel.com'
     - 'reading.snssdk.com'
+    - 'ad.zijieapi.com'
+    - 'ib.snssdk.com'
+    - '*.pstatp.com'
+    - '*.pglstatp-toutiao.com'
+    - 'gurd.snssdk.com'
   script:
     - match: '^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/'
       name: fanqie-ad-filter
       type: response
       require-body: true
+    # 广告接口空列表：type request 返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
+    - match: '^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)'
+      name: fanqie-empty-ad
+      type: request
+      require-body: false
+  # 广告接口其余路径 reject 兜底（空列表路径与激励路径除外）+ pstatp 广告素材路径重写
+  rewrite:
+    - '^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) - reject'
+    - '^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ - reject'
+    - '^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/web\.business\.image\/.+ - reject'
+    - '^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer - reject'
+    - '^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from=ad - reject'
+    - '^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ - reject'
+    - '^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:ad-app-package|ad)\/.+ - reject'
+    - '^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package - reject'
