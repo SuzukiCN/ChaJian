@@ -12,7 +12,7 @@
 #   商城/商品图片受影响 → 阿里系 Tanx/阿里妈妈域名改可选档，默认不启用
 #   看不了短剧 → 脚本加内容白名单，带书籍/剧集/章节标识的条目不删
 #   听书/图片 → 不拦 fqnovelvod、ttplayer 及封面/商品图 CDN，仅精确拦 ad-sign 广告素材主机，脚本只改接口 JSON
-# 与 105 条规则版二选一，不要同时开两个番茄插件。
+# 与 110 条规则版二选一，不要同时开两个番茄插件。
 # ============================================================
 
 [Rule]
@@ -95,6 +95,12 @@ DOMAIN-SUFFIX,smtcdns.com,REJECT
 DOMAIN-SUFFIX,smtcdns.net,REJECT
 # 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯广告接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
 DOMAIN,api.iegadp.qq.com,REJECT
+# 2026-12-22 作者拍板：听书页底部横幅图源一起拦（可能留白）
+DOMAIN,p3.douyinpic.com,REJECT
+DOMAIN,p11.douyinpic.com,REJECT
+DOMAIN,p3-aio.ecombdimg.com,REJECT
+DOMAIN,p26-item.ecombdimg.com,REJECT
+DOMAIN,p3-developer.bytemaimg.com,REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT

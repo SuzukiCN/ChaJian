@@ -1,5 +1,5 @@
 #!name=番茄去广告
-#!desc=105 条规则 + 14 条重写，听书正常。需开 HTTPS 解密。仍有很少全屏广告，非完全去广告。
+#!desc=110 条规则 + 14 条重写，听书正常。需开 HTTPS 解密。仍有很少全屏广告，非完全去广告。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -131,6 +131,12 @@ DOMAIN,lf3-static.bytednsdoc.com,REJECT
 # 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
 DOMAIN-SUFFIX,smtcdns.com,REJECT
 DOMAIN-SUFFIX,smtcdns.net,REJECT
+# 2026-12-22 作者拍板：听书页底部横幅图源一起拦（可能留白）
+DOMAIN,p3.douyinpic.com,REJECT
+DOMAIN,p11.douyinpic.com,REJECT
+DOMAIN,p3-aio.ecombdimg.com,REJECT
+DOMAIN,p26-item.ecombdimg.com,REJECT
+DOMAIN,p3-developer.bytemaimg.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject
