@@ -43,8 +43,6 @@ ChaJian/
 ```
 
 > **稳定版**：`stable` 分支是旧结构 88 条回滚点（只有旧规则版 88 条 + 14 条重写，其 README 里提到的脚本版目录在该分支并不存在，说明已过期，以此为准），日常用 `main`；每次推送 CI 只跑 `scripts/validate_rules.py`，由它串联审计、范围扫描与单测（`sync_guard.py` 不在 CI 内）。
->
-> Mesl 客户端的自定义规则备份存放在私密仓库 `SuzukiCN/BeiFen` 的 `Mesl/` 目录，本仓库不再放备份分支。
 
 ---
 
