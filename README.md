@@ -25,7 +25,7 @@ QuantumultX 的分流与重写分别加到对应引用资源页，不要混加�
 
 ## OKX直连
 
-让 OKX 主站、API、WebSocket 走直连，共 45 条，导入即生效。不含 `cloudflare.com` 整后缀，避免验证转圈。
+让 OKX 主站、API、WebSocket 走直连，OKX直连为 45 条，导入即生效。不含 `cloudflare.com` 整后缀，避免验证转圈。
 
 | 客户端 | 导入链接 |
 |---|---|
