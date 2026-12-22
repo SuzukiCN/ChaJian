@@ -1,5 +1,5 @@
 #!name=番茄去广告
-#!desc=101 条规则 + 14 条重写，听书正常。需开 HTTPS 解密。仍有很少全屏广告，非完全去广告。
+#!desc=103 条规则 + 14 条重写，听书正常。需开 HTTPS 解密。仍有很少全屏广告，非完全去广告。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -125,6 +125,9 @@ DOMAIN,p6-orange-sign.byteimg.com,REJECT
 DOMAIN,p9-orange-sign.byteimg.com,REJECT
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT
 DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
+# 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
+DOMAIN,lf3-static.bytednsdoc.com,REJECT
 
 [URL Rewrite]
 ^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject

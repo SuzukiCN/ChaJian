@@ -12,7 +12,7 @@
 #   商城/商品图片受影响 → 阿里系 Tanx/阿里妈妈域名改可选档，默认不启用
 #   看不了短剧 → 脚本加内容白名单，带书籍/剧集/章节标识的条目不删
 #   听书/图片 → 不拦 fqnovelvod、ttplayer 及封面/商品图 CDN，仅精确拦 ad-sign 广告素材主机，脚本只改接口 JSON
-# 与 101 条规则版二选一，不要同时开两个番茄插件。
+# 与 103 条规则版二选一，不要同时开两个番茄插件。
 # ============================================================
 
 [Rule]
@@ -87,6 +87,9 @@ DOMAIN,p6-orange-sign.byteimg.com,REJECT
 DOMAIN,p9-orange-sign.byteimg.com,REJECT
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT
 DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
+# 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
+DOMAIN,lf3-static.bytednsdoc.com,REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT

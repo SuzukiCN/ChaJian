@@ -1,4 +1,4 @@
-; 番茄去广告 101 条规则（2026-12-22）
+; 番茄去广告 103 条规则（2026-12-22）
 ; 作者：Suzuki；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则
 ; 已移除 bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com 与 ixigua 媒体域名拦截规则，其余与原版 zqzess 一致
 ; 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-22）
@@ -122,3 +122,6 @@ host, p6-orange-sign.byteimg.com, reject
 host, p9-orange-sign.byteimg.com, reject
 host, lf-cdn-tos.bytescm.com, reject
 host, sf3-cdn-tos.toutiaostatic.com, reject
+; 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+host, saveu5-normal-lf.zijieapi.com, reject
+host, lf3-static.bytednsdoc.com, reject
