@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 51 条（2026-12-22）
+; 番茄去广告（脚本版）分流 52 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 105 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -51,6 +51,8 @@ host, lf3-static.bytednsdoc.com, reject
 ; 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
 host-suffix, smtcdns.com, reject
 host-suffix, smtcdns.net, reject
+; 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯广告接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
+host, api.iegadp.qq.com, reject
 host, ads3-normal.zijieapi.com, reject
 host, ads3-normal-lf.zijieapi.com, reject
 host, ads3-normal-hl.zijieapi.com, reject
