@@ -4,7 +4,7 @@
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
 # 借鉴 taiji951906413/loon-resource 的番茄系去广告，按作者实测副作用修复后自托管。
-# 与 92 条规则版二选一，不要同时开两个番茄插件。
+# 与 94 条规则版二选一，不要同时开两个番茄插件。
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -39,6 +39,17 @@ DOMAIN,lf6-mgsdk-sign.dailygn.com,REJECT
 DOMAIN,lf9-mgsdk-sign.dailygn.com,REJECT
 DOMAIN,lf26-stark-cdn.bdgp.cc,REJECT
 DOMAIN,lf-fe.fqnovelstatic.com,REJECT
+# 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀拦 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
+DOMAIN-SUFFIX,dailygn.com,REJECT
+DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
 
 [Script]
 番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js

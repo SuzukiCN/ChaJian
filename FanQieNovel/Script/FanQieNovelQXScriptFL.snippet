@@ -1,6 +1,6 @@
-; 番茄去广告（脚本版）分流 30 条（2026-12-22）
+; 番茄去广告（脚本版）分流 40 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
-; 与 92 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
+; 与 94 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
 host-suffix, pangolin-sdk-toutiao-b.com, reject
 host-suffix, pglstatp-toutiao.com, reject
@@ -33,3 +33,14 @@ host, lf6-mgsdk-sign.dailygn.com, reject
 host, lf9-mgsdk-sign.dailygn.com, reject
 host, lf26-stark-cdn.bdgp.cc, reject
 host, lf-fe.fqnovelstatic.com, reject
+; 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀拦 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
+host-suffix, dailygn.com, reject
+host, lf26-mgsdk-sign.dailygn.com, reject
+host, ads3-normal.zijieapi.com, reject
+host, ads3-normal-lf.zijieapi.com, reject
+host, ads3-normal-hl.zijieapi.com, reject
+host, ads3-normal-lq.zijieapi.com, reject
+host, ads5-normal.zijieapi.com, reject
+host, ads5-normal-lf.zijieapi.com, reject
+host, ads5-normal-hl.zijieapi.com, reject
+host, ads5-normal-lq.zijieapi.com, reject
