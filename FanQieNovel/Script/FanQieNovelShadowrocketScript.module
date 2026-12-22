@@ -76,7 +76,7 @@ DOMAIN-KEYWORD,ad-sign,REJECT
 DOMAIN-KEYWORD,ads3,REJECT
 DOMAIN-KEYWORD,ads5,REJECT
 
-# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，empty_ad.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、埋点监控、tnc/frontier/webcast 已清理批次、minigame/webcast-sign/章间 CDN 第二批（待实测）。非完全去广告。
+# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，empty_ad.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、minigame/webcast-sign/章间 CDN 第二批（待实测）。非完全去广告。
 DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -87,6 +87,43 @@ DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
 DOMAIN,activity-ag.awemeughun.com,REJECT
 DOMAIN,zlink.ugsdk.cn,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
+# 2026-12-22 恢复批次（作者拍板）：67条版小火箭20:58-21:01一章内多次全屏+底部，日志empty_ad接口与reading-ad零请求、清理掉的gecko/tnc/abtest/bsync/pitaya/webcast/applog等全DIRECT，判断该批合起来有效，恢复埋点监控/功能配置批次与tnc/gecko/mssdk/polaris/abtest/bsync关键词（zlink已在借鉴批次不重复）；保留reading-ad/empty_ad空列表/第一批域名/pstatp重写，空列表本轮未触发待实测；不恢复is/ichannel/i探针与任何QUIC拦截。非完全去广告，待复测。
+DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
+DOMAIN-SUFFIX,apm.snssdk.com,REJECT
+DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
+DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+DOMAIN,vc-brain.ndcpp.com,REJECT
+DOMAIN,vc-brain-v6.ndcpp.com,REJECT
+DOMAIN,vc-mirror-v6.ndcpp.com,REJECT
+DOMAIN,frontier-aweme.snssdk.com,REJECT
+DOMAIN,webcast5-open-lf.douyin.com,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT
+DOMAIN,webcast3-open-lf.douyin.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,pitaya.bytedance.com,REJECT
+DOMAIN,gecko5-jj.zijieapi.com,REJECT
+DOMAIN,gecko5-lf.zijieapi.com,REJECT
+DOMAIN,polaris5-normal-lf.zijieapi.com,REJECT
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
+DOMAIN,webcast.amemv.com,REJECT
+DOMAIN,ma.zijieapi.com,REJECT
+DOMAIN,bsync3-normal-lf.zijieapi.com,REJECT
+DOMAIN,gecko.zijieapi.com,REJECT
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT
+DOMAIN,timon.zijieapi.com,REJECT
+DOMAIN,aweme.snssdk.com,REJECT
+DOMAIN,isaas5-normal-lf.ecombdapi.com,REJECT
+DOMAIN,tnc0-aliec2.zijieapi.com,REJECT
+DOMAIN,tnc0-alisc1.zijieapi.com,REJECT
+DOMAIN-KEYWORD,tnc,REJECT
+DOMAIN-KEYWORD,gecko,REJECT
+DOMAIN-KEYWORD,mssdk,REJECT
+DOMAIN-KEYWORD,polaris,REJECT
+DOMAIN-KEYWORD,abtest,REJECT
+DOMAIN-KEYWORD,bsync,REJECT
 
 [URL Rewrite]
 # 广告接口其余路径 reject 兜底（空列表路径与激励路径除外，与 empty_ad.js 路径不重叠）+ pstatp 广告素材路径重写
