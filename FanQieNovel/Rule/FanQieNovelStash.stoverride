@@ -1,5 +1,5 @@
 name: '番茄去广告'
-desc: '96 条规则 + 14 条重写，听书正常。需开 MitM。仍有很少全屏广告，非完全去广告。'
+desc: '101 条规则 + 14 条重写，听书正常。需开 MitM。仍有很少全屏广告，非完全去广告。'
 author: 'Suzuki'
 homepage: 'https://github.com/SuzukiCN/ChaJian'
 category: '去广告'
@@ -121,6 +121,12 @@ rules:
   # 2026-12-22 10:52 日志：dailygn/ads 接口已拦，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
   - 'DOMAIN,lf-sourcecdn-tos.bytegecko.com,REJECT'
   - 'DOMAIN-SUFFIX,ctydoh.cn,REJECT'
+  # 2026-12-22 11:37 日志：orange-sign 换 p3 前缀下载 246KB，补 p3/p6/p9 前缀 + bytescm/toutiaostatic 两个 tos 落地页主机（作者拍板）
+  - 'DOMAIN,p3-orange-sign.byteimg.com,REJECT'
+  - 'DOMAIN,p6-orange-sign.byteimg.com,REJECT'
+  - 'DOMAIN,p9-orange-sign.byteimg.com,REJECT'
+  - 'DOMAIN,lf-cdn-tos.bytescm.com,REJECT'
+  - 'DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT'
 
 http:
   mitm:

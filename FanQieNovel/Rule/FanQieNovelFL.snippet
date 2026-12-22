@@ -1,4 +1,4 @@
-; 番茄去广告 96 条规则（2026-12-22）
+; 番茄去广告 101 条规则（2026-12-22）
 ; 作者：Suzuki；来源：zqzess 原版清理 + 借鉴许舟 v1.27.2、your98k Rule-Hub、abclq home-dns-adblock 等公开规则
 ; 已移除 bytedance.com、zijieapi.com 整后缀、i/is.snssdk.com 与 ixigua 媒体域名拦截规则，其余与原版 zqzess 一致
 ; 非完全去广告：阅读内嵌广告可能偶尔跳出；番茄小说更新后也可能导致去广告失效，需等待规则适配（2026-12-22）
@@ -116,3 +116,9 @@ host, lf26-mgsdk-sign.dailygn.com, reject
 ; 2026-12-22 10:52 日志：dailygn/ads 接口已拦，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
 host, lf-sourcecdn-tos.bytegecko.com, reject
 host-suffix, ctydoh.cn, reject
+; 2026-12-22 11:37 日志：orange-sign 换 p3 前缀下载 246KB，补 p3/p6/p9 前缀 + bytescm/toutiaostatic 两个 tos 落地页主机（作者拍板）
+host, p3-orange-sign.byteimg.com, reject
+host, p6-orange-sign.byteimg.com, reject
+host, p9-orange-sign.byteimg.com, reject
+host, lf-cdn-tos.bytescm.com, reject
+host, sf3-cdn-tos.toutiaostatic.com, reject
