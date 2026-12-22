@@ -26,8 +26,6 @@ class TestSyncGuard(unittest.TestCase):
     def test_floor_blocked(self):
         self.assertIsNotNone(sync_guard.check(87, 50, floor=60))
 
-if __name__ == "__main__":
-    unittest.main()
 
 class TestFanqieScript(unittest.TestCase):
     """fanqie_adblock.js 过滤分支回归测试（node 模拟 QX 环境）。
@@ -133,3 +131,6 @@ class TestEmptyAdScript(unittest.TestCase):
         self.assertEqual(
             self.run_empty("https://api5-normal-lf.fqnovel.com/reading/bookapi/read/"), {}
         )
+
+if __name__ == "__main__":
+    unittest.main()

@@ -78,6 +78,10 @@ def main():
     for f in findings:
         tag = "基线内" if f not in new else "新发现"
         print(f"[{tag}] {f['kind']} {f['file']}: {f['rule']} 被 {f['covered_by']} 覆盖")
+    stale = baseline - {(f["file"], f["rule"], f["covered_by"]) for f in findings}
+    if stale:
+        print(f"审计失败: {len(stale)} 条基线已过期（规则已删请更新 audit-baseline.json）: {sorted(stale)[:5]}")
+        return 1
     if new:
         print(f"审计失败: {len(new)} 条基线外覆盖（确认有意保留请更新 audit-baseline.json）")
         return 1

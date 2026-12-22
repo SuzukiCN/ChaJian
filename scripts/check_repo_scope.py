@@ -4,8 +4,6 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TEXT_SUFFIXES = {".md", ".py", ".js", ".json", ".yml", ".yaml", ".txt",
-                 ".plugin", ".module", ".snippet", ".qxrewrite", ".stoverride", ".lsr"}
 SKIP_DIRS = {".git", "__pycache__"}
 PATTERNS = {
     "GitHub 令牌": re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
@@ -14,6 +12,7 @@ PATTERNS = {
     "私网 IP": re.compile(r"\b(?:10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+)\b"),
     "邮箱地址": re.compile(r"[A-Za-z0-9._%+-]+@(?!example\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
     "疑似密码赋值": re.compile(r"(?i)(?:password|passwd|secret|api[_-]?key)\s*[:=]\s*['\"][^'\"]{6,}['\"]"),
+    "device_id 个人标识": re.compile(r"(?i)device[_-]?id\s*[:=]\s*['\"][^'\"]+['\"]"),
 }
 # 本脚本自身含模式字面量，跳过
 SELF = pathlib.Path(__file__).resolve()
@@ -21,11 +20,14 @@ SELF = pathlib.Path(__file__).resolve()
 def main():
     hits = []
     for p in sorted(ROOT.rglob("*")):
-        if not p.is_file() or p.suffix not in TEXT_SUFFIXES:
+        if not p.is_file():
             continue
         if SKIP_DIRS & set(p.relative_to(ROOT).parts) or p.resolve() == SELF:
             continue
-        text = p.read_text(encoding="utf-8", errors="replace")
+        try:
+            text = p.read_text(encoding="utf-8")  # 按内容扫描，无后缀文件也查；二进制跳过
+        except (UnicodeDecodeError, OSError):
+            continue
         for name, pat in PATTERNS.items():
             for m in pat.finditer(text):
                 hits.append(f"{p.relative_to(ROOT)}: {name} ({m.group(0)[:40]}...)")

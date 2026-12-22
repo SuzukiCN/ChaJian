@@ -1,5 +1,5 @@
 #!name=番茄去广告
-#!desc=134 条规则 + 15 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏广告，非完全去广告，Loon最稳。
+#!desc=134 条规则 + 12 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏广告，非完全去广告，Loon最稳。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -13,7 +13,7 @@ DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,oceanengine.com,REJECT
 DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
-# 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
+# 2026-12-22 清理收尾曾删除未证实批次，后因 67 条版频率升高已恢复保留（见恢复批次注释）；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
 DOMAIN-SUFFIX,pangle.io,REJECT
 # 2026-12-22 QX 日志实测的听书全屏广告素材精确主机；api.iegadp.qq.com 现已 REJECT，领听书时长实测正常
 DOMAIN,p3-ad-sign.byteimg.com,REJECT
@@ -76,7 +76,7 @@ DOMAIN-KEYWORD,ad-sign,REJECT
 DOMAIN-KEYWORD,ads3,REJECT
 DOMAIN-KEYWORD,ads5,REJECT
 
-# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、minigame/webcast-sign/章间 CDN（合并单版本时已并入，盯直播/短剧/小游戏）。非完全去广告。
+# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全去广告。
 DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -161,27 +161,24 @@ DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
 [URL Rewrite]
 # 广告接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_adblock.js 路径不重叠）+ pstatp 广告素材路径重写
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) - reject
-^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ - reject
-^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/web\.business\.image\/.+ - reject
-^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer - reject
+^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ - reject
+^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ - reject
+^https?:\/\/.+\.pstatp\.com\/obj\/ad-pattern\/renderer - reject
 ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from=ad - reject
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ - reject
-^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:ad-app-package|ad)\/.+ - reject
+^https?:\/\/.+\.pstatp\.com\/(?:ad-app-package|ad)\/.+ - reject
 ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package - reject
-^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject
-^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 - reject
-^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad - reject
-^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-site-adstyle-public\/ - reject
+^https?:\/\/.+\.pstatp\.com\/obj\/ad-site-adstyle-public\/ - reject
 ^http:\/\/.+\.byteimg\.com\/ad-app-package - reject
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image - reject
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ - reject
 
 [Script]
-# 脚本默认 filter 纯过滤（2026-12-22 刷新脚本 URL 后实测听 4 章无第三方全屏/底部广告）；声明按已在 Shadowrocket 2.2.93 真机跑通的 SiriLLM sgmodule 样式对齐（英文名/斜杠转义/requires-body=true/max-size 正数/engine 末尾）；script-update-interval=3600 防脚本缓存长期不刷新
+# 单脚本信息流过滤 + 广告接口空列表（2026-12-22 刷新脚本 URL 后实测听 4 章无第三方全屏/底部广告）；声明按已在 Shadowrocket 2.2.93 真机跑通的 SiriLLM sgmodule 样式对齐（英文名/斜杠转义/requires-body=true/max-size 正数/engine 末尾）；script-update-interval=3600 防脚本缓存长期不刷新
 FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=3600
 # 广告接口空列表：http-request 阶段返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
 FanQieEmptyAd = type=http-request,pattern=^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/),script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g,timeout=30,engine=webview,script-update-interval=3600
 
 [MITM]
-# 只解密番茄接口与窄加的广告接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、*.pglstatp-toutiao.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 探针实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_adblock.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
-hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, *.pglstatp-toutiao.com, gurd.snssdk.com, *.pangolin-sdk-toutiao.com, adim.pinduoduo.com, lf-cdn-tos.bytescm.com
+# 只解密番茄接口与窄加的广告接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 探针实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_adblock.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, gurd.snssdk.com, adim.pinduoduo.com

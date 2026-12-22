@@ -1,6 +1,8 @@
 # ChaJian｜番茄去广告 + OKX直连
 
-番茄去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告 2026-12-22 起为**单一版本**（原规则版与脚本版合并），四边均为 134 条规则 + 15 条重写 + 单脚本 `fanqie_adblock.js`；旧 `FanQieNovel/Rule/` 与 `FanQieNovel/Script/` 链接已停用，请迁移到 `FanQieNovel/` 下新链接并关掉旧版。OKX直连为 45 条规则，不含 `cloudflare.com` 整后缀。
+> **暂时停更声明（2026-12-22）**：本仓库暂时不再做更改、不再更新规则，现有内容保持可用但不保证时效；恢复更新时间未定。
+
+番茄去广告与 OKX 直连的代理规则合集，覆盖 **Shadowrocket / Loon / QuantumultX / Stash** 四种客户端。番茄去广告 2026-12-22 起为**单一版本**（原规则版与脚本版合并），四边均为 134 条规则 + 12 条重写 + 单脚本 `fanqie_adblock.js`；旧 `FanQieNovel/Rule/` 与 `FanQieNovel/Script/` 链接已停用，请迁移到 `FanQieNovel/` 下新链接并关掉旧版。OKX直连为 45 条规则，不含 `cloudflare.com` 整后缀。
 
 关键词：番茄小说去广告、番茄听书、听书兼容、OKX 直连、Cloudflare、Shadowrocket 规则、Loon 插件、QuantumultX 分流、Stash 覆写、代理规则集（FanQie Novel adblock, OKX direct rules, proxy rule set）。
 
@@ -14,7 +16,7 @@
 
 ```
 ChaJian/
-├── FanQieNovel/                   番茄去广告（单一版本，四边 134 条 + 15 条重写）
+├── FanQieNovel/                   番茄去广告（单一版本，四边 134 条 + 12 条重写）
 │   ├── FanQieNovelLoon.plugin
 │   ├── FanQieNovelShadowrocket.module
 │   ├── FanQieNovelFL.snippet          QuantumultX 分流
@@ -32,13 +34,15 @@ ChaJian/
 │   ├── Tip.js
 │   ├── Tip.stoverride
 │   └── README.md
-├── scripts/                       校验/审计/护栏脚本（每次推送自动运行）
+├── scripts/                       校验/审计/护栏脚本（CI 跑 validate，串联审计/范围扫描/单测；sync_guard.py 不在 CI 内）
 ├── tests/test_scripts.py          校验脚本单元测试
+├── .github/workflows/validate.yml  GitHub Actions 规则校验
+├── audit-baseline.json            规则覆盖审计基线
 ├── README.md                      本说明
 └── LICENSE                        使用许可
 ```
 
-> **稳定版**：`stable` 分支是旧结构 88 条回滚点，日常更新在 `main`；每次推送会先过自动校验（重复/四边一致/条数/红线域名）。
+> **稳定版**：`stable` 分支是旧结构 88 条回滚点（只有旧规则版 88 条 + 14 条重写，其 README 里提到的脚本版目录在该分支并不存在，说明已过期，以此为准），日常用 `main`；每次推送 CI 只跑 `scripts/validate_rules.py`，由它串联审计、范围扫描与单测（`sync_guard.py` 不在 CI 内）。
 >
 > Mesl 客户端的自定义规则备份存放在私密仓库 `SuzukiCN/BeiFen` 的 `Mesl/` 目录，本仓库不再放备份分支。
 
@@ -111,7 +115,7 @@ https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelS
 
 | 内容 | Shadowrocket | Loon | QuantumultX | Stash | 更新日期 | 适用说明 |
 |---|---|---|---|---|---|---|
-| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 134 条规则 + 15 条重写 + 单脚本；重写/脚本需 MITM |
+| 番茄小说去广告 | 模块 `.module` | 插件 `.plugin` | `snippet` + `qxrewrite` | `.stoverride` | 2026-12-22 | 134 条规则 + 12 条重写 + 单脚本；重写/脚本需 MITM |
 | OKX 直连 | 模块 `.module` | 插件 `.plugin` | `snippet` | `.stoverride` | 2026-12-22 核对 | 45 条 |
 
 ---
@@ -149,6 +153,7 @@ A：已移除误伤听书的整后缀与 fqnovelvod 拦截；仍遇到请在 Iss
 
 ## 八、更新记录
 
+- **2026-12-22 审计修复与停更声明**：删除 3 条被整域 REJECT 盖住的不可达重写（15→12 条）及对应无用 MitM 项，修正过期注释，校验加固；仓库暂时停更，不再做更改。
 - **2026-12-22 合并单版本**：原规则版（110+14）与脚本版（103+8）合成为单一「番茄去广告」134 条 + 15 条重写，单脚本 fanqie_adblock.js（过滤+空列表合并）；旧 Rule/Script 目录删除，旧链接停用迁移新链接；stable/Mesl/OKX/Tip 不动。
 - **2026-12-22 恢复批次**：67 条版小火箭 20:58–21:01 频率升高，恢复清理掉的埋点/功能配置批次，脚本版 67→103 条；空列表未触发待实测。
 - **2026-12-22 借鉴批次**：reading-ad 关键词、广告接口空列表、规则版第一批域名并入（广告域 QUIC 不加），58→67 条 + 8 条重写。

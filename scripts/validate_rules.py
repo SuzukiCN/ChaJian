@@ -45,8 +45,21 @@ RW = {
     "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
     "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
 }
-REDLINE = {"bytedance.com", "zijieapi.com", "i.snssdk.com", "is.snssdk.com",
-           "fqnovelvod.com", "p3-reading-sign.fqnovelpic.com"}
+# 红线按类型判定：整后缀/宽关键词拦 bytedance/zijieapi/fqnovelvod/snssdk 全域，
+# 精确主机拦 i/is/ichannel 探针与封面图源。子域精确规则（如 ads.zijieapi.com）不在红线内。
+REDLINE_SUFFIX = {"bytedance.com", "zijieapi.com", "fqnovelvod.com", "snssdk.com",
+                  "i.snssdk.com", "is.snssdk.com", "ichannel.snssdk.com"}
+REDLINE_KEYWORD = {"bytedance", "zijieapi", "fqnovelvod", "snssdk"}
+REDLINE_EXACT = {"i.snssdk.com", "is.snssdk.com", "ichannel.snssdk.com",
+                 "p3-reading-sign.fqnovelpic.com"}
+
+def is_redline(rule):
+    typ, val, _ = rule
+    if typ == "DOMAIN-SUFFIX":
+        return val in REDLINE_SUFFIX
+    if typ == "DOMAIN-KEYWORD":
+        return val in REDLINE_KEYWORD
+    return val in REDLINE_EXACT
 
 def check_group(name, files):
     parsed = {k: rules(p) for k, p in files.items()}
@@ -66,7 +79,7 @@ def check_group(name, files):
 fan = check_group("番茄", FAN)
 okx = check_group("OKX", OKX)
 
-bad = [x for x in fan if x[1] in REDLINE]
+bad = [x for x in fan if is_redline(x)]
 if bad:
     errors.append(f"番茄规则混入红线域名: {bad}")
 
@@ -78,10 +91,20 @@ for k, v in rw.items():
     if set(v) != set(rw["QX"]):
         errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
 
-# 单脚本引用检查：四边均指向 fanqie_adblock.js
+# 单脚本引用检查：四边均指向同一 fanqie_adblock.js URL 路径且版本参一致
+SCRIPT_URL = re.compile(r"https://raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock\.js\?v=([A-Za-z0-9]+)")
+versions = set()
 for k, path in RW.items():
-    if "fanqie_adblock.js" not in (ROOT / path).read_text(encoding="utf-8"):
-        errors.append(f"番茄 {k} 未引用 fanqie_adblock.js")
+    text = (ROOT / path).read_text(encoding="utf-8")
+    found = SCRIPT_URL.findall(text)
+    if not found:
+        errors.append(f"番茄 {k} 未引用 fanqie_adblock.js 完整 URL（路径/版本参）")
+    url_refs = re.findall(r"https?://\S*fanqie_adblock\.js\S*", text)
+    if len(url_refs) != len(found):
+        errors.append(f"番茄 {k} 有 fanqie_adblock.js URL 不是完整形式: {url_refs}")
+    versions.update(found)
+if len(versions) > 1:
+    errors.append(f"fanqie_adblock.js 版本参四边不一致: {sorted(versions)}")
 if not (ROOT / "FanQieNovel/fanqie_adblock.js").exists():
     errors.append("fanqie_adblock.js 不存在")
 
@@ -94,7 +117,7 @@ if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
 # 说明同步检查：README 里的 raw 链接必须对应仓库内真实文件，条数口径不许过期
-for doc in ("README.md", "FanQieNovel/README.md"):
+for doc in ("README.md", "FanQieNovel/README.md", "OKX/README.md", "Tip/README.md"):
     text = (ROOT / doc).read_text(encoding="utf-8")
     for link in re.findall(r"raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/([^)\s`]+)", text):
         if not (ROOT / link).exists():
