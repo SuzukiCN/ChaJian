@@ -122,7 +122,7 @@ DOMAIN-KEYWORD,ads5,REJECT
 
 [Script]
 # 临时全开模式（2026-12-22）：argument=all 过滤+全量结构日志同时开，用于抓底部/全屏广告配置字段（含单对象嫌疑字段）；抓完去掉 argument=all 恢复纯过滤
-番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js,argument=all
+番茄信息流广告过滤 = type=http-response,pattern=^https?://(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=-1,timeout=30,enable=true,script-update-interval=0,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js,argument=all
 
 [MITM]
 hostname = %APPEND% *.fqnovel.com, reading.snssdk.com
