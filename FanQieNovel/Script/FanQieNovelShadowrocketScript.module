@@ -7,8 +7,7 @@
 # 与 110 条规则版二选一，不要同时开两个番茄插件。
 
 [Rule]
-# 2026-12-22 19:33 日志：is 仅 PCDN 设置接口、ichannel 零次，全屏仍出，fqnovel 核心接口走 UDP 直连疑 QUIC 绕过 TCP MitM 脚本；作者拍板拦 fqnovel.com 的 UDP 443 逼回 TCP 以便脚本过滤（REJECT-NO-DROP 回 ICMP 端口不可达快速回退），不拦 TCP，待复测，未解决
-AND,((PROTOCOL,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,fqnovel.com)),REJECT-NO-DROP
+# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT

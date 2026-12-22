@@ -13,10 +13,6 @@ def rules(path):
     out = []
     for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
         s = line.strip().strip("'- ")
-        # QUIC 逻辑规则归一化：AND,((PROTOCOL|NETWORK,UDP),(DST|DEST-PORT,443),(DOMAIN-SUFFIX,fqnovel.com)),REJECT-NO-DROP
-        if re.match(r"AND,\(\((PROTOCOL|NETWORK),UDP\),\((DST|DEST)-PORT,443\),\(DOMAIN-SUFFIX,fqnovel\.com\)\),REJECT-NO-DROP", s):
-            out.append(("AND-QUIC", "fqnovel.com", "REJECT-NO-DROP"))
-            continue
         m = re.match(r"(DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN|IP-CIDR|host-suffix|host-keyword|host|ip-cidr)\s*,\s*([^,]+?)\s*,\s*([A-Za-z]+)", s)
         if m:
             typ = m.group(1).upper().replace("HOST", "DOMAIN")
@@ -62,21 +58,6 @@ def check_group(name, files):
         if ips:
             errors.append(f"{name} {k} 含 IP 规则（2026-12-22 已决定删除）: {ips}")
     base = parsed["QX"]
-    if name == "番茄脚本版":
-        # 已知差异：QX 分流规则无 scoped UDP/QUIC 逻辑规则写法（官方仅全局 udp_drop_list），
-        # fqnovel QUIC 拦截只在其余三边；校验三边都有、QX 没有，其余规则仍须四边一致。
-        quic = ("AND-QUIC", "fqnovel.com", "REJECT-NO-DROP")
-        for k, v in parsed.items():
-            if k == "QX" and quic in v:
-                errors.append("番茄脚本版 QX 不应含 QUIC 逻辑规则（QX 不支持）")
-            if k != "QX" and quic not in v:
-                errors.append(f"番茄脚本版 {k} 缺 fqnovel QUIC 拦截规则")
-            parsed[k] = [x for x in v if x != quic]
-        cmp_base = parsed["QX"]
-        for k, v in parsed.items():
-            if v != cmp_base:
-                errors.append(f"{name} {k} 与 QX 不一致: 多 {sorted(set(v)-set(cmp_base))} 少 {sorted(set(cmp_base)-set(v))}")
-        return cmp_base + [quic]
     for k, v in parsed.items():
         if v != base:
             errors.append(f"{name} {k} 与 QX 不一致: 多 {sorted(set(v)-set(base))} 少 {sorted(set(base)-set(v))}")

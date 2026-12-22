@@ -16,8 +16,7 @@
 # ============================================================
 
 [Rule]
-# 2026-12-22 19:33 日志：is 仅 PCDN 设置接口、ichannel 零次，全屏仍出，fqnovel 核心接口走 UDP 直连疑 QUIC 绕过 TCP MitM 脚本；作者拍板拦 fqnovel.com 的 UDP 443 逼回 TCP 以便脚本过滤（REJECT-NO-DROP 回 ICMP 端口不可达快速回退），不拦 TCP，待复测，未解决
-AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN-SUFFIX,fqnovel.com)),REJECT-NO-DROP
+# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
 
 # ---------- 档位 A：穿山甲 / 巨量引擎广告 SDK（去广告主力，建议常开） ----------
 # 开屏、信息流广告 SDK 走这里。作者 QX 实测看视频领听书时间正常，其余客户端未实测。
