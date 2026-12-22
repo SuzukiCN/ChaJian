@@ -122,7 +122,7 @@ rules:
 script-providers:
   fanqie-ad-filter:
     url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js
-    interval: 86400
+    interval: 3600
 
 http:
   force-http-engine:
