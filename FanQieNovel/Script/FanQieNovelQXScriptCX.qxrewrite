@@ -2,6 +2,6 @@
 # 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复：不匹配即时通讯接口、短剧/书卡白名单保留、只改接口 JSON
 # 与 96 条规则版二选一，不要同时开；分流规则在 FanQieNovelQXScriptFL.snippet
 
-^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222b
+^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js?v=20261222c
 
 hostname = *.fqnovel.com, reading.snssdk.com

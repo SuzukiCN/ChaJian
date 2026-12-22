@@ -58,11 +58,12 @@ console.log(out.body||global.$response.body);
         out = self.run_script({'data': {'content': '正文', 'ad_info': {'x': 1}}})
         self.assertEqual(out['data']['content'], '正文')
 
-    def test_splash_ad_nulled_and_switches(self):
+    def test_single_object_and_switches_untouched(self):
+        # 2026-12-22 实测导致章节异常，单对象置空/广告开关已停用
         out = self.run_script({'data': {'splash_ad': {'is_ad': 1},
                                         'ad_enable': True, 'reward_enable': True}})
-        self.assertIsNone(out['data']['splash_ad'])
-        self.assertFalse(out['data']['ad_enable'])
+        self.assertEqual(out['data']['splash_ad'], {'is_ad': 1})
+        self.assertTrue(out['data']['ad_enable'])
         self.assertTrue(out['data']['reward_enable'])
 
     def test_feed_ad_removed_content_kept(self):

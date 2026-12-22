@@ -6,9 +6,8 @@
  *   2) 带书籍/剧集/章节/音频标识的条目一律保留（短剧、书卡不误删）
  *   3) 过滤会删空列表时原样放行（防误伤护栏，沿用原版）
  *   4) 只改 JSON 响应体，不碰图片/音频/视频流量（封面、商品图、听书不受影响）
- *   5) 2026-12-22 升级：单对象广告字段（开屏/横幅位等非数组条目）置空；
- *      广告开关字段（ad_enable/show_ad 等）关掉；存储适配 QX 的 $prefs
- *      与 Loon/Shadowrocket/Stash 的 $persistentStore（四边脚本逻辑核对后补）
+ *   5) 存储适配 QX 的 $prefs 与 Loon/Shadowrocket/Stash 的 $persistentStore
+ *      （单对象置空/广告开关 2026-12-22 实测导致章节异常，已停用）
  *
  * 模式由 $argument 决定，缺省 = "filter"（过滤 + 新结构日志去重）
  *   log = 只打结构日志不改内容；off = 完全放行
@@ -209,20 +208,7 @@ function safeFilter(root) {
       for (let i = 0; i < ks.length; i++) {
         const k = ks[i];
         const v = node[k];
-        // 广告开关字段直接关掉（激励入口类字段不在此列，避免误关福利）
-        if (/^(ad|advert|promotion)[_-]?(enable|enabled|show|display|switch)$/i.test(k) ||
-            /^(show|display)[_-]?(ad|advert|promotion)$/i.test(k)) {
-          if (v === true || v === 1 || v === "1") { node[k] = false; removed++; }
-          continue;
-        }
-        // 单对象广告字段置空：仅字段名本身是广告位时（2026-12-22 实测误伤修正：
-        // 章节/详情数据对象常带 ad_info 等字段但本体是内容，整块置空会加载失败）
-        if (v && typeof v === "object" && !Array.isArray(v) && looksLikeAd(v) &&
-            /(^|[_-])(ad|ads|advert|promotion|splash|banner)([_-]|$)|^(ad|ads|advert|promotion|splash|banner)/i.test(k)) {
-          node[k] = null;
-          removed++;
-          continue;
-        }
+        // 2026-12-22 实测：单对象置空与广告开关导致章节加载异常，已整体停用待定位
         pass(v, path + "." + k);
       }
     }
