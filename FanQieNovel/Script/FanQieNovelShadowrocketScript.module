@@ -102,6 +102,8 @@ DOMAIN,timon.zijieapi.com,REJECT
 # 2026-12-22 15:26:34–15:29:53 Shadowrocket 日志（2282 条）：79 条版真生效（gecko 命中 REJECT 6 条、tnc0-aliec2 12 条、mssdk3-normal-lf 40 条、timon 48 条），15:29 全屏仍跳；新直连 tnc0-alisc1.zijieapi.com（tnc 轮换主机）、aweme.snssdk.com（15:29:41 广告前）补 2 条精确主机至 81 条（aweme 为抖音系核心域名，可能影响直播/短剧，坏了再撤），待复测，未解决
 DOMAIN,tnc0-alisc1.zijieapi.com,REJECT
 DOMAIN,aweme.snssdk.com,REJECT
+# 2026-12-22 作者拍板加 tnc0 关键词兜底：tnc 主机轮换（tnc0-aliec2→tnc0-alisc1，机房后缀变化），两条精确主机保留，关键词一并拦带 tnc0 的轮换主机至 82 条；QX 关键词抢不过基础配置后缀直连已实证（sourcecdn/mgsdk），小火箭关键词是否命中待测，待复测，未解决
+DOMAIN-KEYWORD,tnc0,REJECT
 
 [Script]
 番茄信息流广告过滤 = type=http-response,pattern=^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/,requires-body=1,max-size=0,timeout=30,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/Script/fanqie_ad_filter.js
