@@ -10,12 +10,12 @@
  *      （单对象置空/广告开关 2026-12-22 实测导致章节异常，已停用）
  *
  * 模式由 $argument 决定，缺省 = "filter"（过滤 + 新结构日志去重）
- *   log = 只打结构日志不改内容；off = 完全放行
+ *   all = 过滤 + 全量结构日志同时开；log = 只打结构日志不改内容；off = 完全放行
  * 作者：Suzuki（借鉴 taiji951906413，见仓库 README 致谢）
  */
 
 const DEFAULT_MODE = "filter";
-const MAX_LOG_LINES = 14;
+const MAX_LOG_LINES = 30;
 const MAX_SIGS = 40;
 const STORE_KEY = "fanqie_ad_schema_sigs_chajian_v1";
 
@@ -88,7 +88,7 @@ function resolveMode() {
       m = $argument.MODE;
     } else if (typeof $argument === "string" && $argument) {
       const bare = $argument.trim().toLowerCase();
-      if (bare === "log" || bare === "filter" || bare === "off") {
+      if (bare === "all" || bare === "log" || bare === "filter" || bare === "off") {
         m = bare;
       } else {
         const hit = /(?:^|[,&\s])MODE\s*=\s*"?([a-zA-Z]+)"?/.exec($argument);
@@ -98,7 +98,7 @@ function resolveMode() {
   } catch (e) { /* $argument 不存在时忽略 */ }
   if (typeof m !== "string") return DEFAULT_MODE;
   m = m.toLowerCase();
-  if (m === "filter" || m === "log" || m === "off") return m;
+  if (m === "all" || m === "filter" || m === "log" || m === "off") return m;
   return DEFAULT_MODE;
 }
 
@@ -123,6 +123,17 @@ function loadSigs() {
 
 function saveSigs(arr) {
   try { storeWrite(JSON.stringify(arr.slice(-MAX_SIGS)), STORE_KEY); } catch (e) {}
+}
+
+// 广告嫌疑键名（单对象配置用）：ad 须成词，避免 read/download 误报
+const AD_KEY_RE = /(^|_)(ad|ads|adv)(_|$)|Ad(?=[A-Z]|$)|advert|banner|splash|promotion|commercial|sponsor|popup|interstitial|reward/i;
+
+function describeValue(v) {
+  if (v === null) return "null";
+  if (Array.isArray(v)) return "array len=" + v.length;
+  if (typeof v === "object") return "object keys=" + Object.keys(v).slice(0, 18).join(",");
+  if (typeof v === "string") return "string len=" + v.length;
+  return typeof v;
 }
 
 function collectSchema(root, url) {
@@ -171,7 +182,13 @@ function collectSchema(root, url) {
     if (node && typeof node === "object") {
       const ks = Object.keys(node);
       for (let i = 0; i < ks.length; i++) {
-        visit(node[ks[i]], path + "." + ks[i], depth + 1);
+        const k = ks[i];
+        if (AD_KEY_RE.test(k) && found < MAX_LOG_LINES) {
+          lines.push("ADKEY " + path + "." + k + " " + describeValue(node[k]));
+          sigs.push(path + "." + k);
+          found++;
+        }
+        visit(node[k], path + "." + k, depth + 1);
         if (found >= MAX_LOG_LINES) return;
       }
     }
@@ -235,7 +252,7 @@ function safeFilter(root) {
   try {
     obj = JSON.parse(body);
   } catch (e) {
-    if (mode === "log") console.log("[fanqie] 非 JSON，跳过: " + url);
+    if (mode === "log" || mode === "all") console.log("[fanqie] 非 JSON，跳过: " + url);
     $done({});
     return;
   }
@@ -250,7 +267,10 @@ function safeFilter(root) {
     return;
   }
 
-  if (isNew) {
+  if (mode === "all") {
+    // 全开：全量结构日志照打（不去重），下面过滤照常执行
+    console.log("\n[fanqie:log]\n" + schema.text);
+  } else if (isNew) {
     sigs.push(schema.sig);
     saveSigs(sigs);
     console.log("\n[fanqie:new-schema]\n" + schema.text);
