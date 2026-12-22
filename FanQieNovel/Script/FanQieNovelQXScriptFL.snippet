@@ -90,11 +90,12 @@ host, ma.zijieapi.com, reject
 host, bsync3-normal-lf.zijieapi.com, reject
 ; 2026-12-22 15:10:22–15:11:47 Shadowrocket 日志（1427 条）：75 条版 gecko5-jj 命中 REJECT 9 条、polaris5-normal-lf 6 条、abtest3-misc-lf 15 条、webcast.amemv.com 12 条、ma 60 条、bsync3 47 条，gecko5-lf 无请求，活动页与领听书时长正常，15:11 全屏仍跳；剩余直连 gecko.zijieapi.com（不带 5，疑同通道轮换主机）、tnc0-aliec2、mssdk3-normal-lf、timon 补 4 条精确主机至 79 条（tnc 为配置下发、mssdk 为安全 SDK，可能影响登录验证，坏了再撤），待复测，未解决
 host, gecko.zijieapi.com, reject
-host, tnc0-aliec2.zijieapi.com, reject
 host, mssdk3-normal-lf.zijieapi.com, reject
 host, timon.zijieapi.com, reject
 ; 2026-12-22 15:26:34–15:29:53 Shadowrocket 日志（2282 条）：79 条版真生效（gecko 命中 REJECT 6 条、tnc0-aliec2 12 条、mssdk3-normal-lf 40 条、timon 48 条），15:29 全屏仍跳；新直连 tnc0-alisc1.zijieapi.com（tnc 轮换主机）、aweme.snssdk.com（15:29:41 广告前）补 2 条精确主机至 81 条（aweme 为抖音系核心域名，可能影响直播/短剧，坏了再撤），待复测，未解决
-host, tnc0-alisc1.zijieapi.com, reject
 host, aweme.snssdk.com, reject
 ; 2026-12-22 作者拍板加 tnc0 关键词兜底：tnc 主机轮换（tnc0-aliec2→tnc0-alisc1，机房后缀变化），两条精确主机保留，关键词一并拦带 tnc0 的轮换主机至 82 条；QX 关键词抢不过基础配置后缀直连已实证（sourcecdn/mgsdk），小火箭关键词是否命中待测，待复测，未解决
 host-keyword, tnc0, reject
+; 2026-12-22 关键词优先级临时实验版：82 条版 16:46 底部广告与全屏一前一后仍出，tnc0 两条精确主机命中 REJECT（alisc1 7 条、aliec2 2 条）、关键词未单独命中无法判优先级；作者拍板删 tnc0-aliec2/tnc0-alisc1 两条精确、只留 tnc0 关键词测一轮小火箭关键词是否抢得过基础配置后缀直连，测完恢复精确（或按结果批量关键词兜底）；同批补 16:46 日志新直连嫌疑 zlink.ugsdk.cn、isaas5-normal-lf.ecombdapi.com 两条精确主机，条数仍 82 条，待复测，未解决
+host, zlink.ugsdk.cn, reject
+host, isaas5-normal-lf.ecombdapi.com, reject
