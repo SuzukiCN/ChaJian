@@ -87,8 +87,13 @@ function resolveMode() {
     if (typeof $argument === "object" && $argument !== null) {
       m = $argument.MODE;
     } else if (typeof $argument === "string" && $argument) {
-      const hit = /(?:^|[,&\s])MODE\s*=\s*"?([a-zA-Z]+)"?/.exec($argument);
-      if (hit) m = hit[1];
+      const bare = $argument.trim().toLowerCase();
+      if (bare === "log" || bare === "filter" || bare === "off") {
+        m = bare;
+      } else {
+        const hit = /(?:^|[,&\s])MODE\s*=\s*"?([a-zA-Z]+)"?/.exec($argument);
+        if (hit) m = hit[1];
+      }
     }
   } catch (e) { /* $argument 不存在时忽略 */ }
   if (typeof m !== "string") return DEFAULT_MODE;
