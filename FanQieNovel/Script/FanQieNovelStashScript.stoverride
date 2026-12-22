@@ -56,10 +56,13 @@ script-providers:
     interval: 86400
 
 http:
+  force-http-engine:
+    - '*.fqnovel.com:443'
+    - 'reading.snssdk.com:443'
   mitm:
     - '*.fqnovel.com'
     - 'reading.snssdk.com'
-  scripts:
+  script:
     - match: '^https?://(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)/'
       name: fanqie-ad-filter
       type: response

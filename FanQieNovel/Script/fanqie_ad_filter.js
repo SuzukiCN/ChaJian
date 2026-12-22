@@ -6,6 +6,9 @@
  *   2) 带书籍/剧集/章节/音频标识的条目一律保留（短剧、书卡不误删）
  *   3) 过滤会删空列表时原样放行（防误伤护栏，沿用原版）
  *   4) 只改 JSON 响应体，不碰图片/音频/视频流量（封面、商品图、听书不受影响）
+ *   5) 2026-12-22 升级：单对象广告字段（开屏/横幅位等非数组条目）置空；
+ *      广告开关字段（ad_enable/show_ad 等）关掉；存储适配 QX 的 $prefs
+ *      与 Loon/Shadowrocket/Stash 的 $persistentStore（四边脚本逻辑核对后补）
  *
  * 模式由 $argument 决定，缺省 = "filter"（过滤 + 新结构日志去重）
  *   log = 只打结构日志不改内容；off = 完全放行
@@ -95,9 +98,19 @@ function resolveMode() {
   return DEFAULT_MODE;
 }
 
+function storeRead(key) {
+  if (typeof $persistentStore !== "undefined" && $persistentStore) return $persistentStore.read(key);
+  if (typeof $prefs !== "undefined" && $prefs) return $prefs.valueForKey(key);
+  return null;
+}
+function storeWrite(value, key) {
+  if (typeof $persistentStore !== "undefined" && $persistentStore) { $persistentStore.write(value, key); return; }
+  if (typeof $prefs !== "undefined" && $prefs) $prefs.setValueForKey(value, key);
+}
+
 function loadSigs() {
   try {
-    const raw = $persistentStore.read(STORE_KEY);
+    const raw = storeRead(STORE_KEY);
     if (!raw) return [];
     const arr = JSON.parse(raw);
     return Array.isArray(arr) ? arr : [];
@@ -105,7 +118,7 @@ function loadSigs() {
 }
 
 function saveSigs(arr) {
-  try { $persistentStore.write(JSON.stringify(arr.slice(-MAX_SIGS)), STORE_KEY); } catch (e) {}
+  try { storeWrite(JSON.stringify(arr.slice(-MAX_SIGS)), STORE_KEY); } catch (e) {}
 }
 
 function collectSchema(root, url) {
@@ -193,7 +206,23 @@ function safeFilter(root) {
     }
     if (node && typeof node === "object") {
       const ks = Object.keys(node);
-      for (let i = 0; i < ks.length; i++) pass(node[ks[i]], path + "." + ks[i]);
+      for (let i = 0; i < ks.length; i++) {
+        const k = ks[i];
+        const v = node[k];
+        // 广告开关字段直接关掉（激励入口类字段不在此列，避免误关福利）
+        if (/^(ad|advert|promotion)[_-]?(enable|enabled|show|display|switch)$/i.test(k) ||
+            /^(show|display)[_-]?(ad|advert|promotion)$/i.test(k)) {
+          if (v === true || v === 1 || v === "1") { node[k] = false; removed++; }
+          continue;
+        }
+        // 单对象广告字段（开屏/横幅位等）置空；带内容标识的 looksLikeAd 已放行
+        if (v && typeof v === "object" && !Array.isArray(v) && looksLikeAd(v)) {
+          node[k] = null;
+          removed++;
+          continue;
+        }
+        pass(v, path + "." + k);
+      }
     }
   }
 
