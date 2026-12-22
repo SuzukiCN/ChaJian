@@ -9,14 +9,14 @@
  *   5) 存储适配 QX 的 $prefs 与 Loon/Shadowrocket/Stash 的 $persistentStore
  *      （单对象置空/广告开关 2026-12-22 实测导致章节异常，已停用）
  *
- * 模式由 $argument 决定，缺省 = "all"（临时诊断 2026-12-22：疑小火箭不接受 argument=all 写法导致脚本行被丢弃，默认全开+心跳验证脚本是否执行；抓完改回 "filter"）
+ * 模式由 $argument 决定，缺省 = "filter"（纯过滤）；all/log/off 可由 $argument 指定，通知仅 all 模式
  *   all = 过滤 + 全量结构日志同时开，心跳/新接口/ADKEY 嫌疑字段弹系统通知
  *         （小火箭 console 不进 VPN 日志，靠通知送出路径，同路径去重）；
  *   log = 只打结构日志不改内容；off = 完全放行。filter/log/off 不弹通知
  * 作者：Suzuki（借鉴 taiji951906413，见仓库 README 致谢）
  */
 
-const DEFAULT_MODE = "all"; // 临时诊断（2026-12-22），抓完改回 "filter"
+const DEFAULT_MODE = "filter"; // 缺省纯过滤；诊断时由 $argument 指定 all/log/off
 const MAX_LOG_LINES = 30;
 const MAX_SIGS = 40;
 const STORE_KEY = "fanqie_ad_schema_sigs_chajian_v1";
