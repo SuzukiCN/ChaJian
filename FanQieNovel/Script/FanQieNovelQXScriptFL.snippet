@@ -1,6 +1,7 @@
 ; 番茄去广告（脚本版）分流 95 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
+; 2026-12-22 19:33 日志 fqnovel 核心接口 UDP 直连疑 QUIC 绕 MitM，其余三边已加逻辑规则拦 fqnovel.com UDP 443 逼回 TCP；QX 分流规则无 PROTOCOL/逻辑规则 scoped 写法（官方 sample 仅 [general] 全局 udp_drop_list = QUIC，不能按域名、且 snippet 无法下发），本边未加，需手动在主配置 [general] 加 udp_drop_list = QUIC（全局生效）才等效，待作者决定
 host-suffix, pangolin-sdk-toutiao.com, reject
 host-suffix, pangolin-sdk-toutiao-b.com, reject
 host-suffix, pglstatp-toutiao.com, reject

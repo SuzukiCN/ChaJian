@@ -6,6 +6,8 @@ category: '去广告'
 version: '2026-12-22'
 
 rules:
+  # 2026-12-22 19:33 日志：fqnovel 核心接口走 UDP 直连疑 QUIC 绕过 TCP MitM 脚本；作者拍板拦 fqnovel.com 的 UDP 443 逼回 TCP（NETWORK,UDP 覆盖 QUIC，REJECT-NO-DROP 快速回退），不拦 TCP，待复测，未解决
+  - 'AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN-SUFFIX,fqnovel.com)),REJECT-NO-DROP'
   - 'DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT'
   - 'DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT'
   - 'DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT'
