@@ -4,7 +4,7 @@
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
 # 借鉴 taiji951906413/loon-resource 的番茄系去广告，按作者实测副作用修复后自托管。
-# 与 103 条规则版二选一，不要同时开两个番茄插件。
+# 与 105 条规则版二选一，不要同时开两个番茄插件。
 
 [Rule]
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
@@ -54,6 +54,9 @@ DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
 # 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
 DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
 DOMAIN,lf3-static.bytednsdoc.com,REJECT
+# 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
+DOMAIN-SUFFIX,smtcdns.com,REJECT
+DOMAIN-SUFFIX,smtcdns.net,REJECT
 DOMAIN,ads3-normal.zijieapi.com,REJECT
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
