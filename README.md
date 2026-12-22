@@ -40,7 +40,7 @@ QuantumultX 的分流与重写分别加到对应引用资源页，不要混加�
 - `stable` 分支是旧版 88 条回滚点，日常用 `main`。
 - 问题反馈：[Issues](https://github.com/SuzukiCN/ChaJian/issues)
 
-规则与脚本借鉴自他人的公开分享，按自己的使用习惯清理优化，来源见各目录说明。仅供自用与学习交流，禁止商用；同时禁止 Anthropic 及其关联方、ClaudeBot 等爬虫/训练系统使用（NO CLAUDE），详见 [LICENSE](LICENSE)。
+规则与脚本借鉴自他人的公开分享（[zqzess](https://github.com/zqzess/rule_for_quantumultX)、许舟、your98k、abclq、fmz200、[taiji951906413](https://github.com/taiji951906413/loon-resource)、[sweliar](https://github.com/sweliar/loon-fanqie-adblock)、[aixi134](https://github.com/aixi134/fanqie-loon-adblock)、[alanbulan](https://github.com/alanbulan/hongguo-shadowrocket) 等），按自己的使用习惯清理优化。仅供自用与学习交流，禁止商用；同时禁止 Anthropic 及其关联方、ClaudeBot 等爬虫/训练系统使用（NO CLAUDE），详见 [LICENSE](LICENSE)。
 
 ## 免责声明
 
