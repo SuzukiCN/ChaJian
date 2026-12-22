@@ -1,0 +1,218 @@
+#!name=番茄去广告
+#!desc=134 条规则 + 15 条重写 + 单脚本过滤/空列表。需开 MitM。仍可能有很少全屏广告，非完全去广告，Loon最稳。
+#!author=Suzuki
+#!system=ios
+#!date=2026-12-22
+#!homepage=https://github.com/SuzukiCN/ChaJian
+
+# ============================================================
+# 借鉴 taiji951906413/loon-resource 的番茄系去广告（分档规则 + 信息流脚本），
+# 按作者实测副作用修复后自托管。原版问题与修复：
+#   无法与客服聊天 → 脚本正则去掉 imapi-oth.zijieapi.com，MitM 不再覆盖 *.zijieapi.com
+#   看不了短剧 → 脚本加内容白名单，带书籍/剧集/章节标识的条目不删
+#   听书/图片 → 不拦 fqnovelvod、ttplayer 及封面/商品图 CDN，仅精确拦 ad-sign 广告素材主机，脚本只改接口 JSON
+# 2026-12-22 起规则版与脚本版已合成为单一版本，旧 Rule/ 与 Script/ 链接停用，请迁移到 FanQieNovel/ 下新链接，不要与旧版同时开。
+# ============================================================
+
+[Rule]
+# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
+
+# ---------- 档位 A：穿山甲 / 巨量引擎广告 SDK（去广告主力，建议常开） ----------
+# 开屏、信息流广告 SDK 走这里。作者 QX 实测看视频领听书时间正常，其余客户端未实测。
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,oceanengine.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+
+# 2026-12-22 清理收尾：删除未证实广告的功能/配置/埋点/监控批次与对应关键词，只保留日志实证广告 SDK/素材/接口；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
+
+
+
+# 穿山甲国际版 SDK 域名（国内版用不到，保守起见也拦）
+DOMAIN-SUFFIX,pangle.io,REJECT
+
+# ---------- 档位 E：听书全屏广告素材精确主机（2026-12-22 QX 日志实测） ----------
+# 自动翻页跳全屏广告前，ad-sign/searchpstatp/sourcecdn 素材走 DIRECT 下载；
+# 只拦精确主机，不拦 byteimg/bytegecko 整后缀，不拦 api.iegadp.qq.com 以保留激励视频。
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+DOMAIN,lf3-ad.searchpstatp.com,REJECT
+DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
+DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
+DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
+# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；不拦 ads5 接口与 api.iegadp，保留激励视频
+DOMAIN,p26-orange-sign.byteimg.com,REJECT
+DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
+DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
+DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT
+DOMAIN,p1-luckycat.byteimg.com,REJECT
+DOMAIN,p3-luckycat.byteimg.com,REJECT
+DOMAIN,lf3-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,lf6-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,lf9-mgsdk-sign.dailygn.com,REJECT
+DOMAIN,lf26-stark-cdn.bdgp.cc,REJECT
+DOMAIN,lf-fe.fqnovelstatic.com,REJECT
+# 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀拦 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
+DOMAIN-SUFFIX,dailygn.com,REJECT
+DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT
+# 2026-12-22 10:52 日志：dailygn/ads 接口已拦，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
+DOMAIN,lf-sourcecdn-tos.bytegecko.com,REJECT
+DOMAIN-SUFFIX,ctydoh.cn,REJECT
+# 2026-12-22 11:37 日志：orange-sign 换 p3 前缀下载 246KB，补 p3/p6/p9 前缀 + bytescm/toutiaostatic 两个 tos 落地页主机（作者拍板）
+DOMAIN,p3-orange-sign.byteimg.com,REJECT
+DOMAIN,p6-orange-sign.byteimg.com,REJECT
+DOMAIN,p9-orange-sign.byteimg.com,REJECT
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT
+DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
+# 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
+DOMAIN,lf3-static.bytednsdoc.com,REJECT
+# 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
+DOMAIN-SUFFIX,smtcdns.com,REJECT
+DOMAIN-SUFFIX,smtcdns.net,REJECT
+# 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯广告接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
+DOMAIN,api.iegadp.qq.com,REJECT
+# 2026-12-22 作者拍板：听书页底部横幅图源一起拦（可能留白）
+DOMAIN,p3.douyinpic.com,REJECT
+DOMAIN,p11.douyinpic.com,REJECT
+DOMAIN,p3-aio.ecombdimg.com,REJECT
+DOMAIN,p26-item.ecombdimg.com,REJECT
+DOMAIN,p3-developer.bytemaimg.com,REJECT
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
+DOMAIN-KEYWORD,orange-sign,REJECT
+DOMAIN-KEYWORD,mgsdk-sign,REJECT
+DOMAIN-KEYWORD,luckycat,REJECT
+DOMAIN-KEYWORD,ad-sign,REJECT
+DOMAIN-KEYWORD,ads3,REJECT
+DOMAIN-KEYWORD,ads5,REJECT
+
+# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR、minigame/webcast-sign/章间 CDN（合并单版本时已并入，盯直播/短剧/小游戏）。非完全去广告。
+DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
+DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+DOMAIN,lf-fe2.fqnovelstatic.com,REJECT
+DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,zlink.ugsdk.cn,REJECT
+DOMAIN-SUFFIX,byteorge.com,REJECT
+# 2026-12-22 恢复批次（作者拍板）：67条版小火箭20:58-21:01一章内多次全屏+底部，日志空列表接口与reading-ad零请求、清理掉的gecko/tnc/abtest/bsync/pitaya/webcast/applog等全DIRECT，判断该批合起来有效，恢复埋点监控/功能配置批次与tnc/gecko/mssdk/polaris/abtest/bsync关键词（zlink已在借鉴批次不重复）；保留reading-ad/空列表/第一批域名/pstatp重写，空列表本轮未触发待实测；不恢复is/ichannel/i探针与任何QUIC拦截。非完全去广告，待复测。
+DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
+DOMAIN-SUFFIX,apm.snssdk.com,REJECT
+DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
+DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+DOMAIN,vc-brain.ndcpp.com,REJECT
+DOMAIN,vc-brain-v6.ndcpp.com,REJECT
+DOMAIN,vc-mirror-v6.ndcpp.com,REJECT
+DOMAIN,frontier-aweme.snssdk.com,REJECT
+DOMAIN,webcast5-open-lf.douyin.com,REJECT
+DOMAIN,mon.toutiaocloud.com,REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT
+DOMAIN,webcast3-open-lf.douyin.com,REJECT
+DOMAIN,mon.toutiaocloud.net,REJECT
+DOMAIN,pitaya.bytedance.com,REJECT
+DOMAIN,gecko5-jj.zijieapi.com,REJECT
+DOMAIN,gecko5-lf.zijieapi.com,REJECT
+DOMAIN,polaris5-normal-lf.zijieapi.com,REJECT
+DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
+DOMAIN,webcast.amemv.com,REJECT
+DOMAIN,ma.zijieapi.com,REJECT
+DOMAIN,bsync3-normal-lf.zijieapi.com,REJECT
+DOMAIN,gecko.zijieapi.com,REJECT
+DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT
+DOMAIN,timon.zijieapi.com,REJECT
+DOMAIN,aweme.snssdk.com,REJECT
+DOMAIN,isaas5-normal-lf.ecombdapi.com,REJECT
+DOMAIN,tnc0-aliec2.zijieapi.com,REJECT
+DOMAIN,tnc0-alisc1.zijieapi.com,REJECT
+DOMAIN-KEYWORD,tnc,REJECT
+DOMAIN-KEYWORD,gecko,REJECT
+DOMAIN-KEYWORD,mssdk,REJECT
+DOMAIN-KEYWORD,polaris,REJECT
+DOMAIN-KEYWORD,abtest,REJECT
+DOMAIN-KEYWORD,bsync,REJECT
+
+# 2026-12-22 合并单版本（作者拍板）：原规则版与脚本版合成为一个「番茄去广告」，规则取并集去重、冲突以脚本版设计为准（ad.zijieapi空列表+负向兜底、reading-ad、第一批、恢复批次）；本批为原规则版独有项并入（applog/misc埋点、章间CDN lf26/sjxydc/bdgp、webcast-open/webcast-sign、minigame、mon-misc、ug推送等，盯直播/短剧/小游戏/福利页）。明确不并入：bytegoofy整后缀、IP-CIDR、宽MitM、msync客服、微信登录、security/i-lq、yingt.fun、ndcpp整后缀、douyinliving整后缀、frontier100、商城资格图、ad.zijieapi整域REJECT（与空列表冲突）。QUIC拦截不加。非完全去广告，Loon最稳，空列表未触发待实测。
+DOMAIN,toblog.ctobsnssdk.com,REJECT
+DOMAIN-SUFFIX,mon.zijieapi.com,REJECT
+DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT
+DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT
+DOMAIN-KEYWORD,applog.zijieapi.com,REJECT
+DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT
+DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT
+DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT
+DOMAIN-SUFFIX,sjxydc.com,REJECT
+DOMAIN-SUFFIX,bdgp.cc,REJECT
+DOMAIN,webcast-open.douyin.com,REJECT
+DOMAIN,webcast5-open-hl.douyin.com,REJECT
+DOMAIN,p3-webcast-sign.douyinpic.com,REJECT
+DOMAIN,p11-webcast-sign.douyinpic.com,REJECT
+DOMAIN,p8-webcast-sign.douyinpic.com,REJECT
+DOMAIN,p9-webcast-sign.douyinpic.com,REJECT
+DOMAIN,minigame3-normal-lf.zijieapi.com,REJECT
+DOMAIN,minigame3-normal-hl.zijieapi.com,REJECT
+DOMAIN,minigame3-normal-lq.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-lf.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-hl.zijieapi.com,REJECT
+DOMAIN,minigame5-normal-lq.zijieapi.com,REJECT
+DOMAIN,mon11-misc-lf.fqnovel.com,REJECT
+DOMAIN,mon11-misc-hl.fqnovel.com,REJECT
+DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+DOMAIN,mon3-misc-lf.fqnovel.com,REJECT
+DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+
+# 注意：绝对不要 REJECT 下面这些，否则听书/阅读/图片直接坏掉
+#   fqnovelvod.com / ttplayer        （听书音频）
+#   api*-normal-*.fqnovel.com        （主 API）
+#   reading.snssdk.com               （H5 页面/接口）
+#   *.fqnovelpic.com / *.douyinpic.com / *.ecombdimg.com 及 byteimg.com 整后缀（封面/商品图；ad-sign 精确主机除外）
+#   imapi-oth.zijieapi.com           （客服/即时通讯）
+
+[Rewrite]
+# 广告接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_adblock.js 路径不重叠）+ pstatp 广告素材路径重写
+^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) _ reject
+^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ _ reject
+^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:obj|img)\/web\.business\.image\/.+ _ reject
+^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer _ reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from=ad _ reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
+^https?:\/\/.+\.(?:pglstatp-toutiao|pstatp)\.com\/(?:ad-app-package|ad)\/.+ _ reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package _ reject
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ _ reject
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 _ reject
+^https?:\/\/lf-cdn-tos\.bytescm\.com\/obj\/static\/ad _ reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-site-adstyle-public\/ _ reject
+^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
+^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
+^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
+
+[Script]
+
+# 信息流广告过滤：只匹配番茄接口，不碰即时通讯与图片/音频流量。
+# 脚本自托管于本仓库，带内容白名单与删空护栏。
+# Loon 3.5.1 (983) 起新脚本语法（作者 3.5.4 实测版本）；脚本本体与 QX/小火箭/Stash 共用同一份
+# 2026-12-22 Loon 临时 all/debug 抓结构已撤回，恢复纯 filter；脚本已精简为只过滤可达信息流。更新插件不等于刷新脚本，脚本 URL 版本参已更新
+response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g") with tag="番茄信息流广告过滤", timeout=30, requires_body=true
+# 广告接口空列表：http-request 阶段返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
+request if ${url} ~= /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/ then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g") with tag="番茄广告空列表", timeout=10
+
+[MITM]
+
+# 只解密番茄接口与窄加的广告接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、*.pglstatp-toutiao.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 探针实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_adblock.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
+hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, *.pglstatp-toutiao.com, gurd.snssdk.com, *.pangolin-sdk-toutiao.com, adim.pinduoduo.com, lf-cdn-tos.bytescm.com

@@ -30,7 +30,7 @@ if __name__ == "__main__":
     unittest.main()
 
 class TestFanqieScript(unittest.TestCase):
-    """fanqie_ad_filter.js 回归测试（node 模拟 QX 环境）。
+    """fanqie_adblock.js 过滤分支回归测试（node 模拟 QX 环境）。
 
     2026-12-22 实测教训：单对象置空误伤章节数据对象导致每本书加载失败，
     故章节/详情数据保留是硬性用例。
@@ -49,7 +49,7 @@ console.log(out.body||global.$response.body);
             r, p = os.path.join(d, 'r.js'), os.path.join(d, 'p.json')
             open(r, 'w').write(runner); open(p, 'w').write(json.dumps(payload))
             js = str(pathlib.Path(__file__).resolve().parent.parent /
-                     'FanQieNovel/Script/fanqie_ad_filter.js')
+                     'FanQieNovel/fanqie_adblock.js')
             res = subprocess.run(['node', r, js, p], capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
             return json.loads(res.stdout.strip().splitlines()[-1])
@@ -83,12 +83,12 @@ console.log(out.body||global.$response.body);
 
 
 class TestEmptyAdScript(unittest.TestCase):
-    """empty_ad.js：广告路径返回空 JSON，激励放行，普通路径不碰。"""
+    """fanqie_adblock.js 空列表分支：广告路径返回空 JSON，激励放行，普通路径不碰。"""
 
     def run_empty(self, url, qx=False):
         import json, subprocess
         js = (pathlib.Path(__file__).resolve().parent.parent /
-              "FanQieNovel/Script/empty_ad.js").read_text(encoding="utf-8")
+              "FanQieNovel/fanqie_adblock.js").read_text(encoding="utf-8")
         harness = (
             "global.$request={url:%s};"
             "global.$notification={post:()=>{throw new Error('no notify')}};"

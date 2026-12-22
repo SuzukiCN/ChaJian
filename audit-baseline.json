@@ -1,267 +1,147 @@
 [
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
-    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
+    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
-    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+    "rule": "DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,gecko,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelFL.snippet",
     "kind": "shadowed",
     "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelFL.snippet",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
     "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
-    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+    "rule": "DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,gecko,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelLoon.plugin",
     "kind": "shadowed",
     "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
     "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
-    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+    "rule": "DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,gecko,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelShadowrocket.module",
     "kind": "shadowed",
     "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
     "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
-    "rule": "DOMAIN,p1-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
+    "rule": "DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT",
+    "covered_by": "DOMAIN-KEYWORD,gecko,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-luckycat.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,luckycat.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT",
-    "covered_by": "DOMAIN-KEYWORD,mgsdk-sign.byteimg.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-hl.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,mon11-misc-lq.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT"
   },
   {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "file": "FanQieNovel/FanQieNovelStash.stoverride",
     "kind": "shadowed",
     "rule": "DOMAIN,mon3-misc-lf.fqnovel.com,REJECT",
     "covered_by": "DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
-    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
-    "kind": "shadowed",
-    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
-    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
-    "kind": "shadowed",
-    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
-    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
-    "kind": "shadowed",
-    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
-    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
-  },
-  {
-    "file": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
-    "kind": "shadowed",
-    "rule": "DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT",
-    "covered_by": "DOMAIN-SUFFIX,dailygn.com,REJECT"
   },
   {
     "file": "OKX/OKXQuantumultX.snippet",

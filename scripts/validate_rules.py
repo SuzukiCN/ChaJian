@@ -28,10 +28,10 @@ def rewrites(path):
     return out
 
 FAN = {
-    "QX": "FanQieNovel/Rule/FanQieNovelFL.snippet",
-    "Loon": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "Shadowrocket": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "Stash": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "QX": "FanQieNovel/FanQieNovelFL.snippet",
+    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
 }
 OKX = {
     "QX": "OKX/OKXQuantumultX.snippet",
@@ -40,10 +40,10 @@ OKX = {
     "Stash": "OKX/OKXStash.stoverride",
 }
 RW = {
-    "QX": "FanQieNovel/Rule/FanQieNovelCX.qxrewrite",
-    "Loon": "FanQieNovel/Rule/FanQieNovelLoon.plugin",
-    "Shadowrocket": "FanQieNovel/Rule/FanQieNovelShadowrocket.module",
-    "Stash": "FanQieNovel/Rule/FanQieNovelStash.stoverride",
+    "QX": "FanQieNovel/FanQieNovelCX.qxrewrite",
+    "Loon": "FanQieNovel/FanQieNovelLoon.plugin",
+    "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
+    "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
 }
 REDLINE = {"bytedance.com", "zijieapi.com", "i.snssdk.com", "is.snssdk.com",
            "fqnovelvod.com", "p3-reading-sign.fqnovelpic.com"}
@@ -65,15 +65,8 @@ def check_group(name, files):
 
 fan = check_group("番茄", FAN)
 okx = check_group("OKX", OKX)
-SCRIPT = {
-    "QX": "FanQieNovel/Script/FanQieNovelQXScriptFL.snippet",
-    "Loon": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
-    "Shadowrocket": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
-    "Stash": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
-}
-script = check_group("番茄脚本版", SCRIPT)
 
-bad = [x for x in fan + script if x[1] in REDLINE]
+bad = [x for x in fan if x[1] in REDLINE]
 if bad:
     errors.append(f"番茄规则混入红线域名: {bad}")
 
@@ -85,26 +78,12 @@ for k, v in rw.items():
     if set(v) != set(rw["QX"]):
         errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
 
-# 脚本版重写四边一致（ad 其余路径 reject 兜底 + pstatp 路径重写）+ 双脚本引用
-RW_SCRIPT = {
-    "QX": "FanQieNovel/Script/FanQieNovelQXScriptCX.qxrewrite",
-    "Loon": "FanQieNovel/Script/FanQieNovelLoonScript.plugin",
-    "Shadowrocket": "FanQieNovel/Script/FanQieNovelShadowrocketScript.module",
-    "Stash": "FanQieNovel/Script/FanQieNovelStashScript.stoverride",
-}
-rw_script = {k: rewrites(v) for k, v in RW_SCRIPT.items()}
-for k, v in rw_script.items():
-    dups = [x for x, c in Counter(v).items() if c > 1]
-    if dups:
-        errors.append(f"脚本版重写 {k} 有重复: {dups}")
-    if v != rw_script["QX"]:
-        errors.append(f"脚本版重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw_script['QX']))} 少 {sorted(set(rw_script['QX'])-set(v))}")
-    text = (ROOT / RW_SCRIPT[k]).read_text(encoding="utf-8")
-    for js in ("fanqie_ad_filter.js", "empty_ad.js"):
-        if js not in text:
-            errors.append(f"脚本版 {k} 未引用 {js}")
-if not (ROOT / "FanQieNovel/Script/empty_ad.js").exists():
-    errors.append("empty_ad.js 不存在")
+# 单脚本引用检查：四边均指向 fanqie_adblock.js
+for k, path in RW.items():
+    if "fanqie_adblock.js" not in (ROOT / path).read_text(encoding="utf-8"):
+        errors.append(f"番茄 {k} 未引用 fanqie_adblock.js")
+if not (ROOT / "FanQieNovel/fanqie_adblock.js").exists():
+    errors.append("fanqie_adblock.js 不存在")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
@@ -115,13 +94,11 @@ if not m or int(m.group(1)) != len(okx):
     errors.append(f"README OKX 条数与实际不符: 实际 {len(okx)}")
 
 # 说明同步检查：README 里的 raw 链接必须对应仓库内真实文件，条数口径不许过期
-for doc in ("README.md", "FanQieNovel/README.md", "FanQieNovel/Script/README.md", "FanQieNovel/Rule/README.md"):
+for doc in ("README.md", "FanQieNovel/README.md"):
     text = (ROOT / doc).read_text(encoding="utf-8")
     for link in re.findall(r"raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/([^)\s`]+)", text):
         if not (ROOT / link).exists():
             errors.append(f"{doc} 链接指向不存在的文件: {link}")
-    if "与 92 条规则版" in text or "与 88 条规则版" in text or "与 87 条规则版" in text:
-        errors.append(f"{doc} 条数口径过期（应为 94 条规则版）")
 
 # 串联审计/扫描/测试（已有 Actions 工作流只跑本脚本，一并覆盖）
 import os, subprocess
@@ -140,4 +117,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"校验通过: 番茄规则版 {len(fan)} 条 + {len(rw['QX'])} 条重写, 脚本版 {len(script)} 条 + {len(rw_script["QX"])} 条重写, OKX {len(okx)} 条, 四边一致无重复")
+print(f"校验通过: 番茄去广告 {len(fan)} 条 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")
