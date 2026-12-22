@@ -141,6 +141,20 @@ DOMAIN-KEYWORD,tnc0,REJECT
 # 2026-12-22 关键词优先级临时实验版：82 条版 16:46 底部广告与全屏一前一后仍出，tnc0 两条精确主机命中 REJECT（alisc1 7 条、aliec2 2 条）、关键词未单独命中无法判优先级；作者拍板删 tnc0-aliec2/tnc0-alisc1 两条精确、只留 tnc0 关键词测一轮小火箭关键词是否抢得过基础配置后缀直连，测完恢复精确（或按结果批量关键词兜底）；同批补 16:46 日志新直连嫌疑 zlink.ugsdk.cn、isaas5-normal-lf.ecombdapi.com 两条精确主机，条数仍 82 条，待复测，未解决
 DOMAIN,zlink.ugsdk.cn,REJECT
 DOMAIN,isaas5-normal-lf.ecombdapi.com,REJECT
+# 2026-12-22 17:31 底部广告、17:32 全屏仍出，tnc0 本轮无请求、关键词优先级未判出；作者拍板恢复 tnc0-aliec2/tnc0-alisc1 两条精确主机（tnc0 关键词保留），并批量加 gecko/mssdk/polaris/abtest/bsync/orange-sign/mgsdk-sign/luckycat/ad-sign/ads3/ads5 共 11 条关键词兜底（不加 webcast/sourcecdn，此前误伤直播短剧已撤），精确+关键词双保险，82+2+11=95 条，待复测，未解决
+DOMAIN,tnc0-aliec2.zijieapi.com,REJECT
+DOMAIN,tnc0-alisc1.zijieapi.com,REJECT
+DOMAIN-KEYWORD,gecko,REJECT
+DOMAIN-KEYWORD,mssdk,REJECT
+DOMAIN-KEYWORD,polaris,REJECT
+DOMAIN-KEYWORD,abtest,REJECT
+DOMAIN-KEYWORD,bsync,REJECT
+DOMAIN-KEYWORD,orange-sign,REJECT
+DOMAIN-KEYWORD,mgsdk-sign,REJECT
+DOMAIN-KEYWORD,luckycat,REJECT
+DOMAIN-KEYWORD,ad-sign,REJECT
+DOMAIN-KEYWORD,ads3,REJECT
+DOMAIN-KEYWORD,ads5,REJECT
 
 # 注意：绝对不要 REJECT 下面这些，否则听书/阅读/图片直接坏掉
 #   fqnovelvod.com / ttplayer        （听书音频）

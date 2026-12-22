@@ -1,4 +1,4 @@
-; 番茄去广告（脚本版）分流 82 条（2026-12-22）
+; 番茄去广告（脚本版）分流 95 条（2026-12-22）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 与 110 条规则版二选一，不要同时开；脚本在 FanQieNovelQXScriptCX.qxrewrite
 host-suffix, pangolin-sdk-toutiao.com, reject
@@ -99,3 +99,17 @@ host-keyword, tnc0, reject
 ; 2026-12-22 关键词优先级临时实验版：82 条版 16:46 底部广告与全屏一前一后仍出，tnc0 两条精确主机命中 REJECT（alisc1 7 条、aliec2 2 条）、关键词未单独命中无法判优先级；作者拍板删 tnc0-aliec2/tnc0-alisc1 两条精确、只留 tnc0 关键词测一轮小火箭关键词是否抢得过基础配置后缀直连，测完恢复精确（或按结果批量关键词兜底）；同批补 16:46 日志新直连嫌疑 zlink.ugsdk.cn、isaas5-normal-lf.ecombdapi.com 两条精确主机，条数仍 82 条，待复测，未解决
 host, zlink.ugsdk.cn, reject
 host, isaas5-normal-lf.ecombdapi.com, reject
+; 2026-12-22 17:31 底部广告、17:32 全屏仍出，tnc0 本轮无请求、关键词优先级未判出；作者拍板恢复 tnc0-aliec2/tnc0-alisc1 两条精确主机（tnc0 关键词保留），并批量加 gecko/mssdk/polaris/abtest/bsync/orange-sign/mgsdk-sign/luckycat/ad-sign/ads3/ads5 共 11 条关键词兜底（不加 webcast/sourcecdn，此前误伤直播短剧已撤），精确+关键词双保险，82+2+11=95 条，待复测，未解决
+host, tnc0-aliec2.zijieapi.com, reject
+host, tnc0-alisc1.zijieapi.com, reject
+host-keyword, gecko, reject
+host-keyword, mssdk, reject
+host-keyword, polaris, reject
+host-keyword, abtest, reject
+host-keyword, bsync, reject
+host-keyword, orange-sign, reject
+host-keyword, mgsdk-sign, reject
+host-keyword, luckycat, reject
+host-keyword, ad-sign, reject
+host-keyword, ads3, reject
+host-keyword, ads5, reject
