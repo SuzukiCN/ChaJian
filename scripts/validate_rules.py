@@ -46,7 +46,7 @@ RW = {
     "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
 }
 # 红线按类型判定：整后缀/宽关键词拦 bytedance/zijieapi/fqnovelvod/snssdk 全域，
-# 精确主机拦 i/is/ichannel 探针与封面图源。子域精确规则（如 ads.zijieapi.com）不在红线内。
+# 精确主机拦 i/is/ichannel 测试项与封面图源。子域精确规则（如 ads.zijieapi.com）不在红线内。
 REDLINE_SUFFIX = {"bytedance.com", "zijieapi.com", "fqnovelvod.com", "snssdk.com",
                   "i.snssdk.com", "is.snssdk.com", "ichannel.snssdk.com"}
 REDLINE_KEYWORD = {"bytedance", "zijieapi", "fqnovelvod", "snssdk"}
@@ -91,22 +91,22 @@ for k, v in rw.items():
     if set(v) != set(rw["QX"]):
         errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
 
-# 单脚本引用检查：四边均指向同一 fanqie_adblock.js URL 路径且版本参一致
-SCRIPT_URL = re.compile(r"https://raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock\.js\?v=([A-Za-z0-9]+)")
+# 单脚本引用检查：四边均指向同一 fanqie_filter.js URL 路径且版本参一致
+SCRIPT_URL = re.compile(r"https://raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter\.js\?v=([A-Za-z0-9]+)")
 versions = set()
 for k, path in RW.items():
     text = (ROOT / path).read_text(encoding="utf-8")
     found = SCRIPT_URL.findall(text)
     if not found:
-        errors.append(f"番茄 {k} 未引用 fanqie_adblock.js 完整 URL（路径/版本参）")
-    url_refs = re.findall(r"https?://\S*fanqie_adblock\.js\S*", text)
+        errors.append(f"番茄 {k} 未引用 fanqie_filter.js 完整 URL（路径/版本参）")
+    url_refs = re.findall(r"https?://\S*fanqie_filter\.js\S*", text)
     if len(url_refs) != len(found):
-        errors.append(f"番茄 {k} 有 fanqie_adblock.js URL 不是完整形式: {url_refs}")
+        errors.append(f"番茄 {k} 有 fanqie_filter.js URL 不是完整形式: {url_refs}")
     versions.update(found)
 if len(versions) > 1:
-    errors.append(f"fanqie_adblock.js 版本参四边不一致: {sorted(versions)}")
-if not (ROOT / "FanQieNovel/fanqie_adblock.js").exists():
-    errors.append("fanqie_adblock.js 不存在")
+    errors.append(f"fanqie_filter.js 版本参四边不一致: {sorted(versions)}")
+if not (ROOT / "FanQieNovel/fanqie_filter.js").exists():
+    errors.append("fanqie_filter.js 不存在")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
@@ -140,4 +140,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"校验通过: 番茄去广告 {len(fan)} 条 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")
+print(f"校验通过: 番茄过滤 {len(fan)} 条 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")

@@ -28,7 +28,7 @@ class TestSyncGuard(unittest.TestCase):
 
 
 class TestFanqieScript(unittest.TestCase):
-    """fanqie_adblock.js 过滤分支回归测试（node 模拟 QX 环境）。
+    """fanqie_filter.js 过滤分支回归测试（node 模拟 QX 环境）。
 
     2026-12-22 实测教训：单对象置空误伤章节数据对象导致每本书加载失败，
     故章节/详情数据保留是硬性用例。
@@ -47,7 +47,7 @@ console.log(out.body||global.$response.body);
             r, p = os.path.join(d, 'r.js'), os.path.join(d, 'p.json')
             open(r, 'w').write(runner); open(p, 'w').write(json.dumps(payload))
             js = str(pathlib.Path(__file__).resolve().parent.parent /
-                     'FanQieNovel/fanqie_adblock.js')
+                     'FanQieNovel/fanqie_filter.js')
             res = subprocess.run(['node', r, js, p], capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
             return json.loads(res.stdout.strip().splitlines()[-1])
@@ -57,7 +57,7 @@ console.log(out.body||global.$response.body);
         self.assertEqual(out['data']['content'], '正文')
 
     def test_single_object_and_switches_untouched(self):
-        # 2026-12-22 实测导致章节异常，单对象置空/广告开关已停用
+        # 2026-12-22 实测导致章节异常，单对象置空/推广开关已停用
         out = self.run_script({'data': {'splash_ad': {'is_ad': 1},
                                         'ad_enable': True, 'reward_enable': True}})
         self.assertEqual(out['data']['splash_ad'], {'is_ad': 1})
@@ -81,12 +81,12 @@ console.log(out.body||global.$response.body);
 
 
 class TestEmptyAdScript(unittest.TestCase):
-    """fanqie_adblock.js 空列表分支：广告路径返回空 JSON，激励放行，普通路径不碰。"""
+    """fanqie_filter.js 空列表分支：推广路径返回空 JSON，激励放行，普通路径不碰。"""
 
     def run_empty(self, url, qx=False):
         import json, subprocess
         js = (pathlib.Path(__file__).resolve().parent.parent /
-              "FanQieNovel/fanqie_adblock.js").read_text(encoding="utf-8")
+              "FanQieNovel/fanqie_filter.js").read_text(encoding="utf-8")
         harness = (
             "global.$request={url:%s};"
             "global.$notification={post:()=>{throw new Error('no notify')}};"

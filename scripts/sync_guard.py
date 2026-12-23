@@ -28,7 +28,7 @@ def main(argv):
     floor = int(argv[3]) if len(argv) > 3 else 0
     problem = check(old, new, floor)
     if problem:
-        print("护栏拦截:", problem)
+        print("护栏提示:", problem)
         return 1
     print(f"护栏通过: {old} -> {new}")
     return 0

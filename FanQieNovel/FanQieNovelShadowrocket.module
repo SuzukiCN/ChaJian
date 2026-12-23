@@ -1,21 +1,21 @@
-#!name=番茄去广告
-#!desc=143 条规则 + 12 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏广告，非完全去广告，Loon最稳。
+#!name=番茄过滤
+#!desc=143 条规则 + 12 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏推广，非完全过滤，Loon最稳。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
-# 借鉴 taiji951906413/loon-resource 的番茄系去广告，按作者实测副作用修复后自托管。
+# 借鉴 taiji951906413/loon-resource 的番茄系过滤，按作者实测副作用修复后自托管。
 # 2026-12-22 起规则版与脚本版已合成为单一版本，旧 Rule/ 与 Script/ 链接停用，请迁移到 FanQieNovel/ 下新链接，不要与旧版同时开。
 
 [Rule]
-# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
+# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 处理不可用、已撤，不要再加
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,oceanengine.com,REJECT
 DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
-# 2026-12-22 清理收尾曾删除未证实批次，后因 67 条版频率升高已恢复保留（见恢复批次注释）；is/ichannel/i MitM 探针已撤。主接口证书校验/QUIC 绕过脚本，规则是主力，脚本只过滤可达信息流；非完全去广告。
+# 2026-12-22 清理收尾曾删除未证实批次，后因 67 条版频率升高已恢复保留（见恢复批次注释）；is/ichannel/i MitM 测试项已撤。主接口证书校验/QUIC 不走脚本，规则是主力，脚本只过滤可达信息流；非完全过滤。
 DOMAIN-SUFFIX,pangle.io,REJECT
-# 2026-12-22 QX 日志实测的听书全屏广告素材精确主机；api.iegadp.qq.com 现已 REJECT，领听书时长实测正常
+# 2026-12-22 QX 日志实测的听书全屏推广素材精确主机；api.iegadp.qq.com 现已 REJECT，领听书时长实测正常
 DOMAIN,p3-ad-sign.byteimg.com,REJECT
 DOMAIN,p6-ad-sign.byteimg.com,REJECT
 DOMAIN,p9-ad-sign.byteimg.com,REJECT
@@ -47,13 +47,13 @@ DOMAIN,p6-orange-sign.byteimg.com,REJECT
 DOMAIN,p9-orange-sign.byteimg.com,REJECT
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT
 DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
-# 2026-12-22 11:57 日志：素材主机已拦净，广告配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+# 2026-12-22 11:57 日志：素材主机已拦净，推广配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
 DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
 DOMAIN,lf3-static.bytednsdoc.com,REJECT
 # 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
 DOMAIN-SUFFIX,smtcdns.com,REJECT
 DOMAIN-SUFFIX,smtcdns.net,REJECT
-# 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯广告接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
+# 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯推广接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
 DOMAIN,api.iegadp.qq.com,REJECT
 # 2026-12-22 作者拍板：听书页底部横幅图源一起拦（可能留白）
 DOMAIN,p3.douyinpic.com,REJECT
@@ -76,7 +76,7 @@ DOMAIN-KEYWORD,ad-sign,REJECT
 DOMAIN-KEYWORD,ads3,REJECT
 DOMAIN-KEYWORD,ads5,REJECT
 
-# 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志观察 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全去广告。
+# 2026-12-22 借鉴批次（作者拍板，除推广域 QUIC 处理外都加）：reading-ad 推广视频域关键词（alanbulan 红果日志观察 -reading-ad.qznovelvod.com 推广视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批推广素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 推广接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_filter.js 对 ad.zijieapi.com 推广路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：推广域 QUIC 处理、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全过滤。
 DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -87,7 +87,7 @@ DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
 DOMAIN,activity-ag.awemeughun.com,REJECT
 DOMAIN,zlink.ugsdk.cn,REJECT
 DOMAIN-SUFFIX,byteorge.com,REJECT
-# 2026-12-22 恢复批次（作者拍板）：67条版小火箭20:58-21:01一章内多次全屏+底部，日志空列表接口与reading-ad零请求、清理掉的gecko/tnc/abtest/bsync/pitaya/webcast/applog等全DIRECT，判断该批合起来有效，恢复埋点监控/功能配置批次与tnc/gecko/mssdk/polaris/abtest/bsync关键词（zlink已在借鉴批次不重复）；保留reading-ad/空列表/第一批域名/pstatp重写，空列表本轮未触发待实测；不恢复is/ichannel/i探针与任何QUIC拦截。非完全去广告，待复测。
+# 2026-12-22 恢复批次（作者拍板）：67条版小火箭20:58-21:01一章内多次全屏+底部，日志空列表接口与reading-ad零请求、清理掉的gecko/tnc/abtest/bsync/pitaya/webcast/applog等全DIRECT，判断该批合起来有效，恢复日志统计/功能配置批次与tnc/gecko/mssdk/polaris/abtest/bsync关键词（zlink已在借鉴批次不重复）；保留reading-ad/空列表/第一批域名/pstatp重写，空列表本轮未触发待实测；不恢复is/ichannel/i测试项与任何QUIC处理。非完全过滤，待复测。
 DOMAIN-SUFFIX,mon.snssdk.com,REJECT
 DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
 DOMAIN-SUFFIX,apm.snssdk.com,REJECT
@@ -125,7 +125,7 @@ DOMAIN-KEYWORD,polaris,REJECT
 DOMAIN-KEYWORD,abtest,REJECT
 DOMAIN-KEYWORD,bsync,REJECT
 
-# 2026-12-22 合并单版本（作者拍板）：原规则版与脚本版合成为一个「番茄去广告」，规则取并集去重、冲突以脚本版设计为准（ad.zijieapi空列表+负向兜底、reading-ad、第一批、恢复批次）；本批为原规则版独有项并入（applog/misc埋点、章间CDN lf26/sjxydc/bdgp、webcast-open/webcast-sign、minigame、mon-misc、ug推送等，盯直播/短剧/小游戏/福利页）。明确不并入：bytegoofy整后缀、IP-CIDR、宽MitM、msync客服、微信登录、security/i-lq、yingt.fun、ndcpp整后缀、douyinliving整后缀、frontier100、商城资格图、ad.zijieapi整域REJECT（与空列表冲突）。QUIC拦截不加。非完全去广告，Loon最稳，空列表未触发待实测。
+# 2026-12-22 合并单版本（作者拍板）：原规则版与脚本版合成为一个「番茄过滤」，规则取并集去重、冲突以脚本版设计为准（ad.zijieapi空列表+负向兜底、reading-ad、第一批、恢复批次）；本批为原规则版独有项并入（applog/misc日志、章间CDN lf26/sjxydc/bdgp、webcast-open/webcast-sign、minigame、mon-misc、ug推送等，盯直播/短剧/小游戏/福利页）。明确不并入：bytegoofy整后缀、IP-CIDR、宽MitM、msync客服、微信登录、security/i-lq、yingt.fun、ndcpp整后缀、douyinliving整后缀、frontier100、商城资格图、ad.zijieapi整域REJECT（与空列表冲突）。QUIC处理不加。非完全过滤，Loon最稳，空列表未触发待实测。
 DOMAIN,toblog.ctobsnssdk.com,REJECT
 DOMAIN-SUFFIX,mon.zijieapi.com,REJECT
 DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT
@@ -157,7 +157,7 @@ DOMAIN,mon11-misc-hl.fqnovel.com,REJECT
 DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
 DOMAIN,mon3-misc-lf.fqnovel.com,REJECT
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
-# 2026-12-24 观察批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长时观察的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全去广告。
+# 2026-12-24 观察批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长时观察的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全过滤。
 DOMAIN-SUFFIX,dirvt.com,REJECT
 DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
 DOMAIN-SUFFIX,ydycdn.cn,REJECT
@@ -169,7 +169,7 @@ DOMAIN-SUFFIX,ldhy.click,REJECT
 DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 [URL Rewrite]
-# 广告接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_adblock.js 路径不重叠）+ pstatp 广告素材路径重写
+# 推广接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_filter.js 路径不重叠）+ pstatp 推广素材路径重写
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) - reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ - reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ - reject
@@ -184,11 +184,11 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ - reject
 
 [Script]
-# 单脚本信息流过滤 + 广告接口空列表（2026-12-22 刷新脚本 URL 后实测听 4 章无第三方全屏/底部广告）；声明按已在 Shadowrocket 2.2.93 真机跑通的 SiriLLM sgmodule 样式对齐（英文名/斜杠转义/requires-body=true/max-size 正数/engine 末尾）；script-update-interval=3600 防脚本缓存长期不刷新
-FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=3600
-# 广告接口空列表：http-request 阶段返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
-FanQieEmptyAd = type=http-request,pattern=^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/),script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_adblock.js?v=20261222g,timeout=30,engine=webview,script-update-interval=3600
+# 单脚本信息流过滤 + 推广接口空列表（2026-12-22 刷新脚本 URL 后实测听 4 章无第三方全屏/底部推广）；声明按已在 Shadowrocket 2.2.93 真机跑通的 SiriLLM sgmodule 样式对齐（英文名/斜杠转义/requires-body=true/max-size 正数/engine 末尾）；script-update-interval=3600 防脚本缓存长期不刷新
+FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=3600
+# 推广接口空列表：http-request 阶段返回空 JSON，激励放行（借鉴 sweliar/aixi134，未真机实测）
+FanQieEmptyList = type=http-request,pattern=^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/),script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,timeout=30,engine=webview,script-update-interval=3600
 
 [MITM]
-# 只解密番茄接口与窄加的广告接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 探针实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_adblock.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
+# 只解密番茄接口与窄加的推广接口/素材域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 测试项实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_filter.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
 hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, gurd.snssdk.com, adim.pinduoduo.com

@@ -12,13 +12,13 @@
   - 游客态：开屏、书城信息流、书籍详情、阅读翻页、听书、短剧、福利页、清缓存后重进（两轮）。
   - 登录态：开屏、书城、阅读翻页（80 页以上）、听书播放与切章、短剧、福利页、清缓存后重进。
   - 长抓（2026-12-23 晚至 12-24 02:00）：登录态听书 + 阅读，约 15 分钟换一本书，约 30 分钟清缓存、关软件重进，循环多轮至凌晨 2 点。
-- 对比结论：登录态比游客态多出章间视频素材预取（dirvt 系列）与短剧段 PCDN 素材域名；广告配置域名 `ads5-normal-hl.zijieapi.com` 两种状态、每次清缓存后均出现。
+- 对比结论：登录态比游客态多出章间视频素材预取（dirvt 系列）与短剧段 PCDN 素材域名；推广配置域名 `ads5-normal-hl.zijieapi.com` 两种状态、每次清缓存后均出现。
 
-## 广告与素材域名
+## 推广与素材域名
 
 | 域名 | 出现场景 | 观察流量 |
 |---|---|---|
-| `ads5-normal-hl.zijieapi.com` | 游客/登录/清缓存必现，广告配置 | 每轮均出现 |
+| `ads5-normal-hl.zijieapi.com` | 游客/登录/清缓存必现，推广配置 | 每轮均出现 |
 | `*.dirvt.com` | 登录听书/阅读章间视频素材，ed/ep 子域成串出现 | 单段 ed9 7.18–17.95MB |
 | `*.qrstuvwxyzab.com` | PCDN 素材，随机数字子域 | 单连接 694.58MB；游客段 6.85MB |
 | `*.ydycdn.cn` | PCDN 素材轮换 | 短剧段单条 10.17MB，游客段多条合计 25MB 以上 |
@@ -29,10 +29,10 @@
 | `*.ldhy.click` | 素材域名 | 单条 5.32MB |
 | `*.ecombdapi.com` | 电商推广（isaas5/ecom3/ecom5/ecset3/ecset5） | 开屏/福利/清缓存均现 |
 | `*.sjxydc.com` | 章间 CDN | 登录短剧段 6.03MB |
-| `gecko5-hl.zijieapi.com` | 广告 SDK 通道 | 长抓段 1.19MB |
+| `gecko5-hl.zijieapi.com` | 推广 SDK 通道 | 长抓段 1.19MB |
 | `lf26-cdn-tos.bytegecko.com` | 章间素材 CDN | 登录段出现 |
-| `frontier100-toutiao-hl.fqnovel.com` | 长连接推送 | 游客/清缓存出现，未拦截 |
-| `pull-*.douyincdn.com` / `*.douyinliving.com` | 直播拉流预解析 | 登录听书段多条，未整后缀拦截 |
+| `frontier100-toutiao-hl.fqnovel.com` | 长连接推送 | 游客/清缓存出现，未处理 |
+| `pull-*.douyincdn.com` / `*.douyinliving.com` | 直播拉流预解析 | 登录听书段多条，未整后缀处理 |
 
 ## 2026-12-24 已新增的 9 条规则（134 → 143 条）
 
@@ -60,7 +60,7 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 - 短剧视频源：`*-reading-video.fqnovelvod.com`
 - 静态资源：`*.fqnovelstatic.com`
 
-## SDK / 日志 / 其他域名（记录备查，未拦截）
+## SDK / 日志 / 其他域名（记录备查，未处理）
 
 - `is/is-hl/i-hl/ichannel/reading-hl.snssdk.com`、`security.snssdk.com`
 - `mssdk3-normal-*.zijieapi.com`、`bsync3-normal-hl.zijieapi.com`、`polaris3-normal-hl.zijieapi.com`、`tnc0-alisc1.zijieapi.com`、`abtest3-misc-lq.zijieapi.com`、`vod-settings.bytedanceapi.com`
@@ -70,9 +70,9 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 - 本记录来自 Android 模拟器观察；iOS 端是否走相同素材域名，需在 iPhone 上短验确认。
 - PCDN 素材后缀会轮换，本文记录的是 2026-12-23/24 抓到的后缀，不保证长期不变。
-- 未触发的广告形态：开屏广告、阅读全屏插屏、底部横幅、激励视频、红包弹窗在本次观察中均未实际弹出，相关域名可能未被记录到。
+- 未触发的推广形态：开屏推广、阅读全屏插屏、底部横幅、激励视频、红包弹窗在本次观察中均未实际弹出，相关域名可能未被记录到。
 - 观察只解析 DNS 与 TLS SNI，未解密 HTTPS 内容；域名归属判断依据出现场景与流量规模。
 
 ## 免责备注
 
-本记录为个人学习研究记录，非番茄小说或相关公司官方发布，与官方无关。文中域名来自对公开网络请求的观察（DNS 查询与 TLS SNI），未解密 HTTPS 内容，不含账号、手机号等个人隐私信息。本记录不保证完全去广告，也不保证长期有效；据此使用规则的后果由使用者自行承担。
+本记录为个人学习研究记录，非番茄小说或相关公司官方发布，与官方无关。文中域名来自对公开网络请求的观察（DNS 查询与 TLS SNI），未解密 HTTPS 内容，不含账号、手机号等个人隐私信息。本记录不保证完全过滤，也不保证长期有效；据此使用规则的后果由使用者自行承担。
