@@ -1,7 +1,7 @@
 /**
  * fanqie_filter.js — 番茄过滤单脚本（ChaJian 合并版）
  *
- * 2026-12-22 原 fanqie_ad_filter.js（信息流过滤）与 empty_ad.js（推广接口
+ * 2026-12-22 原 旧过滤脚本（信息流过滤）与 旧空列表脚本（推广接口
  * 空列表）合并为单文件，按阶段分支：
  *   http-response：过滤可达信息流接口带推广标记的条目，带书籍/剧集/章节/
  *     音频标识的内容一律保留，过滤会删空列表（>=3 项）时原样放行；
@@ -17,7 +17,7 @@
  * 作者：Suzuki
  */
 
-const AD_FLAG_KEYS = [
+const PROMO_FLAG_KEYS = [
   "is_ad", "isAd", "is_advert", "isAdvert", "is_advertisement", "isAdvertisement",
   "ad_info", "adInfo", "ad_data", "adData", "ad_extra", "adExtra",
   "ad_id", "adId", "ad_type", "adType", "adv_info", "advInfo",
@@ -30,7 +30,7 @@ const TYPE_KEYS = [
   "card_type", "cardType", "content_type", "contentType",
   "render_type", "renderType", "type"
 ];
-const AD_TYPE_VALUES = [
+const PROMO_TYPE_VALUES = [
   "ad", "adv", "advert", "advertisement", "ad_card", "adcard", "ad_cell",
   "commercial", "promotion", "promoted", "sponsor", "sponsored"
 ];
@@ -52,12 +52,12 @@ function looksLikeAd(o) {
   for (let i = 0; i < CONTENT_KEYS.length; i++) {
     if (truthy(o[CONTENT_KEYS[i]])) return false;
   }
-  for (let i = 0; i < AD_FLAG_KEYS.length; i++) {
-    if (truthy(o[AD_FLAG_KEYS[i]])) return true;
+  for (let i = 0; i < PROMO_FLAG_KEYS.length; i++) {
+    if (truthy(o[PROMO_FLAG_KEYS[i]])) return true;
   }
   for (let i = 0; i < TYPE_KEYS.length; i++) {
     const v = o[TYPE_KEYS[i]];
-    if (typeof v === "string" && AD_TYPE_VALUES.indexOf(v.toLowerCase()) >= 0) return true;
+    if (typeof v === "string" && PROMO_TYPE_VALUES.indexOf(v.toLowerCase()) >= 0) return true;
   }
   return !!(o.ad && typeof o.ad === "object" && Object.keys(o.ad).length > 0);
 }
@@ -104,7 +104,7 @@ const EMPTY_BODY = JSON.stringify({
 // 激励/领时长接口：放行
 const INCENTIVE_RE = /^https?:\/\/ad\.zijieapi\.com\/api\/(?:ad\/v1\/(?:inspire|inspire_preload|inspire_send)|incentive\/)/;
 // 推广接口路径：返回空列表
-const AD_PATH_RE = /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/;
+const PROMO_PATH_RE = /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/;
 
 (function () {
   // http-response 阶段：信息流过滤（$response 存在且带 body）
@@ -118,7 +118,7 @@ const AD_PATH_RE = /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|
   }
   // http-request 阶段：推广接口空列表，激励放行
   const url = (typeof $request !== "undefined" && $request) ? ($request.url || "") : "";
-  if (!AD_PATH_RE.test(url) || INCENTIVE_RE.test(url)) { $done({}); return; }
+  if (!PROMO_PATH_RE.test(url) || INCENTIVE_RE.test(url)) { $done({}); return; }
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store"

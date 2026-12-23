@@ -6,7 +6,7 @@
 
 # 推广接口空列表：script-request-header 返回空 JSON（官方 1.5.0 起带 status 字典即直接响应），激励放行（借鉴 sweliar/aixi134，未真机实测）
 ^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/) url script-request-header https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
-# 推广接口其余路径 reject 兜底（空列表路径与激励路径除外）+ pstatp 推广素材路径重写
+# 推广接口其余路径 reject 处理（空列表路径与激励路径除外）+ pstatp 推广素材路径重写
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) url reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ url reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ url reject

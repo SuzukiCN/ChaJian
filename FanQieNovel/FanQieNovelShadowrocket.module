@@ -7,7 +7,7 @@
 # 2026-12-22 起规则版与脚本版已合成为单一版本，旧 Rule/ 与 Script/ 链接停用，请迁移到 FanQieNovel/ 下新链接，不要与旧版同时开。
 
 [Rule]
-# 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 处理不可用、已撤，不要再加
+# 2026-12-22 19:42 实测：处理 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 处理不可用、已撤，不要再加
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
@@ -23,7 +23,7 @@ DOMAIN,lf3-ad.searchpstatp.com,REJECT
 DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
-# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；ads5 接口与 api.iegadp 现已 REJECT（见下补拦），领听书时长实测正常
+# 2026-12-22 04:11 日志：ad-sign/sourcecdn 已 REJECT，素材改走 orange-sign/mgsdk-sign/luckycat/dailygn 镜像等精确主机，补齐；ads5 接口与 api.iegadp 现已 REJECT（见下补过滤），领听书时长实测正常
 DOMAIN,p26-orange-sign.byteimg.com,REJECT
 DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
 DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
@@ -35,10 +35,10 @@ DOMAIN,lf6-mgsdk-sign.dailygn.com,REJECT
 DOMAIN,lf9-mgsdk-sign.dailygn.com,REJECT
 DOMAIN,lf26-stark-cdn.bdgp.cc,REJECT
 DOMAIN,lf-fe.fqnovelstatic.com,REJECT
-# 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀拦 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
+# 2026-12-22 10:27 日志：lf26-mgsdk-sign.dailygn.com 下载 69MB 素材、ads5 接口下发配置，dailygn 整后缀过滤 + lf26 精确兜底 + ads3/ads5 接口族 8 条（激励视频可能受影响，作者拍板）
 DOMAIN-SUFFIX,dailygn.com,REJECT
 DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT
-# 2026-12-22 10:52 日志：dailygn/ads 接口已拦，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
+# 2026-12-22 10:52 日志：dailygn/ads 接口已过滤，素材改走 lf-sourcecdn-tos.bytegecko.com（272KB）与天翼云 PCDN 随机子域 *.ctydoh.cn（1MB），补精确主机 + ctydoh.cn 整后缀（作者拍板）
 DOMAIN,lf-sourcecdn-tos.bytegecko.com,REJECT
 DOMAIN-SUFFIX,ctydoh.cn,REJECT
 # 2026-12-22 11:37 日志：orange-sign 换 p3 前缀下载 246KB，补 p3/p6/p9 前缀 + bytescm/toutiaostatic 两个 tos 落地页主机（作者拍板）
@@ -47,15 +47,15 @@ DOMAIN,p6-orange-sign.byteimg.com,REJECT
 DOMAIN,p9-orange-sign.byteimg.com,REJECT
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT
 DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
-# 2026-12-22 11:57 日志：素材主机已拦净，推广配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
+# 2026-12-22 11:57 日志：素材主机已过滤净，推广配置疑走 saveu5 接口（下112KB/上161KB），补 saveu5 + lf3-static.bytednsdoc 素材主机（作者拍板）
 DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
 DOMAIN,lf3-static.bytednsdoc.com,REJECT
 # 2026-12-22 12:06 日志：腾讯云视频PCDN随机子域 *.v.smtcdns.com 下载1MB素材，补 smtcdns.com/.net 整后缀（作者拍板）
 DOMAIN-SUFFIX,smtcdns.com,REJECT
 DOMAIN-SUFFIX,smtcdns.net,REJECT
-# 2026-12-22 12:11 日志：素材混入内容域名，补拦腾讯推广接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
+# 2026-12-22 12:11 日志：素材混入内容域名，补过滤腾讯推广接口 api.iegadp.qq.com（作者拍板，激励可能受影响）
 DOMAIN,api.iegadp.qq.com,REJECT
-# 2026-12-22 作者拍板：听书页底部横幅图源一起拦（可能留白）
+# 2026-12-22 作者拍板：听书页底部横幅图源一起过滤（可能留白）
 DOMAIN,p3.douyinpic.com,REJECT
 DOMAIN,p11.douyinpic.com,REJECT
 DOMAIN,p3-aio.ecombdimg.com,REJECT
@@ -76,7 +76,7 @@ DOMAIN-KEYWORD,ad-sign,REJECT
 DOMAIN-KEYWORD,ads3,REJECT
 DOMAIN-KEYWORD,ads5,REJECT
 
-# 2026-12-22 借鉴批次（作者拍板，除推广域 QUIC 处理外都加）：reading-ad 推广视频域关键词（alanbulan 红果日志观察 -reading-ad.qznovelvod.com 推广视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批推广素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 推广接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_filter.js 对 ad.zijieapi.com 推广路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：推广域 QUIC 处理、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全过滤。
+# 2026-12-22 借鉴批次（作者拍板，除推广域 QUIC 处理外都加）：reading-ad 推广视频域关键词（alanbulan 红果日志观察 -reading-ad.qznovelvod.com 推广视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不处理 fqnovelvod 听书音频）+ 规则版第一批推广素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 推广接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_filter.js 对 ad.zijieapi.com 推广路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 处理；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：推广域 QUIC 处理、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全过滤。
 DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
@@ -169,7 +169,7 @@ DOMAIN-SUFFIX,ldhy.click,REJECT
 DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 [URL Rewrite]
-# 推广接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_filter.js 路径不重叠）+ pstatp 推广素材路径重写
+# 推广接口其余路径 reject 处理（空列表路径与激励路径除外，与 fanqie_filter.js 路径不重叠）+ pstatp 推广素材路径重写
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) - reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ - reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ - reject

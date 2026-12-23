@@ -45,8 +45,8 @@ RW = {
     "Shadowrocket": "FanQieNovel/FanQieNovelShadowrocket.module",
     "Stash": "FanQieNovel/FanQieNovelStash.stoverride",
 }
-# 红线按类型判定：整后缀/宽关键词拦 bytedance/zijieapi/fqnovelvod/snssdk 全域，
-# 精确主机拦 i/is/ichannel 测试项与封面图源。子域精确规则（如 ads.zijieapi.com）不在红线内。
+# 红线按类型判定：整后缀/宽关键词过滤 bytedance/zijieapi/fqnovelvod/snssdk 全域，
+# 精确主机过滤 i/is/ichannel 测试项与封面图源。子域精确规则（如 ads.zijieapi.com）不在红线内。
 REDLINE_SUFFIX = {"bytedance.com", "zijieapi.com", "fqnovelvod.com", "snssdk.com",
                   "i.snssdk.com", "is.snssdk.com", "ichannel.snssdk.com"}
 REDLINE_KEYWORD = {"bytedance", "zijieapi", "fqnovelvod", "snssdk"}

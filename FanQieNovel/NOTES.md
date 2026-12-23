@@ -11,7 +11,7 @@
 - 场景覆盖：
   - 游客态：开屏、书城信息流、书籍详情、阅读翻页、听书、短剧、福利页、清缓存后重进（两轮）。
   - 登录态：开屏、书城、阅读翻页（80 页以上）、听书播放与切章、短剧、福利页、清缓存后重进。
-  - 长抓（2026-12-23 晚至 12-24 02:00）：登录态听书 + 阅读，约 15 分钟换一本书，约 30 分钟清缓存、关软件重进，循环多轮至凌晨 2 点。
+  - 长时观察（2026-12-23 晚至 12-24 02:00）：登录态听书 + 阅读，约 15 分钟换一本书，约 30 分钟清缓存、关软件重进，循环多轮至凌晨 2 点。
 - 对比结论：登录态比游客态多出章间视频素材预取（dirvt 系列）与短剧段 PCDN 素材域名；推广配置域名 `ads5-normal-hl.zijieapi.com` 两种状态、每次清缓存后均出现。
 
 ## 推广与素材域名
@@ -29,7 +29,7 @@
 | `*.ldhy.click` | 素材域名 | 单条 5.32MB |
 | `*.ecombdapi.com` | 电商推广（isaas5/ecom3/ecom5/ecset3/ecset5） | 开屏/福利/清缓存均现 |
 | `*.sjxydc.com` | 章间 CDN | 登录短剧段 6.03MB |
-| `gecko5-hl.zijieapi.com` | 推广 SDK 通道 | 长抓段 1.19MB |
+| `gecko5-hl.zijieapi.com` | 推广 SDK 通道 | 长时观察段 1.19MB |
 | `lf26-cdn-tos.bytegecko.com` | 章间素材 CDN | 登录段出现 |
 | `frontier100-toutiao-hl.fqnovel.com` | 长连接推送 | 游客/清缓存出现，未处理 |
 | `pull-*.douyincdn.com` / `*.douyinliving.com` | 直播拉流预解析 | 登录听书段多条，未整后缀处理 |
@@ -52,11 +52,11 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 此前已覆盖、未重复新增：`ads5-normal-hl.zijieapi.com`（精确 + 关键词）、`gecko` 关键词、`sjxydc.com` 整后缀、`lf26-cdn-tos.bytegecko.com` 精确条。
 
-## 必需勿拦（观察核对，现行规则未误拦）
+## 必需勿过滤（观察核对，现行规则未误过滤）
 
-- 封面图：`*.fqnovelpic.com`（含 `p3-reading-sign.fqnovelpic.com`，长抓段 21.47MB）、`p3/p6/p9-novel.byteimg.com`
+- 封面图：`*.fqnovelpic.com`（含 `p3-reading-sign.fqnovelpic.com`，长时观察段 21.47MB）、`p3/p6/p9-novel.byteimg.com`
 - 主接口：`api5-normal-*.fqnovel.com`、`api3-normal-sinfonlineb.fqnovel.com`
-- 听书音频：`*-fq-tts.fqnovelvod.com`（长抓合计约 513MB）
+- 听书音频：`*-fq-tts.fqnovelvod.com`（长时观察合计约 513MB）
 - 短剧视频源：`*-reading-video.fqnovelvod.com`
 - 静态资源：`*.fqnovelstatic.com`
 
@@ -69,7 +69,7 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 ## 限制说明
 
 - 本记录来自 Android 模拟器观察；iOS 端是否走相同素材域名，需在 iPhone 上短验确认。
-- PCDN 素材后缀会轮换，本文记录的是 2026-12-23/24 抓到的后缀，不保证长期不变。
+- PCDN 素材后缀会轮换，本文记录的是 2026-12-23/24 观察到的后缀，不保证长期不变。
 - 未触发的推广形态：开屏推广、阅读全屏插屏、底部横幅、激励视频、红包弹窗在本次观察中均未实际弹出，相关域名可能未被记录到。
 - 观察只解析 DNS 与 TLS SNI，未解密 HTTPS 内容；域名归属判断依据出现场景与流量规模。
 

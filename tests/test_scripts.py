@@ -19,11 +19,11 @@ class TestAudit(unittest.TestCase):
 class TestSyncGuard(unittest.TestCase):
     def test_normal_change_ok(self):
         self.assertIsNone(sync_guard.check(87, 90))
-    def test_drop_blocked(self):
+    def test_drop_filtered(self):
         self.assertIsNotNone(sync_guard.check(87, 10))
-    def test_growth_blocked(self):
+    def test_growth_filtered(self):
         self.assertIsNotNone(sync_guard.check(87, 300))
-    def test_floor_blocked(self):
+    def test_floor_filtered(self):
         self.assertIsNotNone(sync_guard.check(87, 50, floor=60))
 
 
@@ -64,7 +64,7 @@ console.log(out.body||global.$response.body);
         self.assertTrue(out['data']['ad_enable'])
         self.assertTrue(out['data']['reward_enable'])
 
-    def test_feed_ad_removed_content_kept(self):
+    def test_feed_promo_removed_content_kept(self):
         out = self.run_script({'data': {'list': [
             {'is_ad': 1}, {'book_id': '1', 'is_ad': 1}, {'book_id': '2'}]}})
         self.assertEqual(len(out['data']['list']), 2)
@@ -102,7 +102,7 @@ class TestEmptyAdScript(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout.strip().splitlines()[-1])
 
-    def test_ad_paths_return_empty_json(self):
+    def test_promo_paths_return_empty_json(self):
         for url in (
             "https://ad.zijieapi.com/api/ad/v1/banner?x=1",
             "https://ad.zijieapi.com/api/ad/v1/recall_ads",
