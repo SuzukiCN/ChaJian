@@ -1,6 +1,6 @@
 /**
- * fanqie_filter.js — 番茄规则单脚本（2026-12-24）
- * 作者：Suzuki；详细记录见 NOTES.md
+ * fanqie_filter.js — 番茄规则单脚本｜2026-12-24｜作者 Suzuki
+ * 详细记录见 NOTES.md；必需内容（书籍/章节/音频标识）一律保留
  */
 
 const PROMO_FLAG_KEYS = [

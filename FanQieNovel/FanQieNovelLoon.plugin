@@ -5,175 +5,326 @@
 #!date=2026-12-24
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
+# 番茄规则｜143 条规则 + 12 条重写 + 单脚本｜2026-12-24｜作者 Suzuki
+# 需开启 HTTPS 处理；详细记录见 NOTES.md
+# 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
 [Rule]
 
+# 展示接口
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,oceanengine.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
 
+# 展示接口
 DOMAIN-SUFFIX,pangle.io,REJECT
 
+# 展示资源
 DOMAIN,p3-ad-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p6-ad-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p9-ad-sign.byteimg.com,REJECT
+# 展示接口
 DOMAIN,lf3-ad.searchpstatp.com,REJECT
+# 功能配置
 DOMAIN,lf-dy-sourcecdn-tos.bytegecko.com,REJECT
+# 功能配置
 DOMAIN,lf-webcast-gr-sourcecdn.bytegecko.com,REJECT
+# 功能配置
 DOMAIN,lf-normal-gr-sourcecdn.bytegecko.com,REJECT
+# 展示资源
 DOMAIN,p26-orange-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p3-mgsdk-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p6-mgsdk-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p9-mgsdk-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p1-luckycat.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p3-luckycat.byteimg.com,REJECT
+# 展示资源
 DOMAIN,lf3-mgsdk-sign.dailygn.com,REJECT
+# 展示资源
 DOMAIN,lf6-mgsdk-sign.dailygn.com,REJECT
+# 展示资源
 DOMAIN,lf9-mgsdk-sign.dailygn.com,REJECT
+# 展示资源
 DOMAIN,lf26-stark-cdn.bdgp.cc,REJECT
+# 页面资源
 DOMAIN,lf-fe.fqnovelstatic.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,dailygn.com,REJECT
+# 展示资源
 DOMAIN,lf26-mgsdk-sign.dailygn.com,REJECT
+# 功能配置
 DOMAIN,lf-sourcecdn-tos.bytegecko.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,ctydoh.cn,REJECT
+# 展示资源
 DOMAIN,p3-orange-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p6-orange-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,p9-orange-sign.byteimg.com,REJECT
+# 展示资源
 DOMAIN,lf-cdn-tos.bytescm.com,REJECT
+# 展示资源
 DOMAIN,sf3-cdn-tos.toutiaostatic.com,REJECT
+# 功能配置
 DOMAIN,saveu5-normal-lf.zijieapi.com,REJECT
+# 展示资源
 DOMAIN,lf3-static.bytednsdoc.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,smtcdns.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,smtcdns.net,REJECT
+# 展示接口
 DOMAIN,api.iegadp.qq.com,REJECT
+# 图片资源
 DOMAIN,p3.douyinpic.com,REJECT
+# 图片资源
 DOMAIN,p11.douyinpic.com,REJECT
+# 图片资源
 DOMAIN,p3-aio.ecombdimg.com,REJECT
+# 图片资源
 DOMAIN,p26-item.ecombdimg.com,REJECT
+# 图片资源
 DOMAIN,p3-developer.bytemaimg.com,REJECT
+# 展示接口
 DOMAIN,ads3-normal.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads3-normal-lf.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads3-normal-hl.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads3-normal-lq.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads5-normal.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+# 展示接口
 DOMAIN,ads5-normal-lq.zijieapi.com,REJECT
+# 展示资源
 DOMAIN-KEYWORD,orange-sign,REJECT
+# 展示资源
 DOMAIN-KEYWORD,mgsdk-sign,REJECT
+# 展示资源
 DOMAIN-KEYWORD,luckycat,REJECT
+# 展示资源
 DOMAIN-KEYWORD,ad-sign,REJECT
+# 展示接口
 DOMAIN-KEYWORD,ads3,REJECT
+# 展示接口
 DOMAIN-KEYWORD,ads5,REJECT
 
+# 展示接口
 DOMAIN-KEYWORD,-reading-ad.qznovelvod.com,REJECT
+# 展示接口
 DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+# 展示资源
 DOMAIN,sf3-ttcdn-tos.pstatp.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+# 展示接口
 DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+# 页面资源
 DOMAIN,lf-fe2.fqnovelstatic.com,REJECT
+# 页面资源
 DOMAIN,lf-fe-lq.fqnovelstatic.com,REJECT
+# 功能配置
 DOMAIN,activity-ag.awemeughun.com,REJECT
+# 展示接口
 DOMAIN,zlink.ugsdk.cn,REJECT
+# 展示接口
 DOMAIN-SUFFIX,byteorge.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,mon.snssdk.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,mcs.snssdk.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,apm.snssdk.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,toblog.snssdk.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+# 功能配置
 DOMAIN,vc-brain.ndcpp.com,REJECT
+# 功能配置
 DOMAIN,vc-brain-v6.ndcpp.com,REJECT
+# 功能配置
 DOMAIN,vc-mirror-v6.ndcpp.com,REJECT
+# 功能配置
 DOMAIN,frontier-aweme.snssdk.com,REJECT
+# 功能配置
 DOMAIN,webcast5-open-lf.douyin.com,REJECT
+# 日志统计
 DOMAIN,mon.toutiaocloud.com,REJECT
+# 日志统计
 DOMAIN,applog.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,praisewindow-sinfonlinec.ugsdk.cn,REJECT
+# 功能配置
 DOMAIN,webcast3-open-lf.douyin.com,REJECT
+# 日志统计
 DOMAIN,mon.toutiaocloud.net,REJECT
+# 功能配置
 DOMAIN,pitaya.bytedance.com,REJECT
+# 功能配置
 DOMAIN,gecko5-jj.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,gecko5-lf.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,polaris5-normal-lf.zijieapi.com,REJECT
+# 日志统计
 DOMAIN,abtest3-misc-lf.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,webcast.amemv.com,REJECT
+# 功能配置
 DOMAIN,ma.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,bsync3-normal-lf.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,gecko.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,mssdk3-normal-lf.zijieapi.com,REJECT
+# 日志统计
 DOMAIN,timon.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,aweme.snssdk.com,REJECT
+# 电商接口
 DOMAIN,isaas5-normal-lf.ecombdapi.com,REJECT
+# 功能配置
 DOMAIN,tnc0-aliec2.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,tnc0-alisc1.zijieapi.com,REJECT
+# 功能配置
 DOMAIN-KEYWORD,tnc,REJECT
+# 功能配置
 DOMAIN-KEYWORD,gecko,REJECT
+# 功能配置
 DOMAIN-KEYWORD,mssdk,REJECT
+# 功能配置
 DOMAIN-KEYWORD,polaris,REJECT
+# 功能配置
 DOMAIN-KEYWORD,abtest,REJECT
+# 功能配置
 DOMAIN-KEYWORD,bsync,REJECT
 
+# 日志统计
 DOMAIN,toblog.ctobsnssdk.com,REJECT
+# 日志统计
 DOMAIN-SUFFIX,mon.zijieapi.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,applog-lf.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,applog-hl.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,applog-lq.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,misc-lf.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,misc-hl.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,misc-lq.fqnovel.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,applog.zijieapi.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,-misc-lf.amemv.com,REJECT
+# 日志统计
 DOMAIN-KEYWORD,applog-lf.amemv.com,REJECT
+# 功能配置
 DOMAIN,lf26-cdn-tos.bytegecko.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,sjxydc.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,bdgp.cc,REJECT
+# 功能配置
 DOMAIN,webcast-open.douyin.com,REJECT
+# 功能配置
 DOMAIN,webcast5-open-hl.douyin.com,REJECT
+# 图片资源
 DOMAIN,p3-webcast-sign.douyinpic.com,REJECT
+# 图片资源
 DOMAIN,p11-webcast-sign.douyinpic.com,REJECT
+# 图片资源
 DOMAIN,p8-webcast-sign.douyinpic.com,REJECT
+# 图片资源
 DOMAIN,p9-webcast-sign.douyinpic.com,REJECT
+# 功能配置
 DOMAIN,minigame3-normal-lf.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,minigame3-normal-hl.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,minigame3-normal-lq.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,minigame5-normal-lf.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,minigame5-normal-hl.zijieapi.com,REJECT
+# 功能配置
 DOMAIN,minigame5-normal-lq.zijieapi.com,REJECT
+# 日志统计
 DOMAIN,mon11-misc-lf.fqnovel.com,REJECT
+# 日志统计
 DOMAIN,mon11-misc-hl.fqnovel.com,REJECT
+# 日志统计
 DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
+# 日志统计
 DOMAIN,mon3-misc-lf.fqnovel.com,REJECT
+# 功能配置
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,dirvt.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,ydycdn.cn,REJECT
+# 展示资源
 DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,cjjd14.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,0kkkkkt.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,ankltoken.com,REJECT
+# 展示资源
 DOMAIN-SUFFIX,ldhy.click,REJECT
+# 电商接口
 DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
-# 注意：绝对不要处理 下面这些，否则听书/阅读/图片直接坏掉
-#   fqnovelvod.com / ttplayer        （听书音频）
-#   api*-normal-*.fqnovel.com        （主 API）
-#   reading.snssdk.com               （H5 页面/接口）
-#   *.fqnovelpic.com / *.douyinpic.com / *.ecombdimg.com 及 byteimg.com 整后缀（封面/商品图；ad-sign 精确主机除外）
-#   imapi-oth.zijieapi.com           （客服/即时通讯）
-
 [Rewrite]
+# 展示资源路径
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/ad-pattern\/renderer _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from=ad _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:ad-app-package|ad)\/.+ _ reject
+# 展示资源路径
 ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package _ reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/ad-site-adstyle-public\/ _ reject
+# 展示资源路径
 ^http:\/\/.+\.byteimg\.com\/ad-app-package _ reject
+# 展示资源路径
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image _ reject
+# 电商接口路径
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ _ reject
 
 [Script]

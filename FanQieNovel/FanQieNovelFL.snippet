@@ -1,144 +1,289 @@
-; 番茄规则分流 143 条（2026-12-24）
+; 番茄规则｜143 条规则 + 12 条重写 + 单脚本｜2026-12-24｜作者 Suzuki
+; 需开启 HTTPS 处理；详细记录见 NOTES.md
+; 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
+; 展示接口
 host-suffix, pangolin-sdk-toutiao.com, reject
+; 展示接口
 host-suffix, pangolin-sdk-toutiao-b.com, reject
+; 展示接口
 host-suffix, pglstatp-toutiao.com, reject
+; 展示接口
 host-suffix, oceanengine.com, reject
+; 展示接口
 host-suffix, ads.zijieapi.com, reject
+; 展示接口
 host-suffix, pangle.io, reject
+; 展示资源
 host, p3-ad-sign.byteimg.com, reject
+; 展示资源
 host, p6-ad-sign.byteimg.com, reject
+; 展示资源
 host, p9-ad-sign.byteimg.com, reject
+; 展示接口
 host, lf3-ad.searchpstatp.com, reject
+; 功能配置
 host, lf-dy-sourcecdn-tos.bytegecko.com, reject
+; 功能配置
 host, lf-webcast-gr-sourcecdn.bytegecko.com, reject
+; 功能配置
 host, lf-normal-gr-sourcecdn.bytegecko.com, reject
+; 展示资源
 host, p26-orange-sign.byteimg.com, reject
+; 展示资源
 host, p3-mgsdk-sign.byteimg.com, reject
+; 展示资源
 host, p6-mgsdk-sign.byteimg.com, reject
+; 展示资源
 host, p9-mgsdk-sign.byteimg.com, reject
+; 展示资源
 host, p1-luckycat.byteimg.com, reject
+; 展示资源
 host, p3-luckycat.byteimg.com, reject
+; 展示资源
 host, lf3-mgsdk-sign.dailygn.com, reject
+; 展示资源
 host, lf6-mgsdk-sign.dailygn.com, reject
+; 展示资源
 host, lf9-mgsdk-sign.dailygn.com, reject
+; 展示资源
 host, lf26-stark-cdn.bdgp.cc, reject
+; 页面资源
 host, lf-fe.fqnovelstatic.com, reject
+; 展示资源
 host-suffix, dailygn.com, reject
+; 展示资源
 host, lf26-mgsdk-sign.dailygn.com, reject
+; 功能配置
 host, lf-sourcecdn-tos.bytegecko.com, reject
+; 展示资源
 host-suffix, ctydoh.cn, reject
+; 展示资源
 host, p3-orange-sign.byteimg.com, reject
+; 展示资源
 host, p6-orange-sign.byteimg.com, reject
+; 展示资源
 host, p9-orange-sign.byteimg.com, reject
+; 展示资源
 host, lf-cdn-tos.bytescm.com, reject
+; 展示资源
 host, sf3-cdn-tos.toutiaostatic.com, reject
+; 功能配置
 host, saveu5-normal-lf.zijieapi.com, reject
+; 展示资源
 host, lf3-static.bytednsdoc.com, reject
+; 展示资源
 host-suffix, smtcdns.com, reject
+; 展示资源
 host-suffix, smtcdns.net, reject
+; 展示接口
 host, api.iegadp.qq.com, reject
+; 图片资源
 host, p3.douyinpic.com, reject
+; 图片资源
 host, p11.douyinpic.com, reject
+; 图片资源
 host, p3-aio.ecombdimg.com, reject
+; 图片资源
 host, p26-item.ecombdimg.com, reject
+; 图片资源
 host, p3-developer.bytemaimg.com, reject
+; 展示接口
 host, ads3-normal.zijieapi.com, reject
+; 展示接口
 host, ads3-normal-lf.zijieapi.com, reject
+; 展示接口
 host, ads3-normal-hl.zijieapi.com, reject
+; 展示接口
 host, ads3-normal-lq.zijieapi.com, reject
+; 展示接口
 host, ads5-normal.zijieapi.com, reject
+; 展示接口
 host, ads5-normal-lf.zijieapi.com, reject
+; 展示接口
 host, ads5-normal-hl.zijieapi.com, reject
+; 展示接口
 host, ads5-normal-lq.zijieapi.com, reject
+; 展示资源
 host-keyword, orange-sign, reject
+; 展示资源
 host-keyword, mgsdk-sign, reject
+; 展示资源
 host-keyword, luckycat, reject
+; 展示资源
 host-keyword, ad-sign, reject
+; 展示接口
 host-keyword, ads3, reject
+; 展示接口
 host-keyword, ads5, reject
+; 展示接口
 host-keyword, -reading-ad.qznovelvod.com, reject
+; 展示接口
 host, lf-ad-ies.bytecdn.cn, reject
+; 展示资源
 host, sf3-ttcdn-tos.pstatp.com, reject
+; 展示接口
 host-suffix, ad.toutiao.com, reject
+; 展示接口
 host-suffix, pangolin.snssdk.com, reject
+; 页面资源
 host, lf-fe2.fqnovelstatic.com, reject
+; 页面资源
 host, lf-fe-lq.fqnovelstatic.com, reject
+; 功能配置
 host, activity-ag.awemeughun.com, reject
+; 展示接口
 host, zlink.ugsdk.cn, reject
+; 展示接口
 host-suffix, byteorge.com, reject
+; 日志统计
 host-suffix, mon.snssdk.com, reject
+; 日志统计
 host-suffix, mcs.snssdk.com, reject
+; 日志统计
 host-suffix, apm.snssdk.com, reject
+; 日志统计
 host-suffix, toblog.snssdk.com, reject
+; 日志统计
 host-suffix, dig.bdurl.net, reject
+; 功能配置
 host, vc-brain.ndcpp.com, reject
+; 功能配置
 host, vc-brain-v6.ndcpp.com, reject
+; 功能配置
 host, vc-mirror-v6.ndcpp.com, reject
+; 功能配置
 host, frontier-aweme.snssdk.com, reject
+; 功能配置
 host, webcast5-open-lf.douyin.com, reject
+; 日志统计
 host, mon.toutiaocloud.com, reject
+; 日志统计
 host, applog.zijieapi.com, reject
+; 功能配置
 host, praisewindow-sinfonlinec.ugsdk.cn, reject
+; 功能配置
 host, webcast3-open-lf.douyin.com, reject
+; 日志统计
 host, mon.toutiaocloud.net, reject
+; 功能配置
 host, pitaya.bytedance.com, reject
+; 功能配置
 host, gecko5-jj.zijieapi.com, reject
+; 功能配置
 host, gecko5-lf.zijieapi.com, reject
+; 功能配置
 host, polaris5-normal-lf.zijieapi.com, reject
+; 日志统计
 host, abtest3-misc-lf.zijieapi.com, reject
+; 功能配置
 host, webcast.amemv.com, reject
+; 功能配置
 host, ma.zijieapi.com, reject
+; 功能配置
 host, bsync3-normal-lf.zijieapi.com, reject
+; 功能配置
 host, gecko.zijieapi.com, reject
+; 功能配置
 host, mssdk3-normal-lf.zijieapi.com, reject
+; 日志统计
 host, timon.zijieapi.com, reject
+; 功能配置
 host, aweme.snssdk.com, reject
+; 电商接口
 host, isaas5-normal-lf.ecombdapi.com, reject
+; 功能配置
 host, tnc0-aliec2.zijieapi.com, reject
+; 功能配置
 host, tnc0-alisc1.zijieapi.com, reject
+; 功能配置
 host-keyword, tnc, reject
+; 功能配置
 host-keyword, gecko, reject
+; 功能配置
 host-keyword, mssdk, reject
+; 功能配置
 host-keyword, polaris, reject
+; 功能配置
 host-keyword, abtest, reject
+; 功能配置
 host-keyword, bsync, reject
+; 日志统计
 host, toblog.ctobsnssdk.com, reject
+; 日志统计
 host-suffix, mon.zijieapi.com, reject
+; 日志统计
 host-keyword, applog-lf.fqnovel.com, reject
+; 日志统计
 host-keyword, applog-hl.fqnovel.com, reject
+; 日志统计
 host-keyword, applog-lq.fqnovel.com, reject
+; 日志统计
 host-keyword, misc-lf.fqnovel.com, reject
+; 日志统计
 host-keyword, misc-hl.fqnovel.com, reject
+; 日志统计
 host-keyword, misc-lq.fqnovel.com, reject
+; 日志统计
 host-keyword, applog.zijieapi.com, reject
+; 日志统计
 host-keyword, -misc-lf.amemv.com, reject
+; 日志统计
 host-keyword, applog-lf.amemv.com, reject
+; 功能配置
 host, lf26-cdn-tos.bytegecko.com, reject
+; 展示资源
 host-suffix, sjxydc.com, reject
+; 展示资源
 host-suffix, bdgp.cc, reject
+; 功能配置
 host, webcast-open.douyin.com, reject
+; 功能配置
 host, webcast5-open-hl.douyin.com, reject
+; 图片资源
 host, p3-webcast-sign.douyinpic.com, reject
+; 图片资源
 host, p11-webcast-sign.douyinpic.com, reject
+; 图片资源
 host, p8-webcast-sign.douyinpic.com, reject
+; 图片资源
 host, p9-webcast-sign.douyinpic.com, reject
+; 功能配置
 host, minigame3-normal-lf.zijieapi.com, reject
+; 功能配置
 host, minigame3-normal-hl.zijieapi.com, reject
+; 功能配置
 host, minigame3-normal-lq.zijieapi.com, reject
+; 功能配置
 host, minigame5-normal-lf.zijieapi.com, reject
+; 功能配置
 host, minigame5-normal-hl.zijieapi.com, reject
+; 功能配置
 host, minigame5-normal-lq.zijieapi.com, reject
+; 日志统计
 host, mon11-misc-lf.fqnovel.com, reject
+; 日志统计
 host, mon11-misc-hl.fqnovel.com, reject
+; 日志统计
 host, mon11-misc-lq.fqnovel.com, reject
+; 日志统计
 host, mon3-misc-lf.fqnovel.com, reject
+; 功能配置
 host, ug-sinfonlinea.bytedance.com, reject
+; 展示资源
 host-suffix, dirvt.com, reject
+; 展示资源
 host-suffix, qrstuvwxyzab.com, reject
+; 展示资源
 host-suffix, ydycdn.cn, reject
+; 展示资源
 host-suffix, wmzfylgdsz.com, reject
+; 展示资源
 host-suffix, cjjd14.com, reject
+; 展示资源
 host-suffix, 0kkkkkt.com, reject
+; 展示资源
 host-suffix, ankltoken.com, reject
+; 展示资源
 host-suffix, ldhy.click, reject
+; 电商接口
 host-suffix, ecombdapi.com, reject

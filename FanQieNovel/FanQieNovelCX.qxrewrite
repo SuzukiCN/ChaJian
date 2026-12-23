@@ -1,18 +1,31 @@
-# 番茄规则重写 12 条（2026-12-24）
-
+# 番茄规则｜143 条规则 + 12 条重写 + 单脚本｜2026-12-24｜作者 Suzuki
+# 需开启 HTTPS 处理；详细记录见 NOTES.md
+# 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
 ^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
 
 ^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/) url script-request-header https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
+# 展示资源路径
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/ad-pattern\/renderer url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from=ad url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/(?:ad-app-package|ad)\/.+ url reject
+# 展示资源路径
 ^https?:\/\/gurd\.snssdk\.com\/src\/server\/v\d\/package url reject
+# 展示资源路径
 ^https?:\/\/.+\.pstatp\.com\/obj\/ad-site-adstyle-public\/ url reject
+# 展示资源路径
 ^http:\/\/.+\.byteimg\.com\/ad-app-package url reject
+# 展示资源路径
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image url reject
+# 电商接口路径
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ url reject
 hostname = *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, gurd.snssdk.com, adim.pinduoduo.com
