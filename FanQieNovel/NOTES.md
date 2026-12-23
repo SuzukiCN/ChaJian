@@ -7,7 +7,7 @@
 ## 方法与场景
 
 - 环境：Windows 电脑上的 Android 模拟器（先后使用 ApkStart、腾讯应用宝、MuMu），机型伪装为 Redmi K70 / Xiaomi 14 Ultra。
-- 抓包：pktmon 全包捕获，解析 DNS 查询与 TLS SNI，按域名汇总流量；未做 HTTPS 解密。
+- 观察：pktmon 记录网络请求，解析 DNS 查询与 TLS SNI，按域名汇总流量；未做 HTTPS 解密。
 - 场景覆盖：
   - 游客态：开屏、书城信息流、书籍详情、阅读翻页、听书、短剧、福利页、清缓存后重进（两轮）。
   - 登录态：开屏、书城、阅读翻页（80 页以上）、听书播放与切章、短剧、福利页、清缓存后重进。
@@ -16,7 +16,7 @@
 
 ## 广告与素材域名
 
-| 域名 | 出现场景 | 证据流量 |
+| 域名 | 出现场景 | 观察流量 |
 |---|---|---|
 | `ads5-normal-hl.zijieapi.com` | 游客/登录/清缓存必现，广告配置 | 每轮均出现 |
 | `*.dirvt.com` | 登录听书/阅读章间视频素材，ed/ep 子域成串出现 | 单段 ed9 7.18–17.95MB |
@@ -52,7 +52,7 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 此前已覆盖、未重复新增：`ads5-normal-hl.zijieapi.com`（精确 + 关键词）、`gecko` 关键词、`sjxydc.com` 整后缀、`lf26-cdn-tos.bytegecko.com` 精确条。
 
-## 必需勿拦（抓包核对，现行规则未误拦）
+## 必需勿拦（观察核对，现行规则未误拦）
 
 - 封面图：`*.fqnovelpic.com`（含 `p3-reading-sign.fqnovelpic.com`，长抓段 21.47MB）、`p3/p6/p9-novel.byteimg.com`
 - 主接口：`api5-normal-*.fqnovel.com`、`api3-normal-sinfonlineb.fqnovel.com`
@@ -68,10 +68,10 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 ## 限制说明
 
-- 本记录来自 Android 模拟器抓包；iOS 端是否走相同素材域名，需在 iPhone 上短验确认。
+- 本记录来自 Android 模拟器观察；iOS 端是否走相同素材域名，需在 iPhone 上短验确认。
 - PCDN 素材后缀会轮换，本文记录的是 2026-12-23/24 抓到的后缀，不保证长期不变。
-- 未触发的广告形态：开屏广告、阅读全屏插屏、底部横幅、激励视频、红包弹窗在本次抓包中均未实际弹出，相关域名可能未被记录到。
-- 抓包只解析 DNS 与 TLS SNI，未解密 HTTPS 内容；域名归属判断依据出现场景与流量规模。
+- 未触发的广告形态：开屏广告、阅读全屏插屏、底部横幅、激励视频、红包弹窗在本次观察中均未实际弹出，相关域名可能未被记录到。
+- 观察只解析 DNS 与 TLS SNI，未解密 HTTPS 内容；域名归属判断依据出现场景与流量规模。
 
 ## 免责备注
 

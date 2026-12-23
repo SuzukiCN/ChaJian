@@ -69,7 +69,7 @@ host-keyword, luckycat, reject
 host-keyword, ad-sign, reject
 host-keyword, ads3, reject
 host-keyword, ads5, reject
-; 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志实证 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全去广告。
+; 2026-12-22 借鉴批次（作者拍板，除广告域 QUIC 拦截外都加）：reading-ad 广告视频域关键词（alanbulan 红果日志观察 -reading-ad.qznovelvod.com 广告视频子域曾被直连放行，正片 -reading-video 不受影响；盯短剧/听书，不拦 fqnovelvod 听书音频）+ 规则版第一批广告素材/接口域名并入（lf-ad-ies/sf3-ttcdn-tos/ad.toutiao/pangolin.snssdk/lf-fe2/lf-fe-lq/activity-ag/zlink/byteorge，fmz200/许舟等多项目共识，逐批实测）+ 广告接口空列表响应（借鉴 sweliar 空列表思路与 aixi134 接口路径，fanqie_adblock.js 对 ad.zijieapi.com 广告路径与 ib.snssdk.com/api/ad/ 返回空 JSON，激励 inspire/incentive 放行；ad.zijieapi.com 整域 REJECT 已撤，其余路径由重写 reject 兜底；空结构未真机实测）+ pstatp 路径重写（ad-app-package/web.business.image/ad-pattern/mosaic-legacy/track_log，track_log 为下划线写法已核对）。明确不加：广告域 QUIC 拦截、fqnovel QUIC、全局 QUIC、httpdns、宽 MitM、bytedance/bytegoofy 整后缀、IP-CIDR。非完全去广告。
 host-keyword, -reading-ad.qznovelvod.com, reject
 host, lf-ad-ies.bytecdn.cn, reject
 host, sf3-ttcdn-tos.pstatp.com, reject
@@ -149,7 +149,7 @@ host, mon11-misc-hl.fqnovel.com, reject
 host, mon11-misc-lq.fqnovel.com, reject
 host, mon3-misc-lf.fqnovel.com, reject
 host, ug-sinfonlinea.bytedance.com, reject
-; 2026-12-24 抓包批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长抓实证的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全去广告。
+; 2026-12-24 观察批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长时观察的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全去广告。
 host-suffix, dirvt.com, reject
 host-suffix, qrstuvwxyzab.com, reject
 host-suffix, ydycdn.cn, reject
