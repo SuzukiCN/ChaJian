@@ -1,5 +1,5 @@
 #!name=番茄去广告
-#!desc=134 条规则 + 12 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏广告，非完全去广告，Loon最稳。
+#!desc=143 条规则 + 12 条重写 + 单脚本过滤/空列表。需开 HTTPS 解密。仍可能有很少全屏广告，非完全去广告，Loon最稳。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
@@ -157,6 +157,16 @@ DOMAIN,mon11-misc-hl.fqnovel.com,REJECT
 DOMAIN,mon11-misc-lq.fqnovel.com,REJECT
 DOMAIN,mon3-misc-lf.fqnovel.com,REJECT
 DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+# 2026-12-24 抓包批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长抓实证的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全去广告。
+DOMAIN-SUFFIX,dirvt.com,REJECT
+DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+DOMAIN-SUFFIX,ydycdn.cn,REJECT
+DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
+DOMAIN-SUFFIX,cjjd14.com,REJECT
+DOMAIN-SUFFIX,0kkkkkt.com,REJECT
+DOMAIN-SUFFIX,ankltoken.com,REJECT
+DOMAIN-SUFFIX,ldhy.click,REJECT
+DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 [URL Rewrite]
 # 广告接口其余路径 reject 兜底（空列表路径与激励路径除外，与 fanqie_adblock.js 路径不重叠）+ pstatp 广告素材路径重写

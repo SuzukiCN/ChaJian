@@ -1,4 +1,4 @@
-; 番茄去广告分流 134 条（2026-12-22）
+; 番茄去广告分流 143 条（2026-12-24）
 ; 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复
 ; 2026-12-22 起已合成为单一版本，旧链接停用迁移新链接，不要与旧版同时开；重写与脚本在 FanQieNovelCX.qxrewrite
 ; 2026-12-22 19:42 实测：拦 fqnovel.com UDP 443（QUIC）后章节加载异常，QUIC 拦截不可用、已撤，不要再加
@@ -149,3 +149,13 @@ host, mon11-misc-hl.fqnovel.com, reject
 host, mon11-misc-lq.fqnovel.com, reject
 host, mon3-misc-lf.fqnovel.com, reject
 host, ug-sinfonlinea.bytedance.com, reject
+; 2026-12-24 抓包批次（作者拍板 A+B）：安卓模拟器游客/登录/听书看书长抓实证的 PCDN 章间素材与电商推广后缀整域 REJECT（dirvt/qrstuvwxyzab/ydycdn/wmzfylgdsz/cjjd14/0kkkkkt/ankltoken/ldhy.click/ecombdapi）；未见正文/听书音频/封面走这些域，ecombdapi 整后缀可能影响商城入口；PCDN 后缀会轮换，iOS 待短验。非完全去广告。
+host-suffix, dirvt.com, reject
+host-suffix, qrstuvwxyzab.com, reject
+host-suffix, ydycdn.cn, reject
+host-suffix, wmzfylgdsz.com, reject
+host-suffix, cjjd14.com, reject
+host-suffix, 0kkkkkt.com, reject
+host-suffix, ankltoken.com, reject
+host-suffix, ldhy.click, reject
+host-suffix, ecombdapi.com, reject
