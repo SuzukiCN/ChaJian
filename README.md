@@ -10,6 +10,7 @@
 - 脚本过滤信息流广告，广告接口返回空列表
 - 保留激励广告，领听书时长正常
 - 不是完全去广告，仍可能偶尔漏全屏；实测 Loon 最稳
+- 拦截规则的抓包证据见 [FanQieNovel/CAPTURE-EVIDENCE.md](FanQieNovel/CAPTURE-EVIDENCE.md)（抓包实证记录）
 
 四边均为 143 条规则 + 12 条重写 + 单脚本 `fanqie_adblock.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。
 
