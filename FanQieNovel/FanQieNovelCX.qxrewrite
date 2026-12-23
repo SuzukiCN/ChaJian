@@ -1,12 +1,8 @@
-# 番茄规则重写（2026-12-22）
-# 作者：Suzuki；借鉴 taiji951906413/loon-resource，按实测副作用修复：不匹配即时通讯接口、短剧/书卡白名单保留、只改接口 JSON
-# 2026-12-22 起已合成为单一版本，旧链接停用迁移新链接，不要与旧版同时开；分流规则在 FanQieNovelFL.snippet
+# 番茄规则重写 12 条（2026-12-24）
 
 ^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
 
-# 展示接口空响应：script-request-header 返回空 JSON（官方 1.5.0 起带 status 字典即直接响应），奖励放行（借鉴 sweliar/aixi134，未真机实测）
 ^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/) url script-request-header https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
-# 展示接口其余路径 处理（空响应路径与奖励路径除外）+ pstatp 展示资源路径重写
 ^https?:\/\/ad\.zijieapi\.com\/(?!api\/(?:ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm|inspire|inspire_preload|inspire_send)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|incentive\/)) url reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/(?:ad-app-package|ad)\/.+ url reject
 ^https?:\/\/.+\.pstatp\.com\/(?:obj|img)\/web\.business\.image\/.+ url reject
@@ -19,5 +15,4 @@
 ^http:\/\/.+\.byteimg\.com\/ad-app-package url reject
 ^http:\/\/.+\.byteimg\.com\/web\.business\.image url reject
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ url reject
-# 只处理 HTTPS 的番茄接口与窄加的展示接口/资源域名（ad.zijieapi.com、ib.snssdk.com、*.pstatp.com、gurd.snssdk.com），不覆盖 *.snssdk.com / *.zijieapi.com 全域；2026-12-22 is/ichannel/i 测试项实测无效已撤。更新插件/模块/引用不等于刷新脚本：脚本 URL 版本参已更新，Shadowrocket 更新后到配置的“脚本 URL”刷新 fanqie_filter.js（另有 script-update-interval=3600）；QuantumultX/Loon 靠版本参并刷新引用；Stash script-provider interval=3600。
 hostname = *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, gurd.snssdk.com, adim.pinduoduo.com
