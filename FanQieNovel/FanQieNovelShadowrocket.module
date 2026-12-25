@@ -319,8 +319,8 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 ^https?:\/\/adim\.pinduoduo\.com\/.+\/toutiao\?.+ - reject
 
 [Script]
-FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,requires-body=true,max-size=4194304,timeout=30,engine=webview,script-update-interval=86400
-FanQieEmptyList = type=http-request,pattern=^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/),script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,timeout=30,engine=webview,script-update-interval=86400
+FanQieAdFilter = type=http-response,pattern=^https?:\/\/(api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/,script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,requires-body=true,max-size=4194304,timeout=30,engine=webview
+FanQieEmptyList = type=http-request,pattern=^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/),script-path=https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a,timeout=30,engine=webview
 
 [MITM]
 hostname = %APPEND% *.fqnovel.com, reading.snssdk.com, ad.zijieapi.com, ib.snssdk.com, *.pstatp.com, gurd.snssdk.com, adim.pinduoduo.com

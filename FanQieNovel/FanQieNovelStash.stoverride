@@ -296,7 +296,6 @@ rules:
 script-providers:
   fanqie-filter:
     url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
-    interval: 86400
 
 http:
   force-http-engine:
