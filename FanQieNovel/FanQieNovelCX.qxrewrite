@@ -1,4 +1,4 @@
-# 番茄规则｜143 条规则 + 12 条重写 + 单脚本｜2026-12-24｜作者 Suzuki
+# 番茄规则｜141 条规则 + 12 条重写 + 单脚本｜2026-12-25｜作者 Suzuki
 # 需开启 HTTPS 处理；详细记录见 NOTES.md
 # 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
 ^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\/ url script-response-body https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a

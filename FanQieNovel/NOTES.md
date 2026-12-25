@@ -52,6 +52,10 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 此前已覆盖、未重复新增：`ads5-normal-hl.zijieapi.com`（精确 + 关键词）、`gecko` 关键词、`sjxydc.com` 整后缀、`lf26-cdn-tos.bytegecko.com` 精确条。
 
+## 2026-12-25 已移除的 2 条规则（143 → 141 条）
+
+四边同序移除 `p3.douyinpic.com`、`p11.douyinpic.com` 两条精确主机规则。这两个主机同时是其他应用的图片来源，移除后避免影响图片显示；阅读器底部图片可能恢复显示。
+
 ## 必需勿过滤（观察核对，现行规则未误过滤）
 
 - 封面图：`*.fqnovelpic.com`（含 `p3-reading-sign.fqnovelpic.com`，长时观察段 21.47MB）、`p3/p6/p9-novel.byteimg.com`

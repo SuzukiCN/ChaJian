@@ -1,9 +1,9 @@
 #!name=番茄规则
-#!desc=143 条规则 + 12 条重写 + 单脚本。需开启 HTTPS 处理。
+#!desc=141 条规则 + 12 条重写 + 单脚本。需开启 HTTPS 处理。
 #!author=Suzuki
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
-# 番茄规则｜143 条规则 + 12 条重写 + 单脚本｜2026-12-24｜作者 Suzuki
+# 番茄规则｜141 条规则 + 12 条重写 + 单脚本｜2026-12-25｜作者 Suzuki
 # 需开启 HTTPS 处理；详细记录见 NOTES.md
 # 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
 [Rule]
@@ -83,10 +83,6 @@ DOMAIN-SUFFIX,smtcdns.com,REJECT
 DOMAIN-SUFFIX,smtcdns.net,REJECT
 # 展示接口
 DOMAIN,api.iegadp.qq.com,REJECT
-# 图片资源
-DOMAIN,p3.douyinpic.com,REJECT
-# 图片资源
-DOMAIN,p11.douyinpic.com,REJECT
 # 图片资源
 DOMAIN,p3-aio.ecombdimg.com,REJECT
 # 图片资源
