@@ -3,11 +3,11 @@ desc: '番茄小说去广告：141 条规则 + 12 条重写 + 单脚本，保听
 author: 'Suzuki'
 homepage: 'https://github.com/SuzukiCN/ChaJian'
 category: '规则'
-version: '2026-12-25'
+version: '2026-12-28'
 
-# 番茄小说去广告｜141 条规则 + 12 条重写 + 单脚本｜2026-12-25｜作者 Suzuki
+# 番茄小说去广告｜141 条规则 + 12 条重写 + 单脚本｜2026-12-28｜作者 Suzuki
 # 需开启 HTTPS 处理；详细记录见 NOTES.md
-# 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
+# 必需勿过滤：听书音频、封面图、客服（fqnovelvod.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）；主 API（api*-normal-*.fqnovel.com）只做脚本过滤、必需字段保留
 rules:
   # 展示接口
   - 'DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT'
@@ -295,7 +295,7 @@ rules:
 
 script-providers:
   fanqie-filter:
-    url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a
+    url: https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261228a
 
 http:
   force-http-engine:

@@ -1,5 +1,5 @@
 /**
- * fanqie_filter.js — 番茄小说去广告单脚本｜2026-12-24｜作者 Suzuki
+ * fanqie_filter.js — 番茄小说去广告单脚本｜2026-12-28｜作者 Suzuki
  * 详细记录见 NOTES.md；必需内容（书籍/章节/音频标识）一律保留
  */
 

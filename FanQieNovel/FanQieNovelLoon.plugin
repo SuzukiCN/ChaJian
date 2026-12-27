@@ -2,12 +2,12 @@
 #!desc=番茄小说去广告：141 条规则 + 12 条重写 + 单脚本，保听书播放。需开启 HTTPS 处理。
 #!author=Suzuki
 #!system=ios
-#!date=2026-12-25
+#!date=2026-12-28
 #!homepage=https://github.com/SuzukiCN/ChaJian
 
-# 番茄小说去广告｜141 条规则 + 12 条重写 + 单脚本｜2026-12-25｜作者 Suzuki
+# 番茄小说去广告｜141 条规则 + 12 条重写 + 单脚本｜2026-12-28｜作者 Suzuki
 # 需开启 HTTPS 处理；详细记录见 NOTES.md
-# 必需勿处理：听书音频、主 API、封面图、客服（fqnovelvod.com、api*-normal-*.fqnovel.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）
+# 必需勿过滤：听书音频、封面图、客服（fqnovelvod.com、*.fqnovelpic.com、imapi-oth.zijieapi.com）；主 API（api*-normal-*.fqnovel.com）只做脚本过滤、必需字段保留
 [Rule]
 
 # 展示接口
@@ -325,8 +325,8 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 [Script]
 
-response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a") with tag="番茄信息流处理", timeout=30, requires_body=true
-request if ${url} ~= /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/ then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261224a") with tag="番茄空响应", timeout=10
+response if ${url} ~= /^https?:\/\/(?:api\d*-normal-[a-z0-9]+\.fqnovel\.com|api\.fqnovel\.com|reading\.snssdk\.com)\// then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261228a") with tag="番茄信息流处理", timeout=30, requires_body=true
+request if ${url} ~= /^https?:\/\/(?:ad\.zijieapi\.com\/api\/ad\/(?:v1\/(?:banner|patch|aggregate|recall_ads|byte_union|live_cmm)|splash\/|v2\/ack\/splash|union\/sdk\/get_ads)|ib\.snssdk\.com\/api\/ad\/)/ then script("https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter.js?v=20261228a") with tag="番茄空响应", timeout=10
 
 [MITM]
 

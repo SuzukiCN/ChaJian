@@ -1,3 +1,12 @@
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://suzukicn.github.io/ChaJian/sitemap.xml

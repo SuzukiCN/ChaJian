@@ -64,11 +64,13 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 - 短剧视频源：`*-reading-video.fqnovelvod.com`
 - 静态资源：`*.fqnovelstatic.com`
 
-## SDK / 日志 / 其他域名（记录备查，未处理）
+## SDK / 日志 / 其他域名（2026-12-28 与现行规则对齐）
 
-- `is/is-hl/i-hl/ichannel/reading-hl.snssdk.com`、`security.snssdk.com`
-- `mssdk3-normal-*.zijieapi.com`、`bsync3-normal-hl.zijieapi.com`、`polaris3-normal-hl.zijieapi.com`、`tnc0-alisc1.zijieapi.com`、`abtest3-misc-lq.zijieapi.com`、`vod-settings.bytedanceapi.com`
-- `dig.bdurl.net`、`zlink.toutiao.com`、`doh.pub`、`dns.alidns.com`、`lf3-static.bytednsdoc.com`、日志域名 `mon11-misc-lq/rtlog5/log0-applog-hl.fqnovel.com`
+已处理（宽关键词整片覆盖或精确条）：`mssdk/bsync/polaris/tnc/abtest` 关键词覆盖同类域名，`dig.bdurl.net`、`lf3-static.bytednsdoc.com`、`mon11-misc-*`、`log0-applog-hl.fqnovel.com` 已在规则内。
+
+仍未处理（记录备查）：`is/is-hl/i-hl/ichannel/reading-hl.snssdk.com`、`security.snssdk.com`、`vod-settings.bytedanceapi.com`、`zlink.toutiao.com`、`doh.pub`、`dns.alidns.com`、`rtlog5.fqnovel.com`。
+
+宽关键词说明：`tnc/gecko/mssdk/polaris/abtest/bsync/ads3/ads5` 为裸关键词，任何含这些子串的域名全局被拒，不限番茄；这是有意保留的覆盖取舍，其他 App 异常时先停用对照。冗余精确规则（被关键词/后缀覆盖的）有意保留作双保险，条数 141 不变。
 
 ## 限制说明
 
