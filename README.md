@@ -8,9 +8,10 @@
 - 脚本过滤信息流广告，广告接口返回空列表
 - 保留激励广告，领听书时长正常
 - 不是完全去广告，仍可能偶尔漏全屏；实测 Loon 最稳
+- 建议开启拦截 QUIC，否则部分广告会走 QUIC 绕过规则；只拦走代理的即可（QX 为全局拦截）。Shadowrocket / Loon / QuantumultX / Stash 的开启方法见 [Configuration 配置备注](Configuration/README.md)
 - 域名记录见 [FanQieNovel/NOTES.md](FanQieNovel/NOTES.md)
 
-四边均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。
+四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。
 
 在线导入页（复制链接更方便）：https://suzukicn.github.io/ChaJian/
 

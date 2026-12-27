@@ -1,6 +1,6 @@
 # 番茄小说去广告
 
-番茄小说去广告规则与脚本，支持 Shadowrocket / Loon / QuantumultX / Stash，过滤开屏广告、全屏广告、阅读器底部广告与听书贴片广告，同时保听书正常播放。四边均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`，导入链接见仓库根目录 README。域名记录见 [NOTES.md](NOTES.md)。
+番茄小说去广告规则与脚本，支持 Shadowrocket / Loon / QuantumultX / Stash，过滤开屏广告、全屏广告、阅读器底部广告与听书贴片广告，同时保听书正常播放。四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`，导入链接见仓库根目录 README。域名记录见 [NOTES.md](NOTES.md)。
 
 | 客户端 | 文件 |
 |---|---|

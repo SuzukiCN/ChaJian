@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ChaJian 规则自动校验：重复、四边一致、条数、红线域名、IP 规则，
+"""ChaJian 规则自动校验：重复、四个客户端一致、条数、红线域名、IP 规则，
 并串联可达性审计、仓库范围扫描与单元测试（借鉴 ACL4SSR-Redux）。
 每次推送由 GitHub Actions 运行；本地也可直接 python3 scripts/validate_rules.py
 """
@@ -91,7 +91,7 @@ for k, v in rw.items():
     if set(v) != set(rw["QX"]):
         errors.append(f"重写 {k} 与 QX 不一致: 多 {sorted(set(v)-set(rw['QX']))} 少 {sorted(set(rw['QX'])-set(v))}")
 
-# 单脚本引用检查：四边均指向同一 fanqie_filter.js URL 路径且版本参一致
+# 单脚本引用检查：四个客户端均指向同一 fanqie_filter.js URL 路径且版本参一致
 SCRIPT_URL = re.compile(r"https://raw\.githubusercontent\.com/SuzukiCN/ChaJian/main/FanQieNovel/fanqie_filter\.js\?v=([A-Za-z0-9]+)")
 versions = set()
 for k, path in RW.items():
@@ -104,12 +104,12 @@ for k, path in RW.items():
         errors.append(f"番茄 {k} 有 fanqie_filter.js URL 不是完整形式: {url_refs}")
     versions.update(found)
 if len(versions) > 1:
-    errors.append(f"fanqie_filter.js 版本参四边不一致: {sorted(versions)}")
+    errors.append(f"fanqie_filter.js 版本参四个客户端不一致: {sorted(versions)}")
 if not (ROOT / "FanQieNovel/fanqie_filter.js").exists():
     errors.append("fanqie_filter.js 不存在")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-m = re.search(r"四边均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
+m = re.search(r"四个客户端均为 (\d+) 条规则 \+ (\d+) 条重写", readme)
 if not m or (int(m.group(1)), int(m.group(2))) != (len(fan), len(rw["QX"])):
     errors.append(f"README 番茄条数与实际不符: 实际 {len(fan)}+{len(rw['QX'])}")
 m = re.search(r"OKX直连为 (\d+) 条", readme)
@@ -140,4 +140,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"校验通过: 番茄过滤 {len(fan)} 条 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四边一致无重复")
+print(f"校验通过: 番茄过滤 {len(fan)} 条 + {len(rw['QX'])} 条重写, OKX {len(okx)} 条, 四个客户端一致无重复")

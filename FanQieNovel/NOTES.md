@@ -36,7 +36,7 @@
 
 ## 2026-12-24 已新增的 9 条规则（134 → 143 条）
 
-四边（Loon / Shadowrocket / QuantumultX / Stash）同序新增整后缀 REJECT：
+四个客户端（Loon / Shadowrocket / QuantumultX / Stash）同序新增整后缀 REJECT：
 
 ```text
 DOMAIN-SUFFIX,dirvt.com,REJECT
@@ -54,7 +54,7 @@ DOMAIN-SUFFIX,ecombdapi.com,REJECT
 
 ## 2026-12-25 已移除的 2 条规则（143 → 141 条）
 
-四边同序移除 `p3.douyinpic.com`、`p11.douyinpic.com` 两条精确主机规则。这两个主机同时是其他应用的图片来源，移除后避免影响图片显示；阅读器底部图片可能恢复显示。
+四个客户端同序移除 `p3.douyinpic.com`、`p11.douyinpic.com` 两条精确主机规则。这两个主机同时是其他应用的图片来源，移除后避免影响图片显示；阅读器底部图片可能恢复显示。
 
 ## 必需勿过滤（观察核对，现行规则未误过滤）
 
