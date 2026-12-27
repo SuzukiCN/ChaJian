@@ -37,6 +37,7 @@ QuantumultX 的分流与重写分别加到对应引用资源页，不要混加�
 
 ## 其他
 
+- 四客户端配置备注（RawUpdate 轮询组、UDP 转发、拦截 QUIC、TCP Fast Open）：[Configuration/README.md](Configuration/README.md)
 - Tip 出口 IP 面板（Stash，可选）：https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/Tip/Tip.stoverride
 - `stable` 分支是旧版 88 条回滚点，日常用 `main`。
 - 问题反馈：[Issues](https://github.com/SuzukiCN/ChaJian/issues)
