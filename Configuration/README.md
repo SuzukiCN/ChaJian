@@ -10,6 +10,8 @@
 
 注意不要用会把同一域名钉在同一节点的策略：QX 的 auto/url-latency-benchmark、Shadowrocket 的 load-balance、Loon 的 PCC、Stash 的 consistent-hashing 都分摊不开。
 
+组里的节点出口要真不同：如果好几个节点共用同一个出口 IP，分摊效果会打折，选节点时尽量挑不同出口的。另外 RawUpdate 只管 `raw.githubusercontent.com` 这一个域名，其他域名（如 github.com 本身）的更新请求不在范围内。
+
 ---
 
 ## 一、Quantumult X
@@ -73,8 +75,10 @@ fallback_udp_policy=🇭🇰 香港 01
 在配置文件的 `[Proxy Group]` 段加：
 
 ```
-RawUpdate = random,🇭🇰 香港 01,🇭🇰 香港 02,🇨🇳 台湾 01,🇨🇳 台湾 02,🇸🇬 新加坡 01,🇸🇬 新加坡 02,🇯🇵 日本 01,🇯🇵 日本 02,🇺🇸 美国 01,🇺🇸 美国 02,🇰🇷 韩国,🇲🇾 马来西亚 01,🇩🇪 德国,🇬🇧 英国
+RawUpdate = random,🇭🇰 香港 01,🇭🇰 香港 02,🇨🇳 台湾 01,🇨🇳 台湾 02,🇸🇬 新加坡 01,🇸🇬 新加坡 02,🇯🇵 日本 01,🇯🇵 日本 02,🇺🇸 美国 01,🇺🇸 美国 02,🇰🇷 韩国,🇲🇾 马来西亚 01,🇩🇪 德国,🇬🇧 英国,interval=600,timeout=5,url=http://www.gstatic.com/generate_204
 ```
+
+后面的 interval/timeout/url 是健康检查，不加的话死节点也会被随机选中，更新照样失败。
 
 在 `[Rule]` 段最前面加：
 
@@ -86,11 +90,7 @@ DOMAIN,raw.githubusercontent.com,RawUpdate
 
 ### 2. UDP 转发
 
-三处都要开，缺一处 UDP 就不通：
-
-1. 设置里打开 UDP 转发总开关。
-2. 订阅的详情里打开 UDP 转发。
-3. 节点详情里打开 UDP 转发（订阅节点一般在订阅层控制）。
+先在设置里打开 UDP 转发，节点本身也要支持 UDP；订阅详情、节点详情里有 UDP 转发开关的，再一并打开（订阅节点一般在订阅层控制）。
 
 节点不支持 UDP 时的回退行为在 `[General]` 里：
 
@@ -142,6 +142,8 @@ RawUpdate = load-balance,🇭🇰 香港 01,🇭🇰 香港 02,🇨🇳 台湾 0
 DOMAIN,raw.githubusercontent.com,RawUpdate
 ```
 
+保存后断开再重新连接。
+
 ### 2. UDP 转发 + 拦截 QUIC
 
 订阅/节点设置里两个开关都打开：
@@ -170,6 +172,10 @@ fast-open=true
 ```
 
 需要服务端支持，不支持时保持默认/关闭。
+
+### 4. 防更新覆盖
+
+轮询组在主配置的 `[Proxy Group]`、规则在 `[Rule]`，重新导入整份配置会把它们冲掉，需要按上面重新贴回；改好后导出一份完整配置备份。订阅节点的 UDP、拦截 QUIC、Fast Open 开关不在节点行里，而是 `[Remote Proxy]` 订阅行上的覆盖参数（`udp=`、`block-quic=`、`fast-open=`，可填 `true`/`false`/`default`，`default` 表示保留节点自身设置），更新订阅不会冲掉，重新导入整份配置才会。
 
 ---
 
@@ -207,7 +213,7 @@ rules:
   - DOMAIN,raw.githubusercontent.com,RawUpdate
 ```
 
-启用覆写后重连 Stash。覆写是独立文件，更新订阅不会冲掉。
+启用覆写后重连 Stash。覆写是独立文件，更新订阅不会冲掉。注意 YAML 用空格缩进、不能用 Tab；主配置里如果已有同名的 RawUpdate 组会冲突，先改名或删掉旧的。
 
 ### 2. UDP 转发
 
@@ -231,19 +237,20 @@ block-quic: off
 
 ### 4. TCP Fast Open
 
-节点里写：
+Stash 没有通用 TCP 节点的 Fast Open 开关，订阅节点保持默认即可，不要乱加参数。`fast-open: true` 只是 Hysteria2 节点的 QUIC 快速打开，写在 Hysteria2 节点里：
 
 ```yaml
 fast-open: true
 ```
 
-需要服务端支持；不支持时删掉或改回关闭。
+其他协议节点加了也不生效。
 
 ---
 
 ## 验证清单
 
 - 一键更新 raw 规则不再大面积 429/503。
+- 更新时看连接记录：请求命中 RawUpdate、出口节点在变，说明轮询真的在分摊。
 - UDP 检测不显示受限（例如 Loon 首页网络卡片没有「UDP 受限」；注意检测时是谁在接管网络，结果反映的是接管方的节点和配置）。
 - 走代理的 App 回落 TCP 后，分流、重写、去广告规则能命中。
 - 改完配置后导出备份；重新导入机场默认配置后，按本文把改动贴回。
