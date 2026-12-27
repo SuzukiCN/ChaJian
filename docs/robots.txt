@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suzukicn.github.io/ChaJian/sitemap.xml
