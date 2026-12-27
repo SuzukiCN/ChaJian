@@ -12,6 +12,8 @@
 
 四边均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。
 
+在线导入页（复制链接更方便）：https://suzukicn.github.io/ChaJian/
+
 | 客户端 | 导入链接 |
 |---|---|
 | Shadowrocket | https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/FanQieNovel/FanQieNovelShadowrocket.module |
