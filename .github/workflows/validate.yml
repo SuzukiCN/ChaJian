@@ -7,5 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: 校验规则（重复/四边一致/条数/红线）
+      - name: 校验规则（重复/四个客户端一致/条数/红线）
         run: python3 scripts/validate_rules.py
