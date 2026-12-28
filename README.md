@@ -25,9 +25,17 @@
 
 QuantumultX 的分流与重写分别加到对应引用资源页，不要混加。
 
-## OKX直连
+## 配置备注
 
-让 OKX 主站、API、WebSocket 走直连，OKX直连为 45 条，导入即生效。不含 `cloudflare.com` 整后缀，避免验证转圈。列表含少数通用域名，其他 App 访问时同样走直连。
+四个客户端配置备注（RawUpdate 轮询组、UDP 转发、拦截 QUIC、TCP Fast Open）：[Configuration/README.md](Configuration/README.md)
+
+## Tip 出口 IP 面板
+
+Stash 出口 IP 面板（可选）：https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/Tip/Tip.stoverride
+
+## 其他
+
+- OKX直连：让 OKX 主站、API、WebSocket 走直连，OKX直连为 45 条，导入即生效。不含 `cloudflare.com` 整后缀，避免验证转圈。列表含少数通用域名，其他 App 访问时同样走直连。
 
 | 客户端 | 导入链接 |
 |---|---|
@@ -36,10 +44,6 @@ QuantumultX 的分流与重写分别加到对应引用资源页，不要混加�
 | QuantumultX | https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/OKX/OKXQuantumultX.snippet |
 | Stash | https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/OKX/OKXStash.stoverride |
 
-## 其他
-
-- 四客户端配置备注（RawUpdate 轮询组、UDP 转发、拦截 QUIC、TCP Fast Open）：[Configuration/README.md](Configuration/README.md)
-- Tip 出口 IP 面板（Stash，可选）：https://raw.githubusercontent.com/SuzukiCN/ChaJian/main/Tip/Tip.stoverride
 - `stable` 分支是旧版 88 条回滚点，日常用 `main`。
 - 问题反馈：[Issues](https://github.com/SuzukiCN/ChaJian/issues)
 
