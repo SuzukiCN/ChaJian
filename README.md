@@ -11,7 +11,7 @@
 - 建议开启拦截 QUIC，否则部分广告会走 QUIC 绕过规则；只拦走代理的即可（QX 为全局拦截）。Shadowrocket / Loon / QuantumultX / Stash 的开启方法见 [Configuration 配置备注](Configuration/README.md)
 - 域名记录见 [FanQieNovel/NOTES.md](FanQieNovel/NOTES.md)
 
-四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。
+四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。安装、更新插件或改完配置后，先断开代理重新连接，再清理番茄小说缓存（只清缓存，不要清数据）后重新打开，去广告才会正常生效。
 
 在线导入页（复制链接更方便）：https://suzukicn.github.io/ChaJian/
 
