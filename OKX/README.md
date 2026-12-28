@@ -1,6 +1,16 @@
+<div align="center">
+
 # OKX 直连规则
 
-让 OKX（欧易）主站、API、WebSocket 走直连，共 45 条，策略已写明 DIRECT，导入即生效。导入链接见仓库根目录 README。
+**Shadowrocket · Loon · QuantumultX · Stash**
+
+45 条 DIRECT 规则，导入即生效
+
+</div>
+
+---
+
+让 OKX（欧易）主站、API、WebSocket 走直连，共 45 条，策略已写明 DIRECT。导入链接见仓库根目录 README。
 
 不含 `cloudflare.com` 整后缀，避免验证域名与主站出口不一致导致验证转圈。列表含少数通用域名，其他 App 访问时同样走直连。
 

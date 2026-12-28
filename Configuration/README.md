@@ -1,7 +1,16 @@
-# Configuration 备注
+<div align="center">
 
-四款客户端（Quantumult X、Shadowrocket、Loon、Stash）的 RawUpdate 轮询组、UDP 转发、拦截 QUIC、TCP Fast Open 配置步骤。
+# Configuration 配置备注
 
+**Quantumult X · Shadowrocket · Loon · Stash**
+
+RawUpdate 轮询组 · UDP 转发 · 拦截 QUIC · TCP Fast Open
+
+</div>
+
+---
+
+> [!IMPORTANT]
 > 节点名必须与自己订阅里的名称一字不差，从订阅列表里复制、不要手打，旗帜和空格最容易错。下面的节点名只是示例，换成你订阅里的实际名称。不要把订阅地址、节点密码、DoH 地址写进仓库。
 >
 > 改完任何一处配置，保存后断开代理重新连接才生效；去广告类插件安装/更新后同样先重连，再清理番茄小说缓存（只清缓存，不要清数据）重新打开。
