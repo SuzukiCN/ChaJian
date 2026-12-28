@@ -1,17 +1,24 @@
+<div align="center">
+
 # 番茄小说去广告
 
-番茄小说去广告规则与脚本，支持 **Shadowrocket / Loon / QuantumultX / Stash**。过滤开屏广告、全屏广告、阅读器底部广告与听书贴片广告，保留激励视频领听书时长，保听书正常播放。不是完全去广告，仍可能偶尔漏全屏；实测 Loon 最稳。
+**Shadowrocket · Loon · QuantumultX · Stash**
 
-## 番茄小说去广告规则
+141 条规则 + 12 条重写 + 单脚本，四个客户端一致
 
-- 过滤开屏 / 全屏、阅读器底部、听书贴片等广告域名与接口
-- 脚本过滤信息流广告，广告接口返回空列表
-- 保留激励广告，领听书时长正常
-- 不是完全去广告，仍可能偶尔漏全屏；实测 Loon 最稳
-- 建议开启拦截 QUIC（只拦截走代理的），否则部分广告会走 QUIC 绕过规则；QX 无法单独拦截走代理的 QUIC，只能全局拦截，实测会导致番茄小说无法正常使用，不要开启。Shadowrocket / Loon / Stash 的开启方法见 [Configuration 配置备注](Configuration/README.md)
-- 域名记录见 [FanQieNovel/NOTES.md](FanQieNovel/NOTES.md)
+</div>
 
-四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。导入后开启 MitM 并信任证书；更新后记得刷新脚本。安装、更新插件或改完配置后，先断开代理重新连接，再清理番茄小说缓存（只清缓存，不要清数据）后重新打开，去广告才会正常生效。
+---
+
+过滤开屏、全屏、阅读器底部与听书贴片广告，脚本处理信息流广告接口；激励广告保留，领听书时长与听书播放不受影响。不是完全去广告，仍可能偶尔漏全屏，实测 Loon 最稳。域名记录见 [FanQieNovel/NOTES.md](FanQieNovel/NOTES.md)。
+
+四个客户端均为 141 条规则 + 12 条重写 + 单脚本 `fanqie_filter.js`。
+
+> [!IMPORTANT]
+> 导入后开启 MitM 并信任证书；更新后记得刷新脚本。安装、更新插件或改完配置后，先断开代理重新连接，再清理番茄小说缓存（只清缓存，不要清数据）后重新打开，去广告才会正常生效。
+
+> [!TIP]
+> 建议开启拦截 QUIC（只拦截走代理的），否则部分广告会走 QUIC 绕过规则；QX 无法单独拦截走代理的 QUIC，只能全局拦截，实测会导致番茄小说无法正常使用，不要开启。Shadowrocket / Loon / Stash 的开启方法见 [Configuration 配置备注](Configuration/README.md)。
 
 在线导入页（复制链接更方便）：https://suzukicn.github.io/ChaJian/
 
